@@ -6,6 +6,8 @@ import DistrictCard from "../../components/DistrictCard.astro";
 
 import PasirPutihExitTol from "../../assets/images/akses/exit-tol-pasir-putih.webp";
 import DistrikIndustriBaruExitTol from "../../assets/images/akses/exit-tol-distrik-industri.webp";
+import HijauDatarExitTol from "../../assets/berita/2034/exit-tol-hijau-datar-full-buka.webp";
+import StasiunKajj from "../../assets/berita/2033/stasiun-kajj.webp";
 ---
 
 <Layout
@@ -27,10 +29,11 @@ import DistrikIndustriBaruExitTol from "../../assets/images/akses/exit-tol-distr
         >
             Anda dapat mengakses Kota Segara dengan menggunakan tol. Nanti anda
             bisa keluar di beberapa pintu exit tol menuju kota Segara seperti
-            Exit Tol Pasir Putih dan Exit Tol Distrik Industri Baru.
+            Exit Tol Pasir Putih, Exit Tol Distrik Industri Baru, dan Exit Tol
+            Hijau Datar.
         </p>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
             <!-- Exit Tol Pasir Putih -->
             <DistrictCard
                 image={PasirPutihExitTol}
@@ -47,6 +50,35 @@ import DistrikIndustriBaruExitTol from "../../assets/images/akses/exit-tol-distr
                 summary="Silahkan keluar melalui Exit Tol Distrik Industri Baru untuk
                 mengunjungi kawasan industri Segara dan Industri Khusus
                 Pertanian Segara."
+            />
+
+            <!-- Exit Tol Hijau Datar -->
+            <DistrictCard
+                image={HijauDatarExitTol}
+                title="Exit Tol Hijau Datar (KM 5)"
+                summary="Pintu keluar tol baru menuju Distrik Dataran Hijau. Cocok
+                untuk mengakses kawasan Dataran Hijau, Karang Tengah, dan
+                kawasan mixed-use Segara tanpa melewati pusat kota."
+            />
+        </div>
+    </section>
+
+    <!-- Jalur Kereta -->
+    <section class="max-w-6xl mx-auto px-4 py-12">
+        <SectionTitle label="Jalur Kereta" accent="Segara" />
+        <p class="text-body">
+            Selain jalur tol, Kota Segara juga dapat diakses melalui kereta api
+            jarak jauh yang berhenti di Stasiun KAJJ Pasir Batu.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+            <!-- Stasiun KAJJ Pasir Batu -->
+            <DistrictCard
+                image={StasiunKajj}
+                title="Stasiun KAJJ Pasir Batu"
+                summary="Stasiun Kereta Api Jarak Jauh (KAJJ) Pasir Batu berkonsep
+                TOD. Gerbang utama Kota Segara bagi penumpang kereta jarak jauh
+                sekaligus pusat penampungan relokasi warga."
             />
         </div>
     </section>

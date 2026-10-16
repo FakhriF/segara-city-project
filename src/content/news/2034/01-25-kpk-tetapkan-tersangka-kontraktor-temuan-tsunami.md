@@ -46,7 +46,7 @@ Walikota memastikan Pemkot Segara langsung memasukkan **PT Megalith Pilar Samudr
 
 ## 📰 The Segara Post (Konspirasi Khianat Mutu & Dosa Pembiaran Pasca-Bencana)
 
-**ANALISIS KEBIJAKAN** — Fakta yang diungkap KPK di Jakarta dan Tim Ahli Walikota di Segara melengkapi teka-teki gelap di balik runtuhnya jembatan kebanggaan industri Segara.
+**ANALISIS KEBIJAKAN** — Fakta yang diungkap KPK di Batavia dan Tim Ahli Walikota di Segara melengkapi teka-teki gelap di balik runtuhnya jembatan kebanggaan industri Segara.
 
 Dari kacamata hukum, terbuktinya bahwa cetak biru Balai Kota mencantumkan spesifikasi tinggi membersihkan Walikota Heksu dari dakwaan pidana langsung. Akan tetapi, lolosnya mark-up sebesar itu selama hampir dua tahun mencerminkan celah pengawasan yang sangat mengkhawatirkan di tubuh birokrasi Kota Segara.
 

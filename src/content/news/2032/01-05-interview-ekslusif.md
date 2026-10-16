@@ -38,7 +38,7 @@ Berikut adalah petikan wawancara eksklusif kami:
 
 **HH:** Ya, kita tidak bisa lagi hanya mengandalkan industri generik yang tidak terarah. Segara diberkahi dengan wilayah perairan dan daratan yang kaya. Tahun ini, kami fokus pada pembangunan industri spesialisasi yang terintegrasi penuh—dari hulu ke hilir. Kita akan maksimalkan sektor perikanan maritim di pesisir dan pengolahan komoditas khusus di daratan. Jadi, kita tidak hanya mengambil bahan mentah, tapi mengolahnya di kota kita sendiri agar nilai tambahnya masuk ke kas daerah dan menciptakan lapangan kerja kelas atas untuk warga lokal.
 
-**RS: Terakhir Pak Walikota, semua rencana hebat ini biasanya terbentur oleh satu hal klasik di Indonesia: birokrasi yang ribet. Bagaimana bapak menyiasatinya?**
+**RS: Terakhir Pak Walikota, semua rencana hebat ini biasanya terbentur oleh satu hal klasik di negeri ini: birokrasi yang ribet. Bagaimana bapak menyiasatinya?**
 
 **HH:** (Tersenyum) Itu dia kuncinya. Percuma kita bikin sistem transportasi atau industri hebat kalau izinnya mandek di meja dinas sampai berbulan-bulan. Di tahun 2032 ini, saya telah menginstruksikan seluruh jajaran kepala dinas untuk menyederhanakan dan mempermudah birokrasi. Semua perizinan tata ruang, keluhan warga, hingga administrasi kependudukan harus dipangkas jalurnya. Kalau bisa selesai dalam tiga klik, kenapa harus lewat tiga meja? Saya ingin sistem pemerintahan Segara berjalan secepat simulasi komputer—lancar, transparan, dan tanpa hambatan.
 

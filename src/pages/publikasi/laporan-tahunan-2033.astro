@@ -1,0 +1,1015 @@
+---
+import Layout from "../../layouts/Layout.astro";
+
+// Import Foto Pimpinan
+import FotoHeksu from "../../assets/images/pemerintahan/heksu_3d.webp";
+import FotoAke from "../../assets/images/pemerintahan/ake_3d.webp";
+
+// Import Foto Berita 2033 untuk Tiap Bulan Timeline
+import ImgJan from "../../assets/berita/2033/slogan-segara-2033.webp";
+import ImgFeb from "../../assets/berita/2033/ujung-muara-1-siap-huni.webp";
+import ImgMar from "../../assets/berita/2033/halte-ujung-muara-1.webp";
+import ImgApr from "../../assets/berita/2033/kunjungan-batavia.webp";
+import ImgMei from "../../assets/berita/2033/peresmian-taman-ujung-muara.webp";
+import ImgJun from "../../assets/berita/2033/bpbd-resmi-beroperasi.webp";
+import ImgJul from "../../assets/berita/2033/fasilitas-distrik-tanjung-karang.webp";
+import ImgAgu from "../../assets/berita/2033/tsunami-terjang-pasir-putih.webp";
+import ImgSep from "../../assets/berita/2033/ekspansi-pasir-batu.webp";
+import ImgOkt from "../../assets/berita/2033/tornado-terjang-pasir-batu.webp";
+import ImgNov from "../../assets/berita/2033/peresmian-childcare-center.webp";
+import ImgDes from "../../assets/berita/2033/stasiun-kajj.webp";
+
+// Import Foto Sorotan Sektoral
+import ImgRuteBus from "../../assets/berita/2033/rute-baru-trans-segara.webp";
+import ImgRadar from "../../assets/berita/2033/peresmian-radar-cuaca.webp";
+import ImgIndustri from "../../assets/berita/2033/distrik-industri-baru-resmi.webp";
+import ImgBusBatavia from "../../assets/berita/2033/bus-trans-batavia.webp";
+import ImgSektor2 from "../../assets/berita/2033/ujung-muara-sektor-2.webp";
+
+// Data Ringkasan Eksekutif
+const stats = [
+    { label: "Total Populasi Kota", value: "6.340 Jiwa", delta: "+15,92%", note: "Tumbuh +871 jiwa sepanjang 2033", trend: "up" },
+    { label: "Realisasi Pendapatan APBD", value: "$314.850", delta: "103,2%", note: "PBB $242.440 & Segara Farm $47.230", trend: "up" },
+    { label: "Komuter Trans Segara", value: "318.400", delta: "+32,6%", note: "Akumulasi komuter tahunan di 5 koridor", trend: "up" },
+    { label: "Saldo Kas Penutupan", value: "$14.280", delta: "Stabil", note: "Pasca-penghematan 40% subsidi transportasi", trend: "neutral" },
+];
+
+// Timeline Kaleidoskop 12 Bulan dengan Foto Asli Berita Kota Segara
+const timelineMonths = [
+    {
+        month: "Januari 2033",
+        tag: "Pemerintahan",
+        tagColor: "bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300",
+        title: "Slogan Baru & Penunjukan Ake Riyu",
+        desc: "Slogan pembangunan resmi diluncurkan. Walikota Heksu menunjuk Ake Riyu memimpin BKD untuk penyelamatan likuiditas kas daerah.",
+        image: ImgJan,
+        alt: "Slogan Kota Segara 2033"
+    },
+    {
+        month: "Februari 2033",
+        tag: "Tata Kota",
+        tagColor: "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300",
+        title: "Kawasan Bebas Rokok & Ujung Muara 1",
+        desc: "Pemberlakuan Kawasan Bebas Rokok & Vape; serah terima kunci perumahan Green Living Sektor 1 Ujung Muara.",
+        image: ImgFeb,
+        alt: "Hunian Ujung Muara Sektor 1"
+    },
+    {
+        month: "Maret 2033",
+        tag: "Fiskal",
+        tagColor: "bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300",
+        title: "Halte Ujung Muara & Kas Pulih $9.8k",
+        desc: "Halte Ujung Muara 1 beroperasi dengan Line Extension Koridor 1A & 1B. BKD umumkan kas pulih ke $9.814.",
+        image: ImgMar,
+        alt: "Halte Ujung Muara 1"
+    },
+    {
+        month: "April 2033",
+        tag: "Mitigasi",
+        tagColor: "bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-300",
+        title: "Peringatan Tornado & Kunker Batavia",
+        desc: "Peringatan angin kencang memicu simulasi evakuasi. Kunjungan kerja studi banding mitigasi dan transportasi ke Batavia.",
+        image: ImgApr,
+        alt: "Kunjungan Kerja Mitigasi Batavia"
+    },
+    {
+        month: "Mei 2033",
+        tag: "Infrastruktur",
+        tagColor: "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300",
+        title: "Taman Ujung Muara & Industri Baru",
+        desc: "Walikota meresmikan Taman Kota Ujung Muara Fase 1 (pedestrian 2 km & danau retensi) dan 100% Kawasan Industri Baru.",
+        image: ImgMei,
+        alt: "Peresmian Taman Kota Ujung Muara"
+    },
+    {
+        month: "Juni 2033",
+        tag: "Pemerintahan",
+        tagColor: "bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300",
+        title: "Markas BPBD & Rekor Segara Farm",
+        desc: "Peresmian Markas Komando BPBD; pelantikan Bambang Suryono; lonjakan rekor surplus kas dari ekspor pertanian Segara Farm.",
+        image: ImgJun,
+        alt: "Gedung Markas BPBD Segara"
+    },
+    {
+        month: "Juli 2033",
+        tag: "Tata Kota",
+        tagColor: "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300",
+        title: "Peresmian Distrik Tanjung Karang",
+        desc: "Distrik Tanjung Karang (80-100 KK) diresmikan kilat lengkap dengan sekolah dasar, SMA, dan klinik terpadu.",
+        image: ImgJul,
+        alt: "Fasilitas Distrik Tanjung Karang"
+    },
+    {
+        month: "Agustus 2033",
+        tag: "Bencana & Fiskal",
+        tagColor: "bg-rose-100 text-rose-800 dark:bg-rose-900/40 dark:text-rose-300",
+        title: "Reformasi Laporan & Tsunami Pasir Putih",
+        desc: "BKD beralih ke Laporan Tahunan. Gelombang tsunami menerjang pesisir Pasir Putih; warga dievakuasi ke bunker darurat BPBD.",
+        image: ImgAgu,
+        alt: "Tsunami Terjang Pasir Putih"
+    },
+    {
+        month: "September 2033",
+        tag: "Sosial",
+        tagColor: "bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-300",
+        title: "Relokasi Trauma ke Pasir Batu",
+        desc: "Relokasi ratusan penyintas bencana ke apartemen transisi dan kaveling Pasir Batu di dataran tinggi yang bebas bahaya laut.",
+        image: ImgSep,
+        alt: "Ekspansi Relokasi Pasir Batu"
+    },
+    {
+        month: "Oktober 2033",
+        tag: "Bencana",
+        tagColor: "bg-rose-100 text-rose-800 dark:bg-rose-900/40 dark:text-rose-300",
+        title: "Tornado Terjang Segara & 5 Radar",
+        desc: "Tornado melanda Pasir Batu & Putih (zero fatality di bunker). Pemkot mengebut pengadaan 5 Radar Cuaca Doppler $156.250.",
+        image: ImgOkt,
+        alt: "Tornado Terjang Pasir Batu"
+    },
+    {
+        month: "November 2033",
+        tag: "Layanan Publik",
+        tagColor: "bg-teal-100 text-teal-800 dark:bg-teal-900/40 dark:text-teal-300",
+        title: "3 Childcare & 10 Bus Batavia",
+        desc: "Peresmian serentak 3 Child Health Center; kedatangan 10 unit bus kapasitas besar eks Batavia untuk rute lingkar.",
+        image: ImgNov,
+        alt: "Peresmian Childcare Center"
+    },
+    {
+        month: "Desember 2033",
+        tag: "Transportasi",
+        tagColor: "bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300",
+        title: "Stasiun KAJJ $100k & 5 Koridor Bus",
+        desc: "Peresmian Stasiun Kereta Api Jarak Jauh Pasir Batu TOD ($100k). Trans Segara dirampingkan jadi 5 koridor terpadu (hemat 40%).",
+        image: ImgDes,
+        alt: "Stasiun Kereta Api KAJJ Pasir Batu"
+    }
+];
+
+// Matriks Proyek Strategis
+const projects = [
+    { name: "Pemukiman Ujung Muara Sektor 1", budget: "$15.000", progress: 100, status: "Tuntas & Dihuni", badge: "bg-emerald-500", note: "Konsep Green Living pertama di selatan" },
+    { name: "Taman Kota Ujung Muara Fase 1 (RTH & Danau)", budget: "$22.000", progress: 100, status: "Tuntas Diresmikan", badge: "bg-emerald-500", note: "Pedestrian 2 km & danau retensi banjir" },
+    { name: "Pemukiman Ujung Muara Sektor 2 (50 Unit)", budget: "$18.000", progress: 100, status: "Tuntas Dihuni", badge: "bg-emerald-500", note: "Akses langsung pintu barat taman kota" },
+    { name: "Pemukiman Ujung Muara Sektor 3", budget: "$20.000", progress: 100, status: "Tuntas Dihuni", badge: "bg-emerald-500", note: "Penyempurnaan total zona selatan" },
+    { name: "Kawasan Industri Baru Fase 3 (Filter Emisi)", budget: "$85.000", progress: 100, status: "Beroperasi Penuh", badge: "bg-emerald-500", note: "Standar ramah lingkungan modern" },
+    { name: "Gedung Pelayanan Publik Terpadu", budget: "$35.000", progress: 100, status: "Tuntas & Beroperasi", badge: "bg-emerald-500", note: "Pusat perizinan & administrasi warga" },
+    { name: "Gedung Utama Universitas Segara", budget: "$60.000", progress: 100, status: "Tuntas Fisik Gedung", badge: "bg-emerald-500", note: "Kampus pendidikan tinggi pertama kota" },
+    { name: "Markas Komando BPBD & Ruang Krisis", budget: "$14.500", progress: 100, status: "Beroperasi Penuh", badge: "bg-emerald-500", note: "Markas komando kebencanaan mandiri" },
+    { name: "Distrik Tanjung Karang (80-100 Unit Rumah)", budget: "$42.500", progress: 100, status: "Tuntas Diresmikan", badge: "bg-emerald-500", note: "Perumahan cepat peredam harga hunian" },
+    { name: "Fasilitas SD, High School, & Klinik TK", budget: "$25.000", progress: 100, status: "Beroperasi Penuh", badge: "bg-emerald-500", note: "Fasilitas pendidikan & medis terpadu" },
+    { name: "Apartemen Transisi & Kaveling Pasir Batu", budget: "$16.000", progress: 100, status: "Dihuni Penyintas", badge: "bg-emerald-500", note: "Zona relokasi trauma aman pesisir" },
+    { name: "5 Stasiun Radar Cuaca Doppler & BMS", budget: "$156.250", progress: 100, status: "Siaga 24 Jam", badge: "bg-emerald-500", note: "Pengawasan cuaca real-time 5 distrik" },
+    { name: "Tiga Fasilitas Child Health Center", budget: "$12.000", progress: 100, status: "Beroperasi Penuh", badge: "bg-emerald-500", note: "Layanan anak di 3 distrik utama" },
+    { name: "Stasiun KAJJ Pasir Batu & Terminal TOD", budget: "$100.000", progress: 100, status: "Diresmikan Megah", badge: "bg-emerald-500", note: "Konektivitas rel regional & terminal bus" },
+    { name: "Pembangunan Bursa Efek Segara (Segara Exchange)", budget: "Perencanaan", progress: 30, status: "Fokus Baru 2034", badge: "bg-blue-600", note: "Bursa/pasar modal pertama di luar Batavia di kawasan mixed-use Dataran Hijau, dibuka Juli 2034" },
+    { name: "Sektor Pemukiman Baru Dataran Hijau", budget: "Perencanaan", progress: 20, status: "Fokus Baru 2034", badge: "bg-amber-500", note: "Perluasan hunian & kawasan mixed-use distrik modern Dataran Hijau" },
+];
+---
+
+<Layout
+    title="Laporan Perkembangan Tahunan 2033 — Kota Segara"
+    description="Dokumen Laporan Perkembangan Tahunan Resmi (Annual Development Report) Pemerintah Kota Segara Tahun Anggaran 2033."
+>
+    <!-- Style Khusus Mode Cetak / Export ke PDF -->
+    <style is:inline>
+        @media print {
+            body {
+                background: white !important;
+                color: #111827 !important;
+                font-size: 11pt !important;
+            }
+            header, nav, footer, .no-print {
+                display: none !important;
+            }
+            .print-only {
+                display: block !important;
+            }
+            .print-break-before {
+                page-break-before: always !important;
+            }
+            .print-card {
+                box-shadow: none !important;
+                border: 1px solid #d1d5db !important;
+                break-inside: avoid !important;
+            }
+            .bg-gradient-to-r, .bg-gradient-to-br {
+                background: #f8fafc !important;
+                color: #0f172a !important;
+                border: 1px solid #cbd5e1 !important;
+            }
+        }
+    </style>
+
+    <!-- TOP BAR DOKUMEN & TOMBOL AKSI CEPAT (NO PRINT) - Light & Crisp -->
+    <div class="no-print bg-white/95 dark:bg-slate-900/95 text-gray-800 dark:text-white border-b border-gray-200 dark:border-slate-800 sticky top-0 z-40 backdrop-blur-md shadow-xs">
+        <div class="max-w-6xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
+            <div class="flex items-center gap-2">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-500/20 dark:text-emerald-400 dark:border-emerald-500/30">
+                    Dokumen Resmi Konsolidasian
+                </span>
+                <span class="text-gray-300 dark:text-slate-600 hidden sm:inline">|</span>
+                <span class="text-gray-600 dark:text-slate-300 font-medium">Tahun Anggaran 2033</span>
+            </div>
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button
+                    onclick="window.print()"
+                    class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold transition-all shadow-xs hover:shadow-md cursor-pointer"
+                >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+                    </svg>
+                    <span>Cetak / Simpan PDF</span>
+                </button>
+                <a
+                    href="/docs/txts/Annual_Development_Report_2033.txt"
+                    download
+                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gray-100 hover:bg-gray-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-gray-700 dark:text-slate-200 border border-gray-300 dark:border-slate-700 font-medium transition-colors"
+                >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                    </svg>
+                    <span>Unduh Teks (.txt)</span>
+                </a>
+                <a
+                    href="/publikasi"
+                    class="px-2.5 py-1.5 rounded-xl text-gray-500 hover:text-gray-900 dark:text-slate-400 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-slate-800 transition-colors"
+                    title="Kembali ke Arsip Publikasi"
+                >
+                    ✕
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== HERO SECTION (BRIGHT & PRESTIGIOUS CIVIC DESIGN) ==================== -->
+    <header class="relative overflow-hidden bg-gradient-to-br from-blue-50/80 via-white to-sky-50/70 dark:from-slate-900 dark:via-blue-950 dark:to-slate-900 text-gray-900 dark:text-white py-16 sm:py-24 border-b border-blue-100 dark:border-blue-900/50">
+        <div class="absolute inset-0 opacity-15 dark:opacity-10 bg-[radial-gradient(#0284c7_1px,transparent_1px)] [background-size:20px_20px]"></div>
+        <div class="max-w-6xl mx-auto px-4 relative z-10">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="p-3 rounded-2xl bg-blue-600 text-white shadow-md shadow-blue-500/20">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                    </svg>
+                </div>
+                <div>
+                    <p class="text-xs uppercase tracking-widest text-blue-700 dark:text-blue-400 font-bold">Pemerintah Kota Segara • Badan Pengelola Keuangan Daerah</p>
+                    <p class="text-sm text-gray-600 dark:text-slate-300 font-medium">Dokumen Publikasi Resmi Akhir Tahun Anggaran</p>
+                </div>
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-4 leading-tight text-gray-900 dark:text-white">
+                Laporan Perkembangan <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-700 via-indigo-600 to-sky-600 dark:from-blue-400 dark:via-teal-300 dark:to-sky-200">Tahunan 2033</span>
+            </h1>
+
+            <p class="text-lg sm:text-xl text-gray-700 dark:text-slate-300 max-w-3xl mb-8 leading-relaxed">
+                <span class="italic text-blue-800 dark:text-teal-300 font-semibold">"Ketahanan, Disiplin Fiskal, dan Fondasi Masa Depan Kota"</span> — Rekapitulasi menyeluruh pertumbuhan demografi 6.340 jiwa, realisasi APBD $314.850, Stasiun KAJJ TOD $100.000, hingga restrukturisasi rute Trans Segara sepanjang tahun 2033.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-6 pt-6 border-t border-blue-100 dark:border-slate-800 text-xs sm:text-sm text-gray-600 dark:text-slate-400">
+                <div>
+                    <span class="text-gray-500 dark:text-slate-500 block">Status Pengesahan:</span>
+                    <strong class="text-emerald-700 dark:text-emerald-400 font-bold">Disahkan 18 Februari 2034</strong>
+                </div>
+                <div>
+                    <span class="text-gray-500 dark:text-slate-500 block">Dasar Kebijakan:</span>
+                    <strong class="text-gray-800 dark:text-slate-200 font-semibold">Reformasi BKD 4 Agustus 2033</strong>
+                </div>
+                <div>
+                    <span class="text-gray-500 dark:text-slate-500 block">Periode Evaluasi:</span>
+                    <strong class="text-gray-800 dark:text-slate-200 font-semibold">1 Januari – 31 Desember 2033</strong>
+                </div>
+                <div>
+                    <span class="text-gray-500 dark:text-slate-500 block">Auditor Eksternal:</span>
+                    <strong class="text-gray-800 dark:text-slate-200 font-semibold">Tim Auditor Forensik Independen</strong>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== EXECUTIVE SUMMARY METRICS ==================== -->
+    <section class="py-12 bg-white dark:bg-gray-950 border-b border-gray-200 dark:border-gray-800 transition-colors">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-800 dark:bg-blue-900/50 dark:text-blue-300">
+                    Ringkasan Eksekutif
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-bold mt-2 text-gray-900 dark:text-white">
+                    Indikator Kinerja Utama Makro 2033
+                </h2>
+                <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">
+                    Capaian konsolidasian tahunan Kota Segara yang melampaui target pembangunan jangka menengah.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                {stats.map((s) => (
+                    <div class="bg-blue-50/30 dark:bg-gray-900 p-6 rounded-3xl border border-blue-100 dark:border-gray-800 shadow-xs hover:shadow-md hover:border-blue-300 dark:hover:border-blue-600 transition-all">
+                        <p class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">{s.label}</p>
+                        <div class="flex items-baseline gap-2 mt-2">
+                            <span class="text-3xl font-extrabold text-gray-900 dark:text-white tracking-tight">{s.value}</span>
+                            <span class={`text-xs font-bold px-2 py-0.5 rounded-full ${s.trend === 'up' ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-400' : 'bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-400'}`}>
+                                {s.delta}
+                            </span>
+                        </div>
+                        <p class="text-xs text-gray-500 dark:text-gray-400 mt-3 pt-3 border-t border-gray-200/60 dark:border-gray-800">{s.note}</p>
+                    </div>
+                ))}
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SAMBUTAN PIMPINAN (DENGAN FOTO RESMI WALIKOTA & KEPALA BKD) ==================== -->
+    <section class="py-16 bg-slate-50/70 dark:bg-gray-900 transition-colors">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Sambutan Walikota Heksu -->
+                <div class="p-8 rounded-3xl bg-white dark:bg-slate-800/60 border border-blue-100 dark:border-slate-700/60 shadow-xs relative flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-4 mb-6">
+                            <img
+                                src={FotoHeksu.src}
+                                alt="Heksu Howaito"
+                                class="w-16 h-16 rounded-2xl object-cover shadow-md border-2 border-blue-200 dark:border-blue-800"
+                            />
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-900 dark:text-white">Heksu Howaito</h3>
+                                <p class="text-xs font-semibold text-blue-600 dark:text-blue-400 uppercase tracking-wider">Wali Kota Segara</p>
+                            </div>
+                        </div>
+                        <h4 class="text-base font-bold text-gray-900 dark:text-white mb-3">
+                            "Membangun dengan Ketahanan Jiwa dan Keberanian Belajar"
+                        </h4>
+                        <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-4">
+                            Tahun 2033 adalah ujian terberat sekaligus pembuktian lompatan peradaban Kota Segara. Kita telah membuktikan kemampuan meregenerasi kawasan industri tua Ujung Muara (Sektor 1, 2, dan 3) menjadi pemukiman hijau yang tuntas, meresmikan Kawasan Industri Baru dengan filter emisi modern, meresmikan Gedung Pelayanan Publik, menuntaskan gedung fisik Universitas Segara, meresmikan Distrik Tanjung Karang, serta menghadirkan Stasiun KAJJ Pasir Batu senilai $100.000 berkonsep TOD.
+                        </p>
+                        <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-6">
+                            Ujian bencana tsunami dan tornado mengajarkan kita bahwa kecepatan membangun fisik harus selalu diimbangi dengan perlindungan keselamatan nyawa warga. Menatap tahun 2034, kita bersiap melangkah ke babak baru: membangun <strong>Bursa Efek Segara</strong> sebagai bursa pasar modal pertama di luar Batavia, serta memperluas sektor hunian baru di Distrik Dataran Hijau.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-gray-100 dark:border-slate-700 text-xs text-gray-500 dark:text-slate-400 flex items-center justify-between">
+                        <span>Pemerintah Kota Segara</span>
+                        <span class="italic font-serif">Disahkan & Diterbitkan</span>
+                    </div>
+                </div>
+
+                <!-- Sambutan Kepala BKD Ake Riyu -->
+                <div class="p-8 rounded-3xl bg-white dark:bg-slate-800/60 border border-teal-100 dark:border-slate-700/60 shadow-xs relative flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-4 mb-6">
+                            <img
+                                src={FotoAke.src}
+                                alt="Ake Riyu"
+                                class="w-16 h-16 rounded-2xl object-cover shadow-md border-2 border-teal-200 dark:border-teal-800"
+                            />
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-900 dark:text-white">Ake Riyu</h3>
+                                <p class="text-xs font-semibold text-teal-600 dark:text-teal-400 uppercase tracking-wider">Kepala Badan Pengelola Keuangan Daerah</p>
+                            </div>
+                        </div>
+                        <h4 class="text-base font-bold text-gray-900 dark:text-white mb-3">
+                            "Integritas Pembukuan & Kredibilitas Transparansi Fiskal"
+                        </h4>
+                        <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-4">
+                            Keputusan reformasi pelaporan tahunan per Agustus 2033 adalah langkah efisiensi fiskal yang menyelamatkan anggaran administrasi. BKD mengawal neraca dari titik krisis $4.672 di awal tahun hingga menutup tahun anggaran dengan saldo kas aman sebesar $14.280 berkat restrukturisasi subsidi Trans Segara yang hemat 40%.
+                        </p>
+                        <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-6">
+                            Sebagai bendahara umum daerah, saya tegaskan kembali: BKD menolak segala bentuk nota pembukuan manipulatif maupun laporan fiktif. Seluruh neraca aset yang tercatat diuji bersama tim auditor independen demi memastikan uang pajak warga dipertanggungjawabkan secara sah dan transparan.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-gray-100 dark:border-slate-700 text-xs text-gray-500 dark:text-slate-400 flex items-center justify-between">
+                        <span>Badan Pengelola Keuangan Daerah (BKD)</span>
+                        <span class="italic font-serif">NIP. 203101 2 002 04</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== KALEIDOSKOP 12 BULAN (DENGAN FOTO BERITA KOTA SEGARA) ==================== -->
+    <section class="py-16 bg-white dark:bg-gray-950 border-t border-gray-200 dark:border-gray-800 transition-colors">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="max-w-2xl mb-12">
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-300">
+                    Kronologi & Bukti Peristiwa
+                </span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold mt-2 text-gray-900 dark:text-white tracking-tight">
+                    Kaleidoskop Kota Segara 2033
+                </h2>
+                <p class="text-sm sm:text-base text-gray-600 dark:text-gray-400 mt-2">
+                    Rekaman visual dan kronologis peristiwa nyata Kota Segara dari liputan pers dan publikasi Balai Kota sepanjang Januari hingga Desember 2033.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {timelineMonths.map((item, idx) => (
+                    <div class="bg-gray-50/60 dark:bg-gray-900 p-5 rounded-3xl border border-gray-200 dark:border-gray-800 shadow-xs hover:border-blue-500 dark:hover:border-blue-500 hover:bg-white dark:hover:bg-gray-900 transition-all flex flex-col justify-between group overflow-hidden">
+                        <div>
+                            <!-- Thumbnail Foto Berita Asli Kota Segara -->
+                            <div class="aspect-video w-full rounded-2xl overflow-hidden mb-4 bg-gray-200 dark:bg-gray-800 relative">
+                                <img
+                                    src={item.image.src}
+                                    alt={item.alt}
+                                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                                    loading="lazy"
+                                />
+                                <div class="absolute top-2.5 right-2.5">
+                                    <span class={`text-[10px] font-bold px-2 py-0.5 rounded-full shadow-xs ${item.tagColor}`}>
+                                        {item.tag}
+                                    </span>
+                                </div>
+                            </div>
+
+                            <span class="text-xs font-bold uppercase text-gray-400 dark:text-slate-500 block mb-1">
+                                Bulan ke-{(idx + 1).toString().padStart(2, '0')} • {item.month}
+                            </span>
+                            <h4 class="text-sm font-bold text-gray-900 dark:text-white mb-2 leading-snug group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                                {item.title}
+                            </h4>
+                            <p class="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">
+                                {item.desc}
+                            </p>
+                        </div>
+                    </div>
+                ))}
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== KEUANGAN & REALISASI APBD ==================== -->
+    <section class="py-16 bg-slate-50/70 dark:bg-gray-900 transition-colors">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="max-w-3xl mb-12">
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300">
+                    Transparansi Fiskal
+                </span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold mt-2 text-gray-900 dark:text-white tracking-tight">
+                    Laporan Keuangan & Neraca Kas Daerah 2033
+                </h2>
+                <p class="text-sm sm:text-base text-gray-600 dark:text-gray-400 mt-2">
+                    Realisasi pendapatan menembus 103,2% target APBD, diimbangi dengan disiplin alokasi belanja layanan publik rutin dan belanja modal strategis.
+                </p>
+            </div>
+
+            <!-- Grid Pendapatan & Belanja -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+                <!-- Pendapatan Card -->
+                <div class="bg-white dark:bg-gray-800/50 p-6 sm:p-8 rounded-3xl border border-gray-200 dark:border-gray-700 shadow-xs">
+                    <div class="flex items-center justify-between mb-6">
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-900 dark:text-white">Realisasi Pendapatan Daerah</h3>
+                            <p class="text-xs text-gray-500 dark:text-gray-400">Total Masuk: $314.850,00</p>
+                        </div>
+                        <span class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
+                            +103,2% Target
+                        </span>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold mb-1">
+                                <span class="text-gray-700 dark:text-gray-300">PBB Residensial (49%)</span>
+                                <span class="text-gray-900 dark:text-white font-mono">$154.280,00</span>
+                            </div>
+                            <div class="w-full bg-gray-200 dark:bg-gray-700 h-2.5 rounded-full overflow-hidden">
+                                <div class="bg-blue-600 h-2.5 rounded-full" style="width: 49%"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold mb-1">
+                                <span class="text-gray-700 dark:text-gray-300">PBB Komersial (21%)</span>
+                                <span class="text-gray-900 dark:text-white font-mono">$66.120,00</span>
+                            </div>
+                            <div class="w-full bg-gray-200 dark:bg-gray-700 h-2.5 rounded-full overflow-hidden">
+                                <div class="bg-indigo-500 h-2.5 rounded-full" style="width: 21%"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold mb-1">
+                                <span class="text-gray-700 dark:text-gray-300">Laba Ekspor Segara Farm (15%)</span>
+                                <span class="text-emerald-600 dark:text-emerald-400 font-mono">$47.230,00</span>
+                            </div>
+                            <div class="w-full bg-gray-200 dark:bg-gray-700 h-2.5 rounded-full overflow-hidden">
+                                <div class="bg-emerald-500 h-2.5 rounded-full" style="width: 15%"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold mb-1">
+                                <span class="text-gray-700 dark:text-gray-300">Retribusi & Tiket Trans Segara (8%)</span>
+                                <span class="text-gray-900 dark:text-white font-mono">$25.180,00</span>
+                            </div>
+                            <div class="w-full bg-gray-200 dark:bg-gray-700 h-2.5 rounded-full overflow-hidden">
+                                <div class="bg-amber-500 h-2.5 rounded-full" style="width: 8%"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold mb-1">
+                                <span class="text-gray-700 dark:text-gray-300">PBB Sektor Manufaktur & Industri (7%)</span>
+                                <span class="text-gray-900 dark:text-white font-mono">$22.040,00</span>
+                            </div>
+                            <div class="w-full bg-gray-200 dark:bg-gray-700 h-2.5 rounded-full overflow-hidden">
+                                <div class="bg-purple-500 h-2.5 rounded-full" style="width: 7%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Belanja Card -->
+                <div class="bg-white dark:bg-gray-800/50 p-6 sm:p-8 rounded-3xl border border-gray-200 dark:border-gray-700 shadow-xs">
+                    <div class="flex items-center justify-between mb-6">
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-900 dark:text-white">Realisasi Belanja Daerah</h3>
+                            <p class="text-xs text-gray-500 dark:text-gray-400">Total Keluar: $327.712,00</p>
+                        </div>
+                        <span class="text-xs font-bold px-3 py-1 rounded-full bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300">
+                            Efisiensi Terkendali
+                        </span>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="p-3.5 rounded-2xl bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700">
+                            <div class="flex justify-between text-xs font-bold">
+                                <span class="text-gray-900 dark:text-white">Belanja Layanan Kota Rutin (Opex)</span>
+                                <span class="font-mono text-blue-600 dark:text-blue-400">$181.212,00 (55,3%)</span>
+                            </div>
+                            <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-1">
+                                Pemeliharaan utilitas jalan, listrik PLTS, air bersih PDAM, kebersihan sampah, dan subsidi bus Trans Segara.
+                            </p>
+                        </div>
+
+                        <div class="p-3.5 rounded-2xl bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700">
+                            <div class="flex justify-between text-xs font-bold">
+                                <span class="text-gray-900 dark:text-white">Belanja Modal Fisik & Megaproyek (Capex)</span>
+                                <span class="font-mono text-purple-600 dark:text-purple-400">$146.500,00*</span>
+                            </div>
+                            <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-1">
+                                5 Stasiun Radar Cuaca ($156k total), Stasiun KAJJ Pasir Batu ($100k total), proyek Tanjung Karang, dan shelter darurat.
+                            </p>
+                        </div>
+
+                        <div class="p-3.5 rounded-2xl bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700">
+                            <div class="flex justify-between text-xs font-bold">
+                                <span class="text-gray-900 dark:text-white">Saldo Kas Akhir Tahun (31 Des 2033)</span>
+                                <span class="font-mono text-emerald-600 dark:text-emerald-400">$14.280,00</span>
+                            </div>
+                            <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-1">
+                                Berhasil menahan defisit operasional berkat penghematan subsidi transportasi harian sebesar 40% di bulan Desember.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fluktuasi Arus Kas Timeline (Bright & Elegant Design) -->
+            <div class="p-6 sm:p-8 rounded-3xl bg-white dark:bg-slate-900 text-gray-900 dark:text-white border border-blue-200/80 dark:border-slate-800 shadow-sm">
+                <h3 class="text-lg font-bold mb-1">Trajektori Saldo Kas Daerah Sepanjang 2033</h3>
+                <p class="text-xs text-gray-500 dark:text-slate-400 mb-6">Pantauan riil kas daerah dari krisis batas bawah hingga rebound penutupan tahun anggaran.</p>
+                <div class="grid grid-cols-2 sm:grid-cols-5 gap-4 text-center">
+                    <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700">
+                        <span class="text-[10px] text-gray-500 dark:text-slate-400 block uppercase font-semibold">1 Jan 2033</span>
+                        <strong class="text-base sm:text-lg font-mono text-gray-800 dark:text-slate-200">$27.142</strong>
+                        <span class="text-[10px] text-gray-500 dark:text-slate-400 block mt-1">Saldo Awal</span>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/50">
+                        <span class="text-[10px] text-rose-600 dark:text-rose-300 block uppercase font-semibold">28 Feb 2033</span>
+                        <strong class="text-base sm:text-lg font-mono text-rose-600 dark:text-rose-400">$4.672</strong>
+                        <span class="text-[10px] text-rose-500 dark:text-rose-300/80 block mt-1">Titik Nadir Q1</span>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/50">
+                        <span class="text-[10px] text-emerald-600 dark:text-emerald-300 block uppercase font-semibold">30 Jun 2033</span>
+                        <strong class="text-base sm:text-lg font-mono text-emerald-600 dark:text-emerald-400">$34.520</strong>
+                        <span class="text-[10px] text-emerald-500 dark:text-emerald-300/80 block mt-1">Puncak Ekspor Farm</span>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/50">
+                        <span class="text-[10px] text-amber-600 dark:text-amber-300 block uppercase font-semibold">18 Des 2033</span>
+                        <strong class="text-base sm:text-lg font-mono text-amber-600 dark:text-amber-400">$3.890</strong>
+                        <span class="text-[10px] text-amber-500 dark:text-amber-300/80 block mt-1">Tekanan Capex Q4</span>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-blue-50 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-800">
+                        <span class="text-[10px] text-blue-600 dark:text-blue-300 block uppercase font-semibold">31 Des 2033</span>
+                        <strong class="text-base sm:text-lg font-mono text-blue-700 dark:text-blue-300">$14.280</strong>
+                        <span class="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold block mt-1">Penutupan Aman</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== TRANSPORTASI & KONEKTIVITAS KOTA (DENGAN FOTO STASIUN & BUS) ==================== -->
+    <section class="py-16 bg-white dark:bg-gray-950 border-t border-gray-200 dark:border-gray-800 transition-colors">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="max-w-3xl mb-12">
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300">
+                    Konektivitas & Transportasi
+                </span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold mt-2 text-gray-900 dark:text-white tracking-tight">
+                    Lompatan Transportasi & Integrasi Antarmoda TOD
+                </h2>
+                <p class="text-sm sm:text-base text-gray-600 dark:text-gray-400 mt-2">
+                    Dari beroperasinya Stasiun Kereta Api Jarak Jauh senilai $100.000 hingga restrukturisasi radikal Trans Segara menjadi 5 Koridor Utama Terpadu.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+                <!-- Stasiun TOD Card dengan Foto Asli -->
+                <div class="lg:col-span-2 bg-gray-50/70 dark:bg-gray-900 p-6 sm:p-8 rounded-3xl border border-gray-200 dark:border-gray-800 shadow-xs flex flex-col justify-between">
+                    <div>
+                        <div class="aspect-video w-full rounded-2xl overflow-hidden mb-6 bg-gray-200 dark:bg-gray-800 shadow-sm">
+                            <img
+                                src={ImgDes.src}
+                                alt="Stasiun Kereta Api KAJJ Pasir Batu"
+                                class="w-full h-full object-cover"
+                            />
+                        </div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-bold px-3 py-1 rounded-full bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">
+                                Infrastruktur Rel Perdana
+                            </span>
+                            <span class="text-xs font-mono font-bold text-gray-500">Investasi: $100.000</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">
+                            Stasiun Kereta Api Jarak Jauh (KAJJ) Pasir Batu & Terminal TOD
+                        </h3>
+                        <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed mb-6">
+                            Diresmikan pada 5 Desember 2033 oleh Walikota Heksu Howaito dan Kadishub Kirwanto, stasiun ini menjadi simpul konektivitas antarkota pertama yang menghubungkan Segara langsung dengan jaringan rel regional kota-kota tetangga. Dibangun berdampingan dengan Terminal Bus Terpadu Pasir Batu dalam satu selasar pejalan kaki yang nyaman, menerapkan prinsip <em>Transit Oriented Development</em> (TOD) berkelas dunia.
+                        </p>
+                    </div>
+                    <div class="grid grid-cols-3 gap-3 pt-4 border-t border-gray-200 dark:border-gray-800 text-center">
+                        <div class="p-2.5 rounded-2xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700">
+                            <span class="text-xs text-gray-500 dark:text-gray-400 block">Jalur Rel</span>
+                            <strong class="text-sm font-bold text-gray-900 dark:text-white">Eksternal Regional</strong>
+                        </div>
+                        <div class="p-2.5 rounded-2xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700">
+                            <span class="text-xs text-gray-500 dark:text-gray-400 block">Konsep Desain</span>
+                            <strong class="text-sm font-bold text-gray-900 dark:text-white">Seamless TOD</strong>
+                        </div>
+                        <div class="p-2.5 rounded-2xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700">
+                            <span class="text-xs text-gray-500 dark:text-gray-400 block">Rencana Lanjutan</span>
+                            <strong class="text-sm font-bold text-gray-900 dark:text-white">Rel Komuter Kota</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Restrukturisasi Bus Card dengan Foto Peta Rute -->
+                <div class="bg-gradient-to-br from-blue-600 via-indigo-600 to-blue-700 text-white p-6 sm:p-8 rounded-3xl border border-blue-500 shadow-md flex flex-col justify-between">
+                    <div>
+                        <div class="aspect-video w-full rounded-2xl overflow-hidden mb-5 bg-blue-950/50 border border-white/20">
+                            <img
+                                src={ImgRuteBus.src}
+                                alt="Peta Rute Baru Trans Segara"
+                                class="w-full h-full object-cover"
+                            />
+                        </div>
+                        <span class="text-xs font-bold px-3 py-1 rounded-full bg-white/20 text-white border border-white/30">
+                            Wajah Baru Trans Segara
+                        </span>
+                        <h3 class="text-xl font-bold mt-4 mb-2">5 Koridor Utama Terpadu</h3>
+                        <p class="text-xs text-blue-100 leading-relaxed mb-6">
+                            Pada 30 Desember 2033, 10 rute parsial dilebur menjadi 5 Koridor Utama Panjang. Peleburan rute 1A, 1F, dan Koridor 5 menjadi satu Koridor 1 Terpadu memangkas subsidi hingga 40% dan mengurai kemacetan.
+                        </p>
+                    </div>
+                    <div class="space-y-3 pt-4 border-t border-white/20">
+                        <div class="flex justify-between text-xs">
+                            <span class="text-blue-100">Penghematan Subsidi Operasional:</span>
+                            <strong class="text-emerald-300 font-mono">-40%</strong>
+                        </div>
+                        <div class="flex justify-between text-xs">
+                            <span class="text-blue-100">Tingkat Kelancaran Lalu Lintas:</span>
+                            <strong class="text-white font-mono">81% (Pulih)</strong>
+                        </div>
+                        <div class="flex justify-between text-xs">
+                            <span class="text-blue-100">Total Komuter 2033:</span>
+                            <strong class="text-white font-mono">318.400 Penumpang</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== KETAHANAN BENCANA & LINGKUNGAN (DENGAN FOTO TSUNAMI & TORNADO) ==================== -->
+    <section class="py-16 bg-slate-50/70 dark:bg-gray-900 transition-colors">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="max-w-3xl mb-12">
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800 dark:bg-rose-900/50 dark:text-rose-300">
+                    Ketahanan Sipil & Lingkungan
+                </span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold mt-2 text-gray-900 dark:text-white tracking-tight">
+                    Evaluasi Mitigasi Bencana & Reformasi BPBD
+                </h2>
+                <p class="text-sm sm:text-base text-gray-600 dark:text-gray-400 mt-2">
+                    Dua ujian bencana alam besar dalam rentang 40 hari mentransformasi kesiapsiagaan darurat Kota Segara dari 0% menuju standar kota tanggap bencana modern.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                <!-- Tsunami Card dengan Foto Asli -->
+                <div class="p-6 sm:p-8 rounded-3xl bg-white dark:bg-rose-950/20 border border-rose-200 dark:border-rose-900/40 shadow-xs flex flex-col justify-between">
+                    <div>
+                        <div class="aspect-video w-full rounded-2xl overflow-hidden mb-5 bg-rose-100 dark:bg-rose-950">
+                            <img
+                                src={ImgAgu.src}
+                                alt="Tsunami Terjang Pasir Putih"
+                                class="w-full h-full object-cover"
+                            />
+                        </div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 dark:bg-rose-900/60 dark:text-rose-300">
+                                28 Agustus 2033
+                            </span>
+                            <span class="text-xs font-bold text-rose-600 dark:text-rose-400">Tragedi Pesisir</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Tsunami Pasir Putih & Evaluasi Buoy</h3>
+                        <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-4">
+                            Dipicu oleh longsoran lempeng dasar laut lepas (submarine landslide). Sirine kota gagal berbunyi otomatis akibat ketiadaan pelampung sensor laut dalam (tsunami buoy). Kendati demikian, bunker beton darurat BPBD berhasil menyelamatkan ribuan warga yang segera dievakuasi.
+                        </p>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-rose-50/60 dark:bg-gray-900 border border-rose-200 dark:border-rose-800 text-xs text-gray-700 dark:text-gray-300">
+                        <strong>Tindakan Pasca-Bencana:</strong> Relokasi warga terdampak ke apartemen transisi Pasir Batu, penutupan 2 blok rawan pesisir, dan alokasi pengadaan sensor buoy untuk anggaran 2034.
+                    </div>
+                </div>
+
+                <!-- Tornado Card dengan Foto Asli -->
+                <div class="p-6 sm:p-8 rounded-3xl bg-white dark:bg-blue-950/20 border border-blue-200 dark:border-blue-900/40 shadow-xs flex flex-col justify-between">
+                    <div>
+                        <div class="aspect-video w-full rounded-2xl overflow-hidden mb-5 bg-blue-100 dark:bg-blue-950">
+                            <img
+                                src={ImgOkt.src}
+                                alt="Tornado Terjang Pasir Batu"
+                                class="w-full h-full object-cover"
+                            />
+                        </div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 dark:bg-blue-900/60 dark:text-blue-300">
+                                3 Oktober 2033
+                            </span>
+                            <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400">Zero Casualty di Shelter</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Tornado Pasir Batu & Alarm 15 Menit</h3>
+                        <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-4">
+                            Pusaran tornado menerjang Pasir Batu dan Pasir Putih. Berbeda dengan musibah sebelumnya, stasiun cuaca BPBD berhasil mendeteksi anomali tekanan udara 15 menit lebih awal sehingga sirine evakuasi berbunyi tepat waktu dan seluruh warga berhasil mengungsi ke shelter bunker.
+                        </p>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-blue-50/60 dark:bg-gray-900 border border-blue-200 dark:border-blue-800 text-xs text-gray-700 dark:text-gray-300">
+                        <strong>Langkah Konkret:</strong> Pengadaan 5 Stasiun Radar Cuaca Doppler ($156.250) di seluruh distrik dan pembentukan Badan Meteorologi Segara (BMS) siaga 24 jam.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== DOKUMENTASI VISUAL PERKEMBANGAN KOTA 2033 (NEW SHOWCASE) ==================== -->
+    <section class="py-16 bg-white dark:bg-gray-950 border-t border-gray-200 dark:border-gray-800 transition-colors">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="max-w-3xl mb-12">
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-teal-100 text-teal-800 dark:bg-teal-900/50 dark:text-teal-300">
+                    Galeri Dokumentasi Resmi
+                </span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold mt-2 text-gray-900 dark:text-white tracking-tight">
+                    Potret Transformasi Kota Segara 2033
+                </h2>
+                <p class="text-sm sm:text-base text-gray-600 dark:text-gray-400 mt-2">
+                    Dokumentasi otentik berdirinya fasilitas industri ramah lingkungan, ruang terbuka hijau terpadu, pusat kesehatan anak, hingga armada transportasi baru.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Foto 1: Kawasan Industri Baru -->
+                <div class="rounded-3xl border border-gray-200 dark:border-gray-800 overflow-hidden bg-gray-50/50 dark:bg-gray-900 shadow-xs group">
+                    <div class="aspect-video w-full overflow-hidden">
+                        <img
+                            src={ImgIndustri.src}
+                            alt="Kawasan Industri Baru Resmi Beroperasi"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                            loading="lazy"
+                        />
+                    </div>
+                    <div class="p-5">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 block mb-1">Manufaktur Hijau</span>
+                        <h4 class="text-sm font-bold text-gray-900 dark:text-white mb-1">Kawasan Industri Baru Fase 3</h4>
+                        <p class="text-xs text-gray-500 dark:text-gray-400">Diresmikan 28 Mei 2033 dengan kewajiban 100% filter emisi cerobong pabrik.</p>
+                    </div>
+                </div>
+
+                <!-- Foto 2: RTH Taman Kota Ujung Muara -->
+                <div class="rounded-3xl border border-gray-200 dark:border-gray-800 overflow-hidden bg-gray-50/50 dark:bg-gray-900 shadow-xs group">
+                    <div class="aspect-video w-full overflow-hidden">
+                        <img
+                            src={ImgMei.src}
+                            alt="Peresmian Taman Kota Ujung Muara"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                            loading="lazy"
+                        />
+                    </div>
+                    <div class="p-5">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 block mb-1">Ruang Terbuka Hijau</span>
+                        <h4 class="text-sm font-bold text-gray-900 dark:text-white mb-1">Taman Kota Ujung Muara Fase 1</h4>
+                        <p class="text-xs text-gray-500 dark:text-gray-400">Danau retensi air hujan seluas 12 hektar dengan jalur pejalan kaki asri 2 kilometer.</p>
+                    </div>
+                </div>
+
+                <!-- Foto 3: Radar Cuaca Doppler -->
+                <div class="rounded-3xl border border-gray-200 dark:border-gray-800 overflow-hidden bg-gray-50/50 dark:bg-gray-900 shadow-xs group">
+                    <div class="aspect-video w-full overflow-hidden">
+                        <img
+                            src={ImgRadar.src}
+                            alt="Peresmian Stasiun Radar Cuaca"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                            loading="lazy"
+                        />
+                    </div>
+                    <div class="p-5">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400 block mb-1">Mitigasi Bencana</span>
+                        <h4 class="text-sm font-bold text-gray-900 dark:text-white mb-1">5 Stasiun Radar Cuaca Doppler</h4>
+                        <p class="text-xs text-gray-500 dark:text-gray-400">Investasi $156.250 pasca-tornado untuk pengawasan atmosfer real-time 24 jam.</p>
+                    </div>
+                </div>
+
+                <!-- Foto 4: Fasilitas Tanjung Karang -->
+                <div class="rounded-3xl border border-gray-200 dark:border-gray-800 overflow-hidden bg-gray-50/50 dark:bg-gray-900 shadow-xs group">
+                    <div class="aspect-video w-full overflow-hidden">
+                        <img
+                            src={ImgJul.src}
+                            alt="Fasilitas Terpadu Tanjung Karang"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                            loading="lazy"
+                        />
+                    </div>
+                    <div class="p-5">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 block mb-1">Pendidikan & Medis</span>
+                        <h4 class="text-sm font-bold text-gray-900 dark:text-white mb-1">Fasilitas Distrik Tanjung Karang</h4>
+                        <p class="text-xs text-gray-500 dark:text-gray-400">SD, High School, dan Klinik Kesehatan yang langsung aktif melayani 80-100 KK baru.</p>
+                    </div>
+                </div>
+
+                <!-- Foto 5: Bus Trans-Batavia -->
+                <div class="rounded-3xl border border-gray-200 dark:border-gray-800 overflow-hidden bg-gray-50/50 dark:bg-gray-900 shadow-xs group">
+                    <div class="aspect-video w-full overflow-hidden">
+                        <img
+                            src={ImgBusBatavia.src}
+                            alt="Bus Trans-Batavia di Koridor Lingkar"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                            loading="lazy"
+                        />
+                    </div>
+                    <div class="p-5">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 block mb-1">Armada Komuter</span>
+                        <h4 class="text-sm font-bold text-gray-900 dark:text-white mb-1">10 Bus Kapasitas Besar Eks Batavia</h4>
+                        <p class="text-xs text-gray-500 dark:text-gray-400">Memperkuat kapasitas angkut penumpang pada rute lingkar dan arteri penghubung distrik.</p>
+                    </div>
+                </div>
+
+                <!-- Foto 6: Childcare Center -->
+                <div class="rounded-3xl border border-gray-200 dark:border-gray-800 overflow-hidden bg-gray-50/50 dark:bg-gray-900 shadow-xs group">
+                    <div class="aspect-video w-full overflow-hidden">
+                        <img
+                            src={ImgNov.src}
+                            alt="Child Health Center Pemkot Segara"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                            loading="lazy"
+                        />
+                    </div>
+                    <div class="p-5">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400 block mb-1">Kesehatan Keluarga</span>
+                        <h4 class="text-sm font-bold text-gray-900 dark:text-white mb-1">Tiga Child Health Center</h4>
+                        <p class="text-xs text-gray-500 dark:text-gray-400">Diresmikan November 2033 serentak di 3 distrik guna pemulihan trauma anak dan balita.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== STATUS PROYEK STRATEGIS KOTA SEGARA ==================== -->
+    <section class="py-16 bg-slate-50/70 dark:bg-gray-900 border-t border-gray-200 dark:border-gray-800 transition-colors">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="max-w-3xl mb-12">
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-purple-100 text-purple-800 dark:bg-purple-900/50 dark:text-purple-300">
+                    Akuntabilitas Konstruksi
+                </span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold mt-2 text-gray-900 dark:text-white tracking-tight">
+                    Matriks Capaian Proyek Strategis Kota Segara
+                </h2>
+                <p class="text-sm sm:text-base text-gray-600 dark:text-gray-400 mt-2">
+                    Seluruh 14 proyek pembangunan fisik tahun anggaran 2033 telah rampung 100%. Fokus tahun 2034 kini beralih pada pengembangan <strong>Bursa Efek Segara</strong> dan <strong>Sektor Baru Pemukiman Dataran Hijau</strong>.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {projects.map((p, idx) => (
+                    <div class="bg-white dark:bg-gray-900 p-5 rounded-3xl border border-gray-200 dark:border-gray-800 shadow-xs flex flex-col justify-between hover:border-blue-300 dark:hover:border-blue-600 transition-all">
+                        <div>
+                            <div class="flex items-center justify-between text-xs mb-1.5">
+                                <span class="font-bold text-gray-400">#{idx + 1}</span>
+                                <span class={`text-[10px] font-bold px-2.5 py-0.5 rounded-full text-white ${p.badge}`}>
+                                    {p.status}
+                                </span>
+                            </div>
+                            <h4 class="text-sm font-bold text-gray-900 dark:text-white mb-1">
+                                {p.name}
+                            </h4>
+                            <p class="text-xs text-gray-500 dark:text-gray-400 mb-2">
+                                {p.note} • <span class="font-mono">{p.budget}</span>
+                            </p>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-[11px] font-semibold text-gray-600 dark:text-gray-400 mb-1">
+                                <span>Progres Fisik</span>
+                                <span>{p.progress}%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 dark:bg-gray-800 h-2 rounded-full overflow-hidden">
+                                <div class={`h-2 rounded-full ${p.progress === 100 ? 'bg-emerald-500' : p.progress >= 30 ? 'bg-blue-600' : 'bg-amber-500'}`} style={`width: ${p.progress}%`}></div>
+                            </div>
+                        </div>
+                    </div>
+                ))}
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== RENCANA STRATEGIS 2034 & PENGESAHAN ==================== -->
+    <section class="py-16 bg-white dark:bg-gray-950 border-t border-gray-200 dark:border-gray-800 transition-colors">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="max-w-3xl mb-12">
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-800 dark:bg-blue-900/50 dark:text-blue-300">
+                    Arah Kebijakan
+                </span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold mt-2 text-gray-900 dark:text-white tracking-tight">
+                    Empat Pilar Rencana Strategis Tahun Anggaran 2034
+                </h2>
+                <p class="text-sm sm:text-base text-gray-600 dark:text-gray-400 mt-2">
+                    Fokus pemerintahan beralih dari pembangunan gedung tunggal menuju konsolidasi distrik terpadu, pemulihan kas, dan tata kelola transparan.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+                <div class="p-6 rounded-3xl bg-gray-50/70 dark:bg-gray-800/40 border border-gray-200 dark:border-gray-800 shadow-xs">
+                    <div class="w-8 h-8 rounded-xl bg-blue-600 text-white font-bold flex items-center justify-center mb-4">1</div>
+                    <h4 class="font-bold text-gray-900 dark:text-white mb-2 text-sm">Konsolidasi & Pemulihan Kas</h4>
+                    <p class="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">
+                        Pengendalian belanja modal fisik baru di Q1 2034 untuk memulihkan cadangan kas daerah ke batas aman di atas $30.000.
+                    </p>
+                </div>
+
+                <div class="p-6 rounded-3xl bg-gray-50/70 dark:bg-gray-800/40 border border-gray-200 dark:border-gray-800 shadow-xs">
+                    <div class="w-8 h-8 rounded-xl bg-teal-600 text-white font-bold flex items-center justify-center mb-4">2</div>
+                    <h4 class="font-bold text-gray-900 dark:text-white mb-2 text-sm">Bursa Efek Segara</h4>
+                    <p class="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">
+                        Pembangunan Bursa Efek Segara (Segara Exchange), bursa pasar modal pertama di luar Batavia, pada kawasan mixed-use Dataran Hijau.
+                    </p>
+                </div>
+
+                <div class="p-6 rounded-3xl bg-gray-50/70 dark:bg-gray-800/40 border border-gray-200 dark:border-gray-800 shadow-xs">
+                    <div class="w-8 h-8 rounded-xl bg-amber-600 text-white font-bold flex items-center justify-center mb-4">3</div>
+                    <h4 class="font-bold text-gray-900 dark:text-white mb-2 text-sm">Sektor Baru Dataran Hijau</h4>
+                    <p class="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">
+                        Perluasan hunian dan kawasan mixed-use di distrik modern Dataran Hijau untuk memenuhi kebutuhan perumahan warga dan pekerja kawasan industri.
+                    </p>
+                </div>
+
+                <div class="p-6 rounded-3xl bg-gray-50/70 dark:bg-gray-800/40 border border-gray-200 dark:border-gray-800 shadow-xs">
+                    <div class="w-8 h-8 rounded-xl bg-rose-600 text-white font-bold flex items-center justify-center mb-4">4</div>
+                    <h4 class="font-bold text-gray-900 dark:text-white mb-2 text-sm">Mitigasi Maritim & Sensor Buoy</h4>
+                    <p class="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">
+                        Pengadaan pelampung sensor tsunami laut (tsunami buoy) dan penataan sabuk hijau tanggul pesisir Pasir Putih.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Lembar Pengesahan Resmi (Clean, Light & Crisp) -->
+            <div class="p-8 sm:p-12 rounded-3xl bg-slate-50/80 dark:bg-slate-800/60 border border-blue-200/80 dark:border-slate-700 text-center max-w-3xl mx-auto shadow-sm print-break-before">
+                <span class="text-xs font-bold uppercase tracking-widest text-gray-400 dark:text-slate-400">Lembar Pengesahan Dokumen Negara</span>
+                <h3 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mt-2 mb-8">
+                    Pemerintah Kota Segara
+                </h3>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 text-center pt-4">
+                    <div>
+                        <p class="text-xs text-gray-500 dark:text-gray-400 mb-12">Disusun dan Dipertanggungjawabkan Oleh:</p>
+                        <p class="font-bold text-gray-900 dark:text-white border-b border-gray-300 dark:border-gray-600 pb-1 inline-block">
+                            AKE RIYU
+                        </p>
+                        <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Kepala Badan Pengelola Keuangan Daerah</p>
+                        <p class="text-[11px] font-mono text-gray-400">NIP. 203101 2 002 04</p>
+                    </div>
+
+                    <div>
+                        <p class="text-xs text-gray-500 dark:text-gray-400 mb-12">Disetujui dan Disahkan Oleh:</p>
+                        <p class="font-bold text-gray-900 dark:text-white border-b border-gray-300 dark:border-gray-600 pb-1 inline-block">
+                            HEKSU HOWAITO
+                        </p>
+                        <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Wali Kota Segara</p>
+                        <p class="text-[11px] font-mono text-gray-400">Kota Segara, 18 Februari 2034</p>
+                    </div>
+                </div>
+
+                <div class="mt-10 pt-6 border-t border-gray-200 dark:border-slate-700 text-xs text-gray-500 italic">
+                    "Bersama membangun Kota Segara yang tangguh, transparan, dan berkelanjutan."
+                </div>
+            </div>
+        </div>
+    </section>
+</Layout>

@@ -7,6 +7,7 @@ import { getCollection } from "astro:content";
 import StatCard from "../components/StatCard.astro";
 import QuickLinkCard from "../components/QuickLinkCard.astro";
 import NewsCard from "../components/NewsCard.astro";
+import CtaSection from "../components/tentang/CtaSection.astro";
 
 const allNews = await getCollection("news");
 const sortedNews = allNews.sort(
@@ -44,7 +45,7 @@ const latestNews = sortedNews.slice(0, 6);
     <section class="py-16 bg-base-200">
         <div class="max-w-6xl mx-auto px-4">
             <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
-                <StatCard title="Populasi" value="5.000+" desc="±5.200 jiwa">
+                <StatCard title="Populasi" value="14.000+" desc="±14.000 jiwa">
                     <svg
                         xmlns="http://www.w3.org/2000/svg"
                         class="h-8 w-8"
@@ -60,7 +61,7 @@ const latestNews = sortedNews.slice(0, 6);
                         ></path>
                     </svg>
                 </StatCard>
-                <StatCard title="Distrik" value="4" desc="Masih Dalam Ekspansi">
+                <StatCard title="Distrik" value="7" desc="Masih Dalam Ekspansi">
                     <svg
                         xmlns="http://www.w3.org/2000/svg"
                         class="h-8 w-8"
@@ -78,7 +79,7 @@ const latestNews = sortedNews.slice(0, 6);
                 </StatCard>
                 <StatCard
                     title="Luas Wilayah"
-                    value="42km"
+                    value="42 km²"
                     desc="Termasuk perairan"
                 >
                     <svg
@@ -111,7 +112,7 @@ const latestNews = sortedNews.slice(0, 6);
                     Akses cepat layanan pemerintahan Kota Segara
                 </p>
             </div>
-            <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+            <div class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-4">
                 <QuickLinkCard
                     title="Transportasi"
                     link="/fasilitas/transportasi"
@@ -130,6 +131,28 @@ const latestNews = sortedNews.slice(0, 6);
                             fill-rule="evenodd"
                             d="M12 2C8.229 2 6.343 2 5.172 3.172C4.108 4.235 4.01 5.886 4 9H3a1 1 0 0 0-1 1v1a1 1 0 0 0 .4.8L4 13c.01 3.114.108 4.765 1.172 5.828c.242.243.514.435.828.587V21a1 1 0 0 0 1 1h1.5a1 1 0 0 0 1-1v-1.018C10.227 20 11.054 20 12 20s1.773 0 2.5-.018V21a1 1 0 0 0 1 1H17a1 1 0 0 0 1-1v-1.585a3 3 0 0 0 .828-.587C19.892 17.765 19.991 16.114 20 13l1.6-1.2a1 1 0 0 0 .4-.8v-1a1 1 0 0 0-1-1h-1c-.01-3.114-.108-4.765-1.172-5.828C17.657 2 15.771 2 12 2M5.5 9.5c0 1.414 0 2.121.44 2.56c.439.44 1.146.44 2.56.44h7c1.414 0 2.121 0 2.56-.44c.44-.439.44-1.146.44-2.56V7c0-1.414 0-2.121-.44-2.56C17.622 4 16.915 4 15.5 4h-7c-1.414 0-2.121 0-2.56.44C5.5 4.878 5.5 5.585 5.5 7zm.75 6.5a.75.75 0 0 1 .75-.75h1.5a.75.75 0 0 1 0 1.5H7a.75.75 0 0 1-.75-.75m11.5 0a.75.75 0 0 0-.75-.75h-1.5a.75.75 0 0 0 0 1.5H17a.75.75 0 0 0 .75-.75"
                             clip-rule="evenodd"></path>
+                    </svg>
+                </QuickLinkCard>
+                <QuickLinkCard
+                    title="Akses"
+                    link="/fasilitas/akses"
+                    desc="Exit Tol & Stasiun"
+                    iconBgColor="bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400"
+                >
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="1.5em"
+                        height="1.5em"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                    >
+                        <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            d="M9 6.75V15m6-6v8.25m.503 3.498 4.875-2.437c.381-.19.622-.58.622-1.006V4.82c0-.836-.88-1.38-1.628-1.006l-3.869 1.934c-.317.159-.69.159-1.006 0L9.503 3.252a1.125 1.125 0 0 0-1.006 0L3.622 5.689C3.24 5.88 3 6.27 3 6.695V19.18c0 .836.88 1.38 1.628 1.006l3.869-1.934c.317-.159.69-.159 1.006 0l4.994 2.497c.317.158.69.158 1.006 0Z"
+                        ></path>
                     </svg>
                 </QuickLinkCard>
                 <!-- <QuickLinkCard
@@ -219,12 +242,16 @@ const latestNews = sortedNews.slice(0, 6);
                         xmlns="http://www.w3.org/2000/svg"
                         width="1.5em"
                         height="1.5em"
-                        viewBox="0 0 28 28"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.5"
                     >
-                        <path d="M0 0h28v28H0z" fill="none"></path>
+                        <path d="M0 0h24v24H0z" fill="none"></path>
                         <path
-                            fill="currentColor"
-                            d="M22.155 2.978A7.697 7.697 0 0 0 11.64 5.795l-.29.502a.75.75 0 0 0 .275 1.024l5.461 3.153l-3.268 5.72l-.068-.001c-3.158 0-5.893 1.832-7.522 4.422q.279-.1.586-.113a2 2 0 0 1 1.98 1.37c.595 1.798 2.767 1.7 3.315.107a2 2 0 0 1 3.782 0c.548 1.593 2.72 1.691 3.316-.108a2 2 0 0 1 1.994-1.368c-1.332-2.058-3.368-3.62-5.757-4.131l2.941-5.148l5.273 3.045a.75.75 0 0 0 1.025-.275l.29-.501a7.697 7.697 0 0 0-2.818-10.515M7.607 22.264a.75.75 0 0 0-1.44.058c-.255 1.042-.738 1.614-1.288 1.946c-.576.348-1.31.482-2.129.482a.75.75 0 0 0 0 1.5c.957 0 2-.152 2.904-.698a4 4 0 0 0 1.327-1.309c1.789 2.282 5.282 2.27 7.019-.024c1.765 2.33 5.34 2.306 7.103-.086a5.19 5.19 0 0 0 4.147 2.117a.75.75 0 1 0 0-1.5c-1.475 0-2.945-.96-3.43-2.478a.75.75 0 0 0-1.427-.008c-.963 2.909-4.738 2.872-5.684.121a.75.75 0 0 0-1.418 0c-.946 2.751-4.72 2.788-5.684-.12"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            d="M2.25 18 9 11.25l4.306 4.306a11.95 11.95 0 0 1 5.814-5.518l2.74-1.22m0 0-5.94-2.281m5.94 2.28-2.28 5.941"
                         ></path>
                     </svg>
                 </QuickLinkCard>
@@ -392,4 +419,24 @@ const latestNews = sortedNews.slice(0, 6);
             </div>
         </div>
     </section>
+
+    <!-- ==================== PERKEMBANGAN TERKINI ==================== -->
+    <CtaSection
+        heading="Perkembangan"
+        accent="Terkini"
+        description="Ikuti capaian dan pertanggungjawaban pembangunan Kota Segara melalui Laporan Perkembangan Tahunan serta arsip publikasi resmi Balai Kota."
+    >
+        <a
+            href="/publikasi/laporan-tahunan-2033"
+            class="text-white bg-blue-700 hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-700 focus:ring-4 focus:ring-blue-300 dark:focus:ring-blue-800 font-medium rounded-xl text-sm px-5 py-2.5 transition-colors shadow-xs"
+        >
+            Laporan Tahunan 2033
+        </a>
+        <a
+            href="/publikasi"
+            class="text-gray-900 dark:text-white bg-gray-100 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 font-medium rounded-xl text-sm px-5 py-2.5 transition-colors border border-gray-200 dark:border-gray-600"
+        >
+            Semua Publikasi
+        </a>
+    </CtaSection>
 </Layout>

@@ -11,6 +11,11 @@ import CtaSection from "../../components/tentang/CtaSection.astro";
 import CityLandscape from "../../assets/images/city-landscape-2031.webp";
 import PasirBatu from "../../assets/images/tentang/pasir-batu-2031.webp";
 import UjungMuara from "../../assets/images/tentang/ujung-muara-2031.webp";
+import SegaraMap from "../../assets/images/tentang/segara-q2-2034.webp";
+import KarangTengah from "../../assets/berita/2034/mini-distrik-karang-tengah.webp";
+import DataranHijau from "../../assets/berita/2034/datar_hijau_luas.webp";
+import KawasanIndustri from "../../assets/berita/2034/contraflow-tol-industri.webp";
+import TanjungKarang from "../../assets/berita/2034/peresmian-community-school.webp";
 ---
 
 <Layout
@@ -49,13 +54,40 @@ import UjungMuara from "../../assets/images/tentang/ujung-muara-2031.webp";
         </div>
     </section>
 
+    <!-- ==================== PETA KOTA ==================== -->
+    <section class="pb-16">
+        <div class="max-w-6xl mx-auto px-4">
+            <SectionTitle label="Peta" accent="Kota Segara" />
+            <p class="text-body mb-6">
+                Peta orientasi wilayah Kota Segara per kuartal II 2034,
+                mencakup pembagian distrik, jaringan jalan utama, dan kawasan
+                pengembangan terkini.
+            </p>
+
+            <figure>
+                <img
+                    src={SegaraMap.src}
+                    alt="Peta Wilayah Kota Segara Kuartal II 2034"
+                    class="w-full rounded-2xl border border-gray-200 dark:border-gray-800"
+                    loading="lazy"
+                    decoding="async"
+                />
+                <figcaption
+                    class="mt-3 text-sm text-gray-500 dark:text-gray-400"
+                >
+                    Peta Wilayah Kota Segara — Kuartal II 2034.
+                </figcaption>
+            </figure>
+        </div>
+    </section>
+
     <!-- ==================== QUICK STATS ==================== -->
     <section
         class="py-12 bg-gray-50 dark:bg-gray-900/50 border-y border-gray-200 dark:border-gray-800 transition-colors duration-200"
     >
         <div class="max-w-6xl mx-auto px-4">
             <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-                <StatCard title="Populasi" value="5.000+" desc="±5.200 jiwa">
+                <StatCard title="Populasi" value="14.000+" desc="±14.000 jiwa">
                     <svg
                         xmlns="http://www.w3.org/2000/svg"
                         class="h-8 w-8 text-blue-600 dark:text-blue-400"
@@ -73,7 +105,7 @@ import UjungMuara from "../../assets/images/tentang/ujung-muara-2031.webp";
                 </StatCard>
                 <StatCard
                     title="Distrik"
-                    value="4"
+                    value="7"
                     desc="Masih Dalam Ekspansi"
                     iconBgColor="bg-purple-50 dark:bg-purple-900/30"
                 >
@@ -222,27 +254,52 @@ import UjungMuara from "../../assets/images/tentang/ujung-muara-2031.webp";
             <SectionTitle label="Wilayah" accent="Distrik" />
 
             <p class="text-body mb-8">
-                Kota Segara terdiri dari 3 distrik utama dengan karakter
-                masing-masing.
+                Kota Segara terdiri dari 7 distrik dengan karakter
+                masing-masing, dari kawasan pesisir bersejarah hingga wilayah
+                perluasan modern yang terus tumbuh.
             </p>
 
-            <div class="grid md:grid-cols-3 gap-6">
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                 <DistrictCard
                     image={UjungMuara}
                     title="Ujung Muara"
-                    summary="Distrik industri dan pergudangan. Nadi ekonomi Kota Segara dengan kawasan Ujung Muara sebagai pusat logistik utama."
+                    summary="Distrik pusat pendidikan dan pemerintahan awal kota. Menampung Gedung Pelayanan Publik dan Kampus Utama Universitas Segara."
                 />
 
                 <DistrictCard
                     image={PasirBatu}
                     title="Pasir Batu"
-                    summary="Distrik baru yang dikembangkan oleh Segara. Merupakan sebuah distrik baru untuk menjadi penyangga distrik Pasir Putih."
+                    summary="Wilayah perbukitan transit dengan Stasiun KAJJ Pasir Batu berkonsep TOD, kini menjadi pusat penampungan relokasi warga."
                 />
 
                 <DistrictCard
                     image={CityLandscape}
                     title="Pasir Putih"
-                    summary="Distrik residensial paling padat. Pusat keramaian dan kegiatan warga dengan akses langsung ke berbagai fasilitas kota."
+                    summary="Wilayah pesisir bersejarah, pusat wisata bahari dan pemukiman paling padat, dengan simpul exit tol utama kota."
+                />
+
+                <DistrictCard
+                    image={TanjungKarang}
+                    title="Tanjung Karang"
+                    summary="Distrik pemukiman terencana baru yang diresmikan Juli 2033, dilengkapi community school terpadu."
+                />
+
+                <DistrictCard
+                    image={KawasanIndustri}
+                    title="Kawasan Industri Baru"
+                    summary="Zona manufaktur dan pergudangan raksasa yang menjadi nadi ekonomi kota, dengan akses jembatan tol yang masih ditangani lewat contraflow."
+                />
+
+                <DistrictCard
+                    image={DataranHijau}
+                    title="Dataran Hijau (DHCBD)"
+                    summary="Distrik perluasan modern berkonsep mixed-use, rumah bagi Pusat Kantor Pos Sagara, exit tol baru, dan Bursa Efek Segara."
+                />
+
+                <DistrictCard
+                    image={KarangTengah}
+                    title="Karang Tengah"
+                    summary="Mini-distrik apartemen medium-rise yang dibangun kilat pada April 2034 untuk mengerek pemasukan kas pajak kota."
                 />
             </div>
         </div>

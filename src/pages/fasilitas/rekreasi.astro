@@ -4,35 +4,66 @@ import Header from "../../components/Header.astro";
 import SectionTitle from "../../components/SectionTitle.astro";
 import DistrictCard from "../../components/DistrictCard.astro";
 
+import TamanUjungMuara from "../../assets/berita/2033/peresmian-taman-ujung-muara.webp";
+import TamanPasirBatu from "../../assets/berita/2032/nama-pasir-batu.webp";
+import TamanKarangTengah from "../../assets/berita/2034/mini-distrik-karang-tengah.webp";
+import PesisirPasirPutih from "../../assets/berita/2033/malam-kelabu-pasir-putih.webp";
 ---
 
 <Layout
     title="Rekreasi — Kota Segara"
-    description="Informasi dan perkembangan terbaru seputar tempat rekreasi di Kota Segara."
+    description="Destinasi rekreasi dan ruang terbuka hijau di Kota Segara."
 >
     <!-- Header -->
     <Header
         title="Rekreasi"
-        description="Informasi dan perkembangan terbaru seputar tempat rekreasi di Kota Segara yang tersedia."
+        description="Destinasi rekreasi dan ruang terbuka hijau di Kota Segara yang tersedia."
     />
 
-    <!-- Taman Kota Segara -->
+    <!-- Destinasi Rekreasi -->
     <section class="max-w-6xl mx-auto px-4 py-12">
-        <SectionTitle label="Taman Kota" accent="Segara" />
+        <SectionTitle label="Destinasi" accent="Rekreasi" />
         <p
-        class="text-body"
+            class="text-body"
         >
-            Taman Kota yang sedang dikembangkan sebagai bagian dari pengembangan
-            Ruang Terbuka Hijau di Kota Segara. Taman ini terletak di Distrik
-            Ujung Muara dimana mengombinasikan suasana ruang hijau dengan
-            rekreasi pinggi pantai.
+            Kota Segara menghadirkan berbagai destinasi rekreasi mulai dari
+            ruang terbuka hijau (RTH) berskala kota hingga wisata bahari di
+            kawasan pesisir. Taman Kota Ujung Muara sendiri telah resmi
+            diresmikan pada 8 Mei 2033 dan kini menjadi salah satu ruang publik
+            andalan warga.
         </p>
 
-        <p
-            class="mt-6 text-body"
-        >
-            Pembangunan Taman Kota ini dimulai di awal tahun 2033, dan
-            diekspektasikan selesai di pertangahan tahun 2033.
-        </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
+            <DistrictCard
+                image={TamanUjungMuara}
+                title="Taman Kota Ujung Muara"
+                summary="Ruang terbuka hijau andalan kota dengan jalur pedestrian
+                sepanjang 2 km dan danau retensi yang berfungsi sebagai
+                pengendali banjir. Diresmikan pada 8 Mei 2033."
+            />
+
+            <DistrictCard
+                image={TamanPasirBatu}
+                title="Taman Lingkungan Batu"
+                summary="Taman lingkungan kecil di Distrik Pasir Batu yang
+                dikembangkan di sekitar batu ikonik khas daerah tersebut."
+            />
+
+            <DistrictCard
+                image={TamanKarangTengah}
+                title="Taman Bermain Komunitas Karang Tengah"
+                summary="Taman bermain keluarga dengan jalur pedestrian di mini
+                distrik Karang Tengah, hadir sebagai bagian dari pembangunan
+                kawasan pada April 2034."
+            />
+
+            <DistrictCard
+                image={PesisirPasirPutih}
+                title="Pesisir & Wisata Bahari Pasir Putih"
+                summary="Kawasan pesisir bersejarah yang menjadi pusat wisata
+                bahari kota, dengan panorama laut dan aktivitas warga di tepi
+                pantai."
+            />
+        </div>
     </section>
 </Layout>
