@@ -28,15 +28,13 @@ Sebagai langkah sementara, **BMS mengalihkan jalur siaran peringatan** ke jaring
 
 ## 📰 The Segara Post (Ironi Mitigasi: Menara Peringatan yang Kena Musibah)
 
-**ANALISIS INFRASTRUKTUR & KEBENCANAAN** — Ada ironi pahit di bukit pemancar malam ini. Infrastruktur yang dibangun khusus untuk memperingatkan warga, justru menjadi korban dari bencana yang seharusnya ia waspadai.
+**PENELUSURAN *THE SEGARA POST*** — Redaksi menelusuri riwayat kesiapan peringatan dini Kota Segara, dan menemukan pola yang mengganggu: hampir setiap kemajuan selalu datang setelah bencana lebih dulu memakan korban.
 
-Pemerhati mitigasi bencana *The Segara Post* menyoroti bahwa hilangnya dua menara radio sekaligus membuka satu celah yang selama ini luput diaudit.
+Catatan kami menyusun urutannya. Sebelum tornado menerjang Pasir Batu dan Pasir Putih pada Oktober 2033, kota hanya mengandalkan sirine terbatas. Setelah ratusan nyawa melayang, barulah lima radar Doppler Cuaca dibangun dan Badan Meteorologi Segara diberi kewenangan penuh. Sebelum jembatan tol industri runtuh awal 2034, tidak ada audit material berkala; setelahnya, dugaan korupsi baru diusut.
 
-> "Kita sibuk menghitung jumlah sirine dan radar, tapi lupa menanyakan satu hal sederhana: bagaimana kalau justru jaringan pengumumannya sendiri yang tersambar? Dua menara lumpuh bersamaan menunjukkan kita masih bertumpu pada titik tunggal (*single point of failure*). Sistem peringatan dini yang tangguh harus punya lapisan cadangan — menara darurat bergerak, pemancar seluler, bahkan sirine yang tak bergantung pada satu jaringan pemancar," ulas analis mitigasi bencana *The Segara Post*.
+Malam ini peringatan dini kembali menjadi sasaran. Dari data yang dihimpun redaksi, dua menara pemancar yang terbakar tergabung dalam satu jaringan tunggal tanpa pemancar cadangan yang aktif untuk mengambil alih siaran. Dari seluruh armada Damkar, tidak satu pun unit memiliki kemampuan pemadaman ketinggian. Peta risiko kebakaran untuk aset vital berupa menara dan instalasi tegangan juga belum pernah dipublikasikan ke publik.
 
-Ketiadaan kemampuan pemadaman udara sendiri menjadi sorotan. Menara tinggi dan instalasi tegangan adalah objek yang sejak awal seharusnya dipetakan sebagai risiko kebakaran khusus (*special fire risk*). Selama ini kota mengandalkan alat darat yang jelas tidak menjangkau ketinggian tersebut, dan baru tergerak mencari helikopter setelah api membesar.
-
-*The Segara Post* mendesak Pemkot memublikasikan peta risiko kebakaran infrastruktur vital, menyiapkan protokol pemadaman ketinggian jauh hari, serta mempercepat penggandaan jalur pemancar peringatan. Peringatan bencana tidak boleh mati di saat ia paling dibutuhkan.
+Temuan itu belum tentu berarti kelalaian. Bisa jadi ia hanya keterbatasan anggaran yang menumpuk bertahun-tahun. Namun satu kesimpulan tetap berlaku: kota ini berkali-kali belajar kesiapan dari korban, bukan sebelum korban jatuh. Pertanyaan yang kini tinggal di meja Pemkot sederhana saja—apakah malam ini akan menjadi bab berikutnya dari pola yang sama, atau bab terakhirnya?
 
 ---
 

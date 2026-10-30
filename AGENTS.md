@@ -14,7 +14,7 @@ Dokumen ini adalah panduan resmi dan komprehensif bagi seluruh AI agent (Antigra
 4. [Pedoman Penulisan Berita (News Writing Standard)](#4-pedoman-penulisan-berita-news-writing-standard)
 5. [Sistem Publikasi Laporan Tahunan (Annual Report)](#5-sistem-publikasi-laporan-tahunan-annual-report)
 6. [Geografi Distrik & Garis Waktu Lore (2031–2034)](#6-geografi-distrik--garis-waktu-lore-20312034)
-7. [Status Terkini Kota (Handover State per Pertengahan 2034)](#7-status-terkini-kota-handover-state-per-pertengahan-2034)
+7. [Status Terkini Kota (Handover State per Awal Oktober 2034)](#7-status-terkini-kota-handover-state-per-awal-oktober-2034)
 8. [Aturan Kolaborasi & Kebiasaan Pengguna (Fakhri)](#8-aturan-kolaborasi--kebiasaan-pengguna-fakhri)
 
 ---
@@ -163,10 +163,19 @@ Seluruh artikel baru **wajib seragam** dengan konvensi arsip yang sudah terbentu
 2. **Header media WAJIB berdeskriptor**: selalu bubuhkan parenthetical singkat yang merangkum sudut pandang section, contoh `## 📰 The Segara Post (Independensi Lembaga & Transparansi Seleksi)` dan `## 📰 Radar Segara (Pasar Sepi, Sirine Berbunyi & Warga Bertahan di Rumah)`. Header media tanpa parenthetical dianggap menyimpang dari gaya rumah.
 3. **Header medsos**: `## 💬 Gaduh di Media Sosial (#Tagar1 #Tagar2 #Tagar3)`, isi 3–5 tagar tematik.
 4. **Dateline tebal di awal section**: setiap section dibuka `**LOKASI** — ...` (mis. `**BALAI KOTA** —`, `**PASIR PUTIH** —`) atau `**ANALISIS ...** —` untuk media. Penanda gaya ini tidak boleh dihilangkan.
-5. **Pola sudut pandang**: *The Segara Post* dibuka dateline `**ANALISIS ...** —` (mis. `**ANALISIS EKONOMI & PASAR MODAL** —`), disusul framing yang menjadikan media sebagai subjek ("penelusuran/laporan mendalam/pemerhati ... *The Segara Post*"), lalu satu **blockquote kutipan analis/sumber** yang diatribusikan (`ulas/ujar/tulis analis ... *The Segara Post*`). **Jangan** memakai headline ALL-CAPS + daftar bernomor "Pertama/Kedua/Ketiga" sebagai kerangka utama. *Radar Segara* dibuka dateline lokasi lalu reproduksi lapangan ("Pantauan tim redaksi *Radar Segara* ...") dan 2–3 kutipan warga (nama + usia + profesi/distrik, dengan kata pengantar `ujar/keluh/ucap/tutur/sembur`).
+5. **Pola sudut pandang**: *The Segara Post* dibuka dateline `**ANALISIS ...** —` (mis. `**ANALISIS EKONOMI & PASAR MODAL** —`), disusul framing yang menjadikan media sebagai subjek ("penelusuran/laporan mendalam/pemerhati ... *The Segara Post*"), lalu satu **blockquote kutipan analis/sumber** yang diatribusikan (`ulas/ujar/tulis analis ... *The Segara Post*`). **Jangan** memakai headline ALL-CAPS + daftar bernomor "Pertama/Kedua/Ketiga" sebagai kerangka utama.
+   * ⚠️ **ANTI-FORMULA (WAJIB VARIASI)**: hindari pola kaku *framing → 1 kutipan analis → "The Segara Post mendesak Pemkot…"* yang berulang tiap berita. Rotasi **5 format** berikut agar tidak ketebakan:
+     1. **Analis tunggal (klasik)** — satu blockquote analis. Pakai sesekali saja, bukan default.
+     2. **Dua kutipan berseberangan** — analis optimistis vs skeptis (*bull vs bear*) yang berdebat; tunjukkan ketegangan, jangan menyimpulkan membosankan.
+     3. **Reportase penelusuran** — dateline `**PENELUSURAN *THE SEGARA POST*** —`; redaksi mengutip dokumen/angka yang "diperoleh", inventarisasi temuan, bukan pendapat.
+     4. **Data-first** — buka dengan satu angka/perbandingan mencolok (fiskal, occupancy, traffic, korban), lalu interpretasi singkat.
+     5. **Kolom/editorial bernada** — suara redaksi lebih sastrawi/wry, boleh bertanda tangan kolumnis fiktif; boleh menutup dengan analogi riwayat kota (tsunami 2033, tornado, skandal tol) atau punchline.
+   * **Kalimat penutup**: JANGAN selalu "… mendesak Pemkot memublikasikan …". Ganti bergilir dengan pertanyaan retoris, proyeksi/peringatan bersyarat ("Selama X tidak dibenahi, Y tinggal menunggu waktu"), atau "Indikator yang perlu diawasi: …".
+   * *Radar Segara* dibuka dateline lokasi lalu reproduksi lapangan ("Pantauan tim redaksi *Radar Segara* ...") dan 2–3 kutipan warga (nama + usia + profesi/distrik, dengan kata pengantar `ujar/keluh/ucap/tutur/sembur`).
 6. **Wawancara tidak dipecah jadi section sendiri** di dalam artikel peresmian. Pernyataan tokoh — termasuk wawancara terpisah seperti Ake Riyu — dirangkai sebagai paragraf + blockquote di dalam section pemerintah yang relevan. Format wawancara berdiri sendiri (satu meja, tanya-jawab) hanya untuk artikel wawancara khusus.
 7. **Nada prosa**: padat dan berita, hindari esai bertele-tele. Istilah teknis boleh diberi glosarium Inggris dalam *italic* di tanda kurung (mis. *mixed-use*, *contraflow*).
 8. **Proporsi**: section pemerintah paling detail (3–6 paragraf), section media 3–5 paragraf, section medsos 5 komentar dengan username bervariasi.
+9. **Format satu-media (opsional)**: artikel yang murni suasana/laporan lapangan (bukan kebijakan/peresmian) boleh memakai **satu media saja** — umumnya `## 📰 Radar Segara (...)`, tanpa section Humas/TSP/medsos. Pakai hemat, untuk reportase warna/suasana yang tidak butuh 4 perspektif.
 
 ### Tips & Catatan Gaya Penulisan Berita:
 1. **Refresh Akun Media Sosial**: Jangan memakai nama akun netizen yang itu-itu saja di setiap berita. Variasikan nama akun, persona (mahasiswa, pengusaha pabrik, bapak-bapak pos ronda, komuter), dan gaya bicaranya.
@@ -253,20 +262,51 @@ Mulai Tahun Anggaran 2033 (yang dirilis Februari 2034), sistem pelaporan kota me
   * Peresmian **Gedung Bursa Efek Segara (Segara Exchange)** — bursa modal pertama di luar Batavia — sekaligus pembukaan kawasan **mixed-use Dataran Hijau** (residensial + perkantoran).
   * BMS mengeluarkan **Peringatan Dini Cuaca Ekstrem disertai petir**; warga diminta tetap di rumah hingga peringatan resmi dicabut.
   * Sambaran petir berintensitas tinggi menghanguskan beberapa menara **SUTET**; listrik **Dataran Hijau, Karang Tengah, & sebagian Hijau Datar padam** dini hari. PLS (Kepala **Setrumiadi**) menargetkan pemulihan secepatnya.
-  * **Dua menara Radio Peringatan Bencana** tersambar petir & terbakar. Damkar (Kepala **Damar Bara**) kesulitan memadamkan (komponen listrik + ketinggian menara); Walikota Heksu menjajaki pinjaman **helikopter pemadam udara** dari kota tetangga. BMS mengalihkan siaran ke sirine & kanal digital.
+  * **Dua menara Radio Peringatan Bencana** tersambar petir & terbakar. Damkar (Kepala **Damar Bara**) kesulitan memadamkan (komponen listrik + ketinggian menara); Walikota Heksu menjajaki pinjaman **helikopter pemadam udara** dari kota tetangga. BMS mengalihkan siaran ke sirine & kanal digital. **Esoknya** helikopter pemadam tiba & api dua menara berhasil dipadamkan tuntas; siaran peringatan berangsur pulih.
+  * Zona perkantoran **mixed-use Dataran Hijau** mulai terisi; gedung-gedung kantor tinggi memasuki tahap struktur, dipandang sebagai dampak kehadiran **Segara Exchange (BES)** & membaiknya akses exit tol.
+  * **Kawasan Industri Baru** yang sempat lengang pasca-robohnya jembatan tol kembali bergeliat; pabrik-pabrik baru mulai dibangun. Heksu mengaku baru tahu dari laporan, lalu merespons positif & menjanjikan dukungan penuh bagi dunia industri.
+  * Sebagai evaluasi kebencanaan, Walikota Heksu mengumumkan pembangunan **Depot Helikopter Pemadam Kebakaran** (hanggar + *helipad* + penyimpanan air/foam + latihan kru) guna menangani kebakaran gedung tinggi, hutan, & gunung. Target 1–2 bulan, didorong jadi **proyek prioritas kota** (percepatan perizinan/pengadaan); pembiayaan via realokasi belanja tanpa naik pajak.
+
+#### 2034 — Periode Agustus (Mulai Berjalan)
+* **Agustus**:
+  * Dalam *doorstop* santai di Balai Kota, Walikota Heksu Howaito menyatakan keterbukaan terhadap investor — termasuk asing — yang mau mensupport pembangunan Kota Segara, dengan syarat "positif, bagus, dan bertanggung jawab". Sikap ini kontras dengan wacana waspada "antek asing" yang digaungkan pemerintah pusat. Beberapa proyek ke depan berpeluang melibatkan investor asing.
+  * Pemkot Segara menjalin kerja sama dengan pengembang **PT Semarkon Agung** (plesetan fiktif, jangan pakai nama pengembang nyata) membangun **Distrik Muara Baru** di sebelah **Ujung Muara**. Skema **80% Semarkon : 20% Pemkot** (fasilitas pendukung). Sepekan setelah pengumuman, konstruksi & lajur jalan sudah terlihat; Heksu menyebut proyek sudah lama berjalan dan baru diumumkan. Status: transparansi kontrak & kajian lingkungan masih jadi sorotan publik.
+  * Walikota Heksu & Kadishub Kirwanto meresmikan **JLNT (Jalur Layang Non-Tol)** penghubung **Ujung Muara ↔ Dataran Hijau** untuk memecah beban **Jalan Raya Pasir Batu** yang selama ini dilalui warga Dataran Hijau & Karang Tengah; target mempercepat arus lalu lintas.
+  * Kadishub Kirwanto meresmikan **Terminal Bus Dataran Hijau** di kawasan **DHCBD** (perhentian sejumlah trayek) sekaligus membuka **Koridor 6 Trans Segara** rute **DHCBD–Ujung Muara via JLNT**.
+  * **Exit tol baru** mulai dibangun dan mengarah langsung ke **Distrik Muara Baru** (inisiatif **Semarkon**; struktur baja terlihat, belum terkoneksi). Kirwanto menilai positif karena Muara Baru diproyeksikan menampung penghuni baru & menambah trafik; sorotan publik soal pembiayaan/kepemilikan & integrasi simpang.
+
+#### 2034 — Periode September (Mulai Berjalan)
+* **September**:
+  * Pemkot menggelar **Segara Confluence 2034** (*Dahulu, Kini, Nanti*). Heksu meluncurkan slogan baru **"Segara: Muara Koneksi"** (*City of Connection*) serta memaparkan visi: ekspansi **Trans Segara** (target layani ~40.000 warga), **KRL Commuter Kota Segara**, **stasiun kereta jarak jauh** baru, dan **kampus universitas di Muara Baru** (bagian kerja sama Semarkon; prodi teknologi, tata kota, logistik, ekonomi).
+  * Kepala BKD **Ake Riyu** menekankan kehati-hatian fiskal agar kas tidak menipis; proyek dijalankan bertahap & terukur. Heksu & Ake Riyu tetap optimistis.
+  * **Gempa bumi magnitudo 7.2** mengguncang Kota Segara; pusat gempa di **Dataran Hijau** (darat, dangkal), terasa hingga Karang Tengah, Hijau Datar, & Ujung Muara. Tidak berpotensi tsunami. BMS (Bayu Nimbus) pantau susulan; BPBD (Bambang Suryono) & tim gabungan lakukan pendataan/evakuasi.
+  * Heksu mengumumkan **1.702 jiwa meninggal** (tertimpa reruntuhan apartemen/gedung); **Dataran Hijau** titik terparah, sejumlah jalan rusak. Warga diminta memeriksa retakan & mengungsi ke shelter terdekat; korban yang rumahnya terdampak boleh mengungsi di shelter hingga pengumuman berikutnya.
+  * **Stasiun KAJJ Pasir Batu** & sejumlah lajur kereta runtuh; **seluruh jadwal kereta dibatalkan**, ada korban jiwa di reruntuhan. Dishub (Kirwanto) & BPBD (Bambang Suryono) evakuasi; Trans Segara disiapkan sebagai alternatif.
+  * Sepekan pasca-gempa, **pencarian korban masih berlangsung** di Dataran Hijau; helikopter BPBD & Damkar hilir-mudik, jalan ditutup, kawasan diliputi keheningan.
+  * Kirwanto mengumumkan **Stasiun KAJJ tidak dibangun ulang di lokasi lama** (zona sesar & rawan longsor); **stasiun baru** dibangun di sekitar Dataran Hijau dengan standar tahan gempa lebih ketat. Lahan bekas stasiun dijadikan **taman memorial** (monumen gempa 2034 & tsunami 2033).
+  * Pengamat menyoroti **minimnya alat pendeteksi gempa** & lemahnya kesiapsiagaan (merujuk tsunami 2033 yang tak terdeteksi); desak Pemkot fokus mitigasi. Heksu sebut rencana sudah ada & akan dibahas dengan **Kepala BMS Bayu Nimbus**, yang tengah mempelajari penggunaan/analisis alat deteksi agar efektif.
+
+#### 2034 — Periode Oktober (Mulai Berjalan)
+* **Oktober**:
+  * Rekonstruksi Dataran Hijau mulai terlihat: **taman kecil memorial bencana**, **dua gedung halte bus**, serta **kantor polisi sektor & pos pemadam kebakaran distrik** berdiri. **Jalan diperbaiki & dilebarkan**, bangunan dibangun kembali, **tata letak kawasan sedikit diubah**. Warga senang namun berharap pemerintah lebih sigap pada bencana berikutnya. **Stasiun KAJJ** masih dibangun, ditargetkan buka akhir tahun (per penganggung jawab proyek).
+  * **Exit Tol Muara Baru** resmi **dibuka**; diresmikan Dirut PT Semarkon Agung (**Bimo Anggara**), dihadiri Kadishub Kirwanto. Diklaim memangkas macet Exit Dataran Hijau & Pasir Batu sekaligus membuka akses kawasan swasta Muara Baru. Sorotan: pembiayaan swasta di lajur tol publik, kajian dampak & kontrak belum transparan.
 
 ---
 
-## 7. Status Terkini Kota (Handover State per Pertengahan 2034)
+## 7. Status Terkini Kota (Handover State per Awal Oktober 2034)
 
 Jika Anda melanjutkan pengembangan berita atau halaman web berikutnya, perhatikan **keadaan terkini (status quo)** berikut:
 
-1. **Jembatan Tol Industri**: Masih berstatus penanganan sementara dengan sistem contraflow 1 lajur. Penyelidikan KPK atas kontraktor terus berjalan. Belum ada proyek perbaikan bentang permanen karena tanah belum stabil pasca-bencana.
-2. **Exit Tol Dataran Hijau**: Sudah berfungsi dalam mode uji coba dua arah, berhasil meredakan macet parah di Pasir Putih.
-3. **Kondisi Kas Fiskal**: Masih dalam pengawasan ketat BKD. Defisit kas ditekan melalui optimalisasi retribusi BUMD (Trans Segara, Pos Sagara) dan pajak dari apartemen baru di Dataran Hijau & Karang Tengah tanpa menaikkan tarif pajak dasar.
-4. **Karakter Pemimpin**: Tetap tampil kompak dan aktif di publik dengan aset visual 3D VRoid (`*_3d.webp`).
-5. **Bursa Efek Segara & BMS**: Segara Exchange (pasar modal) baru diresmikan Juli 2034 di Dataran Hijau; BMS dipimpin Kepala definitif **Bayu Nimbus** dengan 5 radar Doppler + sirine yang berfungsi penuh untuk peringatan dini.
-6. **Aset Gambar**: Fakhri secara berkala menambahkan aset foto tangkapan layar baru di folder `src/assets/berita/2034/` atau `public/images/berita/2034/`. Selalu tanyakan atau cocokkan nama file gambar yang telah disediakan Fakhri saat memperbarui thumbnail berita.
+1. **Pasca-Gempa M7.2 (Dataran Hijau)**: Gempa berkekuatan 7.2 berpusat di Daratan Hijau (darat, dangkal) pada September 2034. Tercatat **1.702 jiwa meninggal**, mayoritas tertimpa reruntuhan apartemen/gedung. **Dataran Hijau adalah titik terparah**; sejumlah jalan rusak. Status **tanggap darurat** masih berjalan; pencarian korban berlanjut sepekan kemudian dengan helikopter BPBD & Damkar; warga mengungsi di shelter. Bangunan tinggi yang runtuh memicu sorotan atas standar tahan gempa & pengawasan konstruksi. Memasuki **Oktober**, rekonstruksi mulai terlihat: **taman kecil memorial**, **dua halte bus**, serta **kantor polisi sektor & pos damkar distrik** berdiri; **jalan diperbaiki & dilebarkan**, bangunan dibangun kembali, tata letak kawasan diubah. Warga senang namun menuntut kesigapan lebih baik pada bencana berikutnya.
+2. **Stasiun KAJJ & Perkeretaapian**: Stasiun KAJJ Pasir Batu & sejumlah lajur runtuh; **seluruh jadwal kereta dibatalkan**. Stasiun **tidak dibangun ulang di lokasi lama** (zona sesar & rawan longsor); **stasiun baru** dibangun di sekitar **Dataran Hijau** dengan standar tahan gempa lebih ketat. Lahan bekas stasiun menjadi **taman memorial** (monumen gempa 2034 & tsunami 2033). Trans Segara menjadi alternatif sementara. Per Oktober 2034, **stasiun baru masih dalam pembangunan**, ditargetkan buka **akhir tahun** (per penganggung jawab proyek).
+3. **Jembatan Tol Industri**: Masih penanganan sementara dengan *contraflow* 1 lajur. Penyelidikan KPK atas kontraktor terus berjalan. Belum ada perbaikan bentang permanen karena tanah belum stabil.
+4. **Exit Tol**: Exit Tol Dataran Hijau berfungsi uji coba dua arah (meredakan macet Pasir Putih). **Exit tol baru Muara Baru** (inisiatif Semarkon) sudah **dibuka** (Oktober 2034), terkoneksi ke Jalan Tol Segara; diklaim memangkas macet exit lain.
+5. **Muara Baru & Semarkon**: Kerja sama **80% Semarkon : 20% Pemkot**; konstruksi aktif, lajur jalan terlihat. Direncanakan **kampus universitas** (prodi teknologi, tata kota, logistik, ekonomi). Transparansi kontrak & kajian lingkungan masih disorot publik.
+6. **Transportasi & Visi "Muara Koneksi"**: **JLNT Ujung Muara–Dataran Hijau** aktif; **Terminal Bus Dataran Hijau (DHCBD)** + **Koridor 6** (DHCBD–Ujung Muara via JLNT) beroperasi. Slogan kota **"Segara: Muara Koneksi"** (*City of Connection*), diluncurkan di **Segara Confluence 2034**. Visi lanjutan: ekspansi **Trans Segara** (target ~40.000 warga), **KRL Commuter**, stasiun KA jarak jauh baru.
+7. **Kondisi Kas Fiskal**: Defisit sekitar **-$30.000/tick**, dalam pengawasan ketat BKD (Ake Riyu). Proyek besar dijalankan bertahap & terukur tanpa menaikkan pajak dasar. Pasca-gempa, kebutuhan belanja tanggap darurat & rekonstruksi menambah tekanan fiskal.
+8. **Kesiapsiagaan Bencana**: Sorotan publik atas **minimnya alat pendeteksi gempa** & lemahnya mitigasi (merujuk tsunami 2033 yang tak terdeteksi). BMS (Bayu Nimbus) memiliki 5 radar Doppler cuaca + sirine, tetapi **sensor gempa masih terbatas**; BMS tengah mempelajari penggunaan/analisis alat deteksi. Desakan agar Pemkot fokus pada mitigasi, simulasi evakuasi, & jalur peringatan dini.
+9. **Karakter Pemimpin**: Heksu Howaito, Ake Riyu, & Kirwanto tetap tampil kompak dan aktif di publik dengan aset visual 3D VRoid (`*_3d.webp`). Tokoh lain: Setrumiadi (PLS), Bayu Nimbus (BMS), Bambang Suryono (BPBD), Damar Bara (Damkar).
+10. **Aset Gambar**: Fakhri secara berkala menambahkan aset foto tangkapan layar baru di folder `src/assets/berita/2034/` atau `public/images/berita/2034/`. Selalu tanyakan atau cocokkan nama file gambar yang telah disediakan Fakhri saat memperbarui thumbnail berita. Beberapa artikel pasca-Juli 2034 belum ber-hero image (menunggu screenshot dari Fakhri).
 
 ---
 

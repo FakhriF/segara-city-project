@@ -1,5 +1,6 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import { Image } from "astro:assets";
 import Route from "../../assets/images/transportasi/segara-transport-q2-2034.webp";
 import BusSmall from "../../assets/images/transportasi/bus-30.webp";
 import BusArticulated from "../../assets/images/transportasi/bus-50.webp";
@@ -35,8 +36,8 @@ import AccordionItem from "../../components/AccordionItem.astro";
         <div class="mt-6">
             <SectionTitle label="" accent="Rute" />
 
-            <img
-                src={Route.src}
+            <Image
+                src={Route}
                 alt="Rute Bus Trans Segara"
                 class="w-full rounded-2xl mb-10"
                 loading="lazy"
@@ -48,31 +49,31 @@ import AccordionItem from "../../components/AccordionItem.astro";
                     index={1}
                     title="Koridor 1A | Pasir Putih ⇄ Ujung Muara?"
                 >
-                    <img src={Rute3.src} alt="Rute 3" class="w-full" loading="lazy" decoding="async" />
+                    <Image src={Rute3} alt="Rute 3" class="w-full" loading="lazy" decoding="async" />
                 </AccordionItem>
                 <AccordionItem
                     index={2}
                     title="Koridor 1B | Ujung Muara ⇄ Pasir Putih"
                 >
-                    <img src={Rute3.src} alt="Rute 3" class="w-full" loading="lazy" decoding="async" />
+                    <Image src={Rute3} alt="Rute 3" class="w-full" loading="lazy" decoding="async" />
                 </AccordionItem>
                 <AccordionItem
                     index={3}
                     title="Koridor 1C | Pasir Putih Barat ⇄ Pasir Putih Tengah"
                 >
-                    <img src={Rute3.src} alt="Rute 3" class="w-full" loading="lazy" decoding="async" />
+                    <Image src={Rute3} alt="Rute 3" class="w-full" loading="lazy" decoding="async" />
                 </AccordionItem>
                 <AccordionItem
                     index={4}
                     title="Koridor 2 | Pasir Batu ⇄ Pasir Putih"
                 >
-                    <img src={Rute3.src} alt="Rute 3" class="w-full" loading="lazy" decoding="async" />
+                    <Image src={Rute3} alt="Rute 3" class="w-full" loading="lazy" decoding="async" />
                 </AccordionItem>
                 <AccordionItem
                     index={5}
                     title="Koridor 3 | Pasir Putih ⇄ Distrik Industri Baru"
                 >
-                    <img src={Rute3.src} alt="Rute 3" class="w-full" loading="lazy" decoding="async" />
+                    <Image src={Rute3} alt="Rute 3" class="w-full" loading="lazy" decoding="async" />
                 </AccordionItem>
             </div>
 

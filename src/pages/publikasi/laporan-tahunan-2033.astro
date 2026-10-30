@@ -1,5 +1,6 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import { Image } from "astro:assets";
 
 // Import Foto Pimpinan
 import FotoHeksu from "../../assets/images/pemerintahan/heksu_3d.webp";
@@ -327,8 +328,8 @@ const projects = [
                 <div class="p-8 rounded-3xl bg-white dark:bg-slate-800/60 border border-blue-100 dark:border-slate-700/60 shadow-xs relative flex flex-col justify-between">
                     <div>
                         <div class="flex items-center gap-4 mb-6">
-                            <img
-                                src={FotoHeksu.src}
+                            <Image
+                                src={FotoHeksu}
                                 alt="Heksu Howaito"
                                 class="w-16 h-16 rounded-2xl object-cover shadow-md border-2 border-blue-200 dark:border-blue-800"
                             />
@@ -357,8 +358,8 @@ const projects = [
                 <div class="p-8 rounded-3xl bg-white dark:bg-slate-800/60 border border-teal-100 dark:border-slate-700/60 shadow-xs relative flex flex-col justify-between">
                     <div>
                         <div class="flex items-center gap-4 mb-6">
-                            <img
-                                src={FotoAke.src}
+                            <Image
+                                src={FotoAke}
                                 alt="Ake Riyu"
                                 class="w-16 h-16 rounded-2xl object-cover shadow-md border-2 border-teal-200 dark:border-teal-800"
                             />
@@ -407,8 +408,8 @@ const projects = [
                         <div>
                             <!-- Thumbnail Foto Berita Asli Kota Segara -->
                             <div class="aspect-video w-full rounded-2xl overflow-hidden mb-4 bg-gray-200 dark:bg-gray-800 relative">
-                                <img
-                                    src={item.image.src}
+                                <Image
+                                    src={item.image}
                                     alt={item.alt}
                                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                                     loading="lazy"
@@ -619,8 +620,8 @@ const projects = [
                 <div class="lg:col-span-2 bg-gray-50/70 dark:bg-gray-900 p-6 sm:p-8 rounded-3xl border border-gray-200 dark:border-gray-800 shadow-xs flex flex-col justify-between">
                     <div>
                         <div class="aspect-video w-full rounded-2xl overflow-hidden mb-6 bg-gray-200 dark:bg-gray-800 shadow-sm">
-                            <img
-                                src={ImgDes.src}
+                            <Image
+                                src={ImgDes}
                                 alt="Stasiun Kereta Api KAJJ Pasir Batu"
                                 class="w-full h-full object-cover"
                             />
@@ -658,8 +659,8 @@ const projects = [
                 <div class="bg-gradient-to-br from-blue-600 via-indigo-600 to-blue-700 text-white p-6 sm:p-8 rounded-3xl border border-blue-500 shadow-md flex flex-col justify-between">
                     <div>
                         <div class="aspect-video w-full rounded-2xl overflow-hidden mb-5 bg-blue-950/50 border border-white/20">
-                            <img
-                                src={ImgRuteBus.src}
+                            <Image
+                                src={ImgRuteBus}
                                 alt="Peta Rute Baru Trans Segara"
                                 class="w-full h-full object-cover"
                             />
@@ -711,8 +712,8 @@ const projects = [
                 <div class="p-6 sm:p-8 rounded-3xl bg-white dark:bg-rose-950/20 border border-rose-200 dark:border-rose-900/40 shadow-xs flex flex-col justify-between">
                     <div>
                         <div class="aspect-video w-full rounded-2xl overflow-hidden mb-5 bg-rose-100 dark:bg-rose-950">
-                            <img
-                                src={ImgAgu.src}
+                            <Image
+                                src={ImgAgu}
                                 alt="Tsunami Terjang Pasir Putih"
                                 class="w-full h-full object-cover"
                             />
@@ -737,8 +738,8 @@ const projects = [
                 <div class="p-6 sm:p-8 rounded-3xl bg-white dark:bg-blue-950/20 border border-blue-200 dark:border-blue-900/40 shadow-xs flex flex-col justify-between">
                     <div>
                         <div class="aspect-video w-full rounded-2xl overflow-hidden mb-5 bg-blue-100 dark:bg-blue-950">
-                            <img
-                                src={ImgOkt.src}
+                            <Image
+                                src={ImgOkt}
                                 alt="Tornado Terjang Pasir Batu"
                                 class="w-full h-full object-cover"
                             />
@@ -781,8 +782,8 @@ const projects = [
                 <!-- Foto 1: Kawasan Industri Baru -->
                 <div class="rounded-3xl border border-gray-200 dark:border-gray-800 overflow-hidden bg-gray-50/50 dark:bg-gray-900 shadow-xs group">
                     <div class="aspect-video w-full overflow-hidden">
-                        <img
-                            src={ImgIndustri.src}
+                        <Image
+                            src={ImgIndustri}
                             alt="Kawasan Industri Baru Resmi Beroperasi"
                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                             loading="lazy"
@@ -798,8 +799,8 @@ const projects = [
                 <!-- Foto 2: RTH Taman Kota Ujung Muara -->
                 <div class="rounded-3xl border border-gray-200 dark:border-gray-800 overflow-hidden bg-gray-50/50 dark:bg-gray-900 shadow-xs group">
                     <div class="aspect-video w-full overflow-hidden">
-                        <img
-                            src={ImgMei.src}
+                        <Image
+                            src={ImgMei}
                             alt="Peresmian Taman Kota Ujung Muara"
                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                             loading="lazy"
@@ -815,8 +816,8 @@ const projects = [
                 <!-- Foto 3: Radar Cuaca Doppler -->
                 <div class="rounded-3xl border border-gray-200 dark:border-gray-800 overflow-hidden bg-gray-50/50 dark:bg-gray-900 shadow-xs group">
                     <div class="aspect-video w-full overflow-hidden">
-                        <img
-                            src={ImgRadar.src}
+                        <Image
+                            src={ImgRadar}
                             alt="Peresmian Stasiun Radar Cuaca"
                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                             loading="lazy"
@@ -832,8 +833,8 @@ const projects = [
                 <!-- Foto 4: Fasilitas Tanjung Karang -->
                 <div class="rounded-3xl border border-gray-200 dark:border-gray-800 overflow-hidden bg-gray-50/50 dark:bg-gray-900 shadow-xs group">
                     <div class="aspect-video w-full overflow-hidden">
-                        <img
-                            src={ImgJul.src}
+                        <Image
+                            src={ImgJul}
                             alt="Fasilitas Terpadu Tanjung Karang"
                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                             loading="lazy"
@@ -849,8 +850,8 @@ const projects = [
                 <!-- Foto 5: Bus Trans-Batavia -->
                 <div class="rounded-3xl border border-gray-200 dark:border-gray-800 overflow-hidden bg-gray-50/50 dark:bg-gray-900 shadow-xs group">
                     <div class="aspect-video w-full overflow-hidden">
-                        <img
-                            src={ImgBusBatavia.src}
+                        <Image
+                            src={ImgBusBatavia}
                             alt="Bus Trans-Batavia di Koridor Lingkar"
                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                             loading="lazy"
@@ -866,8 +867,8 @@ const projects = [
                 <!-- Foto 6: Childcare Center -->
                 <div class="rounded-3xl border border-gray-200 dark:border-gray-800 overflow-hidden bg-gray-50/50 dark:bg-gray-900 shadow-xs group">
                     <div class="aspect-video w-full overflow-hidden">
-                        <img
-                            src={ImgNov.src}
+                        <Image
+                            src={ImgNov}
                             alt="Child Health Center Pemkot Segara"
                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                             loading="lazy"

@@ -1,4 +1,6 @@
 ---
+import { Image } from "astro:assets";
+
 interface Props {
     image: ImageMetadata;
     title?: string;
@@ -12,8 +14,8 @@ const { title, image, summary } = Astro.props;
     class="group w-full bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-2xl shadow-xs hover:shadow-xl transition-all duration-300 hover:-translate-y-1 overflow-hidden flex flex-col justify-between"
 >
     <div class="h-48 w-full overflow-hidden bg-gray-100 dark:bg-gray-700">
-        <img
-            src={image.src}
+        <Image
+            src={image}
             alt={title ?? "Sebuah Gambar"}
             loading="lazy"
             decoding="async"

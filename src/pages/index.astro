@@ -4,6 +4,7 @@ import CityLandscape from "../assets/images/city-landscape-2031.webp";
 import Education from "../assets/images/beranda/education.webp";
 import Jalan from "../assets/images/beranda/jalan-pasir-putih-raya.webp";
 import { getCollection } from "astro:content";
+import { Image, getImage } from "astro:assets";
 import StatCard from "../components/StatCard.astro";
 import QuickLinkCard from "../components/QuickLinkCard.astro";
 import NewsCard from "../components/NewsCard.astro";
@@ -14,6 +15,12 @@ const sortedNews = allNews.sort(
     (a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime(),
 );
 const latestNews = sortedNews.slice(0, 6);
+
+const heroBg = await getImage({
+    src: CityLandscape,
+    width: 1920,
+    format: "webp",
+});
 ---
 
 <Layout
@@ -24,7 +31,7 @@ const latestNews = sortedNews.slice(0, 6);
 
     <section
         class="bg-center bg-cover bg-no-repeat bg-gray-900/70 bg-blend-multiply min-h-screen flex flex-col justify-center items-center"
-        style={`background-image: url('${CityLandscape.src}');`}
+        style={`background-image: url('${heroBg.src}');`}
     >
         <div class="px-4 mx-auto max-w-7xl text-center py-12">
             <h1
@@ -313,8 +320,8 @@ const latestNews = sortedNews.slice(0, 6);
                 </div> -->
             </div>
             <div class="shrink-0">
-                <img
-                    src={Jalan.src}
+                <Image
+                    src={Jalan}
                     alt="Kawasan Kota Segara"
                     loading="lazy"
                     decoding="async"
@@ -357,8 +364,8 @@ const latestNews = sortedNews.slice(0, 6);
                 </div> -->
             </div>
             <div class="shrink-0">
-                <img
-                    src={Education.src}
+                <Image
+                    src={Education}
                     alt="Pendidikan di Segara"
                     loading="lazy"
                     decoding="async"
@@ -412,6 +419,7 @@ const latestNews = sortedNews.slice(0, 6);
                             category={news.data.category}
                             title={news.data.title}
                             date={news.data.date}
+                            image={news.data.image}
                             summary={news.data.summary}
                         />
                     ))

@@ -1,5 +1,6 @@
 ---
 import Header from "../../components/Header.astro";
+import { Image } from "astro:assets";
 import StatCard from "../../components/StatCard.astro";
 import Layout from "../../layouts/Layout.astro";
 import DistrictCard from "../../components/DistrictCard.astro";
@@ -65,8 +66,8 @@ import TanjungKarang from "../../assets/berita/2034/peresmian-community-school.w
             </p>
 
             <figure>
-                <img
-                    src={SegaraMap.src}
+                <Image
+                    src={SegaraMap}
                     alt="Peta Wilayah Kota Segara Kuartal II 2034"
                     class="w-full rounded-2xl border border-gray-200 dark:border-gray-800"
                     loading="lazy"

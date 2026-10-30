@@ -3,6 +3,7 @@ title: "Radar Segara Bedah Laporan Tahunan 2033: Meluncur di Portal Publikasi Us
 date: "2034-02-18"
 category: "Ekonomi"
 tags: ["Laporan Tahunan 2033", "Radar Segara", "Portal Publikasi", "Ake Riyu", "Keuangan Kota Segara", "Transparansi Publik", "Audit Forensik"]
+image: "../../../assets/berita/2034/laporan-tahunan-segara-2033.webp"
 isHeadline: true
 summary: "Radar Segara membedah tuntas Dokumen Laporan Tahunan 2033 yang akhirnya resmi tayang di portal publikasi pemerintah. Pasca-audit forensik ketat, laporan interaktif ini membeberkan realisasi APBD $314.850, Stasiun KAJJ $100.000 TOD, serta koreksi bersih atas manipulasi aset jembatan tol."
 ---
