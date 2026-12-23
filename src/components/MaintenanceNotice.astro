@@ -1,0 +1,159 @@
+---
+import "../styles/global.css";
+import BrandMark from "./BrandMark.astro";
+import UiIcon from "./UiIcon.astro";
+
+interface Props {
+  title?: string;
+}
+
+const {
+  title = "Pemeliharaan Sistem — Portal Resmi Pemerintah Kota Segara",
+} = Astro.props;
+
+const details = [
+  {
+    icon: "wrench",
+    label: "Status Portal",
+    value: "Pemeliharaan Terjadwal (Pembaruan Menyeluruh)",
+  },
+  {
+    icon: "anchor",
+    label: "Lingkup Pembaruan",
+    value: "Arsitektur Portal Baru & Penyusunan Data Kawasan Pesisir",
+  },
+  {
+    icon: "building-2",
+    label: "Penanggung Jawab",
+    value: "Dinas Komunikasi dan Informatika (Diskominfo) Kota Segara",
+  },
+  {
+    icon: "clock",
+    label: "Akses Layanan",
+    value: "Kembali normal setelah proses pembaruan rampung",
+  },
+];
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <title>{title}</title>
+    <meta
+      name="description"
+      content="Pengumuman resmi Dinas Komunikasi dan Informatika Kota Segara terkait pemeliharaan terjadwal dan transformasi portal informasi publik."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="min-h-screen flex flex-col bg-[#F4F6F7] text-[#1E2E3B]">
+    <!-- Top official utility bar -->
+    <header class="bg-[#0F2235] text-white border-b border-[#16324A]">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 h-10 flex items-center justify-between gap-4 text-[11px] font-medium tracking-[0.08em] uppercase">
+        <span class="truncate">Pemerintah Kota Segara</span>
+        <span class="text-slate-300 truncate hidden sm:inline">Dinas Komunikasi dan Informatika</span>
+      </div>
+    </header>
+
+    <!-- Main official notice sheet -->
+    <main class="flex-1 flex items-center justify-center px-4 sm:px-6 py-12 sm:py-16">
+      <article class="w-full max-w-2xl bg-white border border-[#D9E1E5] rounded-sm overflow-hidden">
+        <div class="h-[3px] w-full bg-[#0F5266]"></div>
+        <div class="px-6 sm:px-10 py-8 sm:py-11">
+        <!-- Letterhead -->
+        <div class="flex flex-col sm:flex-row sm:items-center gap-4 pb-6 border-b border-[#D9E1E5]">
+          <BrandMark class="w-11 h-11 shrink-0" />
+          <div class="min-w-0">
+            <p class="text-sm font-semibold text-[#0F2235] tracking-tight">
+              Pemerintah Kota Segara
+            </p>
+            <p class="text-xs text-slate-600 mt-0.5">
+              Dinas Komunikasi dan Informatika (Diskominfo)
+            </p>
+            <p class="font-mono text-[11px] text-[#0F5266] tracking-[0.04em] mt-2">
+              PENGUMUMAN RESMI &middot; NO. 048/DISKOMINFO-SGR/2035
+            </p>
+          </div>
+        </div>
+
+        <!-- Headline -->
+        <div class="mt-7">
+          <h1 class="text-2xl sm:text-[1.75rem] font-bold text-[#0F2235] leading-snug tracking-[-0.02em]">
+            Pemeliharaan Sistem dan Transformasi Portal Resmi Kota Segara
+          </h1>
+        </div>
+
+        <!-- Body prose (authentic Indonesian Pemkot PR tone) -->
+        <div class="mt-6 space-y-4 text-[15px] leading-[1.8] text-slate-700">
+          <p>
+            Sebagai wujud komitmen nyata Pemerintah Kota Segara dalam menghadirkan
+            pelayanan informasi publik yang prima, transparan, dan terintegrasi
+            menuju era Kota Maritim dan Kepelabuhanan, portal resmi pemerintah
+            daerah saat ini sedang menjalani penyempurnaan dan pembaruan sistem
+            secara menyeluruh.
+          </p>
+          <p>
+            Sesuai arahan langsung Wali Kota Segara Bapak Heksu Howaito bersama
+            seluruh jajaran perangkat daerah, sinergi lintas sektor terus
+            diperkuat guna memastikan seluruh tahapan pembaruan berjalan secara
+            terukur, tertib, aman, dan kondusif. Langkah strategis ini diambil
+            demi meningkatkan kualitas keterbukaan informasi yang nyaman bagi
+            seluruh lapisan masyarakat.
+          </p>
+          <p>
+            Kami menyampaikan permohonan maaf atas ketidaknyamanan sementara yang
+            ditimbulkan selama proses pemeliharaan berlangsung, serta mengucapkan
+            terima kasih atas pengertian dan dukungan seluruh warga Kota Segara.
+          </p>
+        </div>
+
+        <!-- Metadata table -->
+        <dl class="mt-8 border-t border-b border-[#D9E1E5] divide-y divide-[#E6ECEF]">
+          {
+            details.map((item) => (
+              <div class="py-3.5 grid grid-cols-1 sm:grid-cols-[200px_1fr] gap-1 sm:gap-4 items-baseline">
+                <dt class="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.05em] text-slate-600">
+                  <UiIcon name={item.icon} class="w-3.5 h-3.5 text-[#0F5266] shrink-0" />
+                  <span>{item.label}</span>
+                </dt>
+                <dd class="text-sm font-medium text-[#0F2235] sm:pl-0 pl-5">
+                  {item.value}
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+
+        <!-- Sign-off -->
+        <div class="mt-8 flex justify-end">
+          <div class="text-right text-sm leading-relaxed">
+            <p class="text-xs text-slate-600 font-mono">Ditetapkan di Kota Segara, 2035</p>
+            <p class="font-semibold text-[#0F2235] mt-3">
+              Humas &amp; Pengelola Layanan Digital
+            </p>
+            <p class="text-xs text-slate-600 mt-0.5">
+              Dinas Komunikasi dan Informatika Kota Segara
+            </p>
+          </div>
+        </div>
+        </div>
+      </article>
+    </main>
+
+    <!-- Quiet footer -->
+    <footer class="py-6 px-4 text-center text-xs text-slate-600">
+      <p>
+        &copy; Pemerintah Kota Segara &mdash; Portal kota fiksi berbasis simulasi Cities: Skylines.
+      </p>
+    </footer>
+  </body>
+</html>

@@ -1,5 +1,31 @@
 @import "tailwindcss";
-@import "flowbite/src/themes/default";
-@plugin "flowbite/plugin";
-@source "../../node_modules/flowbite";
 @custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: "Newsreader", Georgia, Cambria, "Times New Roman", serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-maritime-950: #081119;
+  --color-maritime-900: #0F2235;
+  --color-maritime-800: #16324A;
+  --color-maritime-700: #0F5266;
+  --color-maritime-600: #146880;
+  --color-maritime-50: #EAF3F5;
+
+  --color-ochre-700: #9A5B13;
+  --color-ochre-50: #FBF4EA;
+
+  --color-paper: #F7F8F7;
+  --color-paper-muted: #F1F4F5;
+  --color-hairline: #D9E1E5;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+}
