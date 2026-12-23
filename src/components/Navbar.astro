@@ -1,262 +1,162 @@
 ---
-import Icon from "./Icon.astro";
+import BrandMark from "./BrandMark.astro";
+import UiIcon from "./UiIcon.astro";
+import { cityMeta } from "../data/city";
+
+const pathname = Astro.url.pathname.replace(/\/+$/, "") || "/";
+
+const navLinks = [
+  { href: "/", label: "Beranda", match: (p: string) => p === "/" },
+  { href: "/berita", label: "Berita", match: (p: string) => p.startsWith("/berita") },
+  { href: "/tentang/profil", label: "Profil", match: (p: string) => p.startsWith("/tentang/profil") },
+  {
+    href: "/tentang/pemerintahan",
+    label: "Pemerintahan",
+    match: (p: string) => p.startsWith("/tentang/pemerintahan"),
+  },
+  {
+    href: "/fasilitas",
+    label: "Fasilitas",
+    match: (p: string) => p.startsWith("/fasilitas"),
+  },
+  {
+    href: "/publikasi",
+    label: "Publikasi",
+    match: (p: string) => p.startsWith("/publikasi") || p.startsWith("/roadmap"),
+  },
+];
 ---
 
-<nav
-    class="bg-neutral-primary fixed w-full z-20 top-0 inset-s-0 border-default"
->
-    <div
-        class="max-w-7xl flex flex-wrap items-center justify-between mx-auto p-4"
+<nav class="sticky top-0 z-30 bg-white/95 dark:bg-[#0C1821]/95 backdrop-blur-sm border-b border-[#D9E1E5] dark:border-slate-800">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+    <a
+      href="/"
+      class="flex items-center gap-2.5 text-[#0F2235] dark:text-slate-100 shrink-0"
     >
-        <a href="/" class="flex items-center space-x-3 rtl:space-x-reverse">
-            <Icon />
-            <span
-                class="self-center text-xl text-heading font-semibold whitespace-nowrap"
-                >Kota Segara</span
-            >
-        </a>
-        <div class="flex md:order-2 space-x-3 md:space-x-0 rtl:space-x-reverse">
-            <button
-                id="theme-toggle"
-                type="button"
-                class="text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none rounded-lg text-sm p-2.5"
-            >
-                <!-- Ikon Bulan (Dark Icon) -->
-                <svg
-                    id="theme-toggle-dark-icon"
-                    class="hidden w-5 h-5"
-                    fill="currentColor"
-                    viewBox="0 0 20 20"
-                    xmlns="http://www.w3.org/2000/svg"
-                >
-                    <path
-                        d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"
-                    ></path>
-                </svg>
+      <BrandMark class="w-8 h-8" />
+      <span class="text-[15px] font-bold tracking-[-0.015em]">{cityMeta.name}</span>
+    </a>
 
-                <!-- Ikon Matahari (Light Icon) -->
-                <svg
-                    id="theme-toggle-light-icon"
-                    class="hidden w-5 h-5"
-                    fill="currentColor"
-                    viewBox="0 0 20 20"
-                    xmlns="http://www.w3.org/2000/svg"
-                >
-                    <path
-                        d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.707.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 100 2h1z"
-                        fill-rule="evenodd"
-                        clip-rule="evenodd"></path>
-                </svg>
-            </button>
-        </div>
-        <button
-            data-collapse-toggle="navbar-dropdown"
-            type="button"
-            class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-body rounded-base md:hidden hover:bg-neutral-secondary-soft hover:text-heading focus:outline-none focus:ring-2 focus:ring-neutral-tertiary"
-            aria-controls="navbar-dropdown"
-            aria-expanded="false"
-        >
-            <span class="sr-only">Open main menu</span>
-            <svg
-                class="w-6 h-6"
-                aria-hidden="true"
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                fill="none"
-                viewBox="0 0 24 24"
-                ><path
-                    stroke="currentColor"
-                    stroke-linecap="round"
-                    stroke-width="2"
-                    d="M5 7h14M5 12h14M5 17h14"></path></svg
-            >
-        </button>
-        <div class="hidden w-full md:block md:w-auto" id="navbar-dropdown">
-            <ul
-                class="flex flex-col font-medium p-4 md:p-0 mt-4 border border-default rounded-base bg-neutral-secondary-soft md:space-x-8 rtl:space-x-reverse md:flex-row md:mt-0 md:border-0 md:bg-neutral-primary"
-            >
-                <li>
-                    <a
-                        href="/"
-                        class="block py-2 px-3 text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0 md:dark:hover:bg-transparent"
-                        aria-current="page">Beranda</a
-                    >
-                </li>
-                <li>
-                    <button
-                        id="dropdownNvbarButton1"
-                        data-dropdown-toggle="dropdownNavbar1"
-                        class="flex items-center justify-between w-full py-2 px-3 rounded font-medium text-heading md:w-auto hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0"
-                    >
-                        Tentang
-                        <svg
-                            class="w-4 h-4 ms-1.5"
-                            aria-hidden="true"
-                            xmlns="http://www.w3.org/2000/svg"
-                            width="24"
-                            height="24"
-                            fill="none"
-                            viewBox="0 0 24 24"
-                            ><path
-                                stroke="currentColor"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                stroke-width="2"
-                                d="m19 9-7 7-7-7"></path></svg
-                        >
-                    </button>
-                    <div
-                        id="dropdownNavbar1"
-                        class="z-10 hidden bg-neutral-primary-medium border border-default-medium rounded-base shadow-lg w-44"
-                    >
-                        <ul
-                            class="p-2 text-sm text-body font-medium"
-                            aria-labelledby="dropdownNvbarButton1"
-                        >
-                            <li>
-                                <a
-                                    href="/tentang/profil"
-                                    class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded"
-                                    >Profil</a
-                                >
-                            </li>
-                            <li>
-                                <a
-                                    href="/tentang/pemerintahan"
-                                    class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded"
-                                    >Pemerintahan</a
-                                >
-                            </li>
-                            <!-- <li>
-                                <a
-                                    href="#"
-                                    class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded"
-                                    >Demografi</a
-                                >
-                            </li> -->
-                        </ul>
-                    </div>
-                </li>
-                <li>
-                    <button
-                        id="dropdownNvbarButton2"
-                        data-dropdown-toggle="dropdownNavbar2"
-                        class="flex items-center justify-between w-full py-2 px-3 rounded font-medium text-heading md:w-auto hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0"
-                    >
-                        Fasilitas
-                        <svg
-                            class="w-4 h-4 ms-1.5"
-                            aria-hidden="true"
-                            xmlns="http://www.w3.org/2000/svg"
-                            width="24"
-                            height="24"
-                            fill="none"
-                            viewBox="0 0 24 24"
-                            ><path
-                                stroke="currentColor"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                stroke-width="2"
-                                d="m19 9-7 7-7-7"></path></svg
-                        >
-                    </button>
-                    <div
-                        id="dropdownNavbar2"
-                        class="z-10 hidden bg-neutral-primary-medium border border-default-medium rounded-base shadow-lg w-44"
-                    >
-                        <ul
-                            class="p-2 text-sm text-body font-medium"
-                            aria-labelledby="dropdownNvbarButton2"
-                        >
-                            <li>
-                                <a
-                                    href="/fasilitas/akses"
-                                    class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded"
-                                    >Akses</a
-                                >
-                            </li>
-                            <li>
-                                <a
-                                    href="/fasilitas/transportasi"
-                                    class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded"
-                                    >Transportasi</a
-                                >
-                            </li>
-                            <li>
-                                <a
-                                    href="/fasilitas/rekreasi"
-                                    class="inline-flex items-center w-full p-2 hover:bg-neutral-tertiary-medium hover:text-heading rounded"
-                                    >Rekreasi</a
-                                >
-                            </li>
-                        </ul>
-                    </div>
-                </li>
-                <li>
-                    <a
-                        href="/roadmap"
-                        class="block py-2 px-3 text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0 md:dark:hover:bg-transparent"
-                        >Roadmap</a
-                    >
-                </li>
-                <li>
-                    <a
-                        href="/berita"
-                        class="block py-2 px-3 text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0 md:dark:hover:bg-transparent"
-                        >Berita</a
-                    >
-                </li>
-                <li>
-                    <a
-                        href="/publikasi"
-                        class="block py-2 px-3 text-heading rounded hover:bg-neutral-tertiary md:hover:bg-transparent md:border-0 md:hover:text-fg-brand md:p-0 md:dark:hover:bg-transparent"
-                        >Publikasi</a
-                    >
-                </li>
-            </ul>
-        </div>
+    <!-- Desktop links -->
+    <ul class="hidden md:flex items-center gap-6 text-[14px]">
+      {
+        navLinks.map((link) => {
+          const active = link.match(pathname);
+          return (
+            <li>
+              <a
+                href={link.href}
+                aria-current={active ? "page" : undefined}
+                class={
+                  active
+                    ? "inline-flex items-center h-16 font-semibold text-[#0F5266] dark:text-[#79BFD2] border-b-2 border-[#0F5266] dark:border-[#79BFD2]"
+                    : "inline-flex items-center h-16 font-medium text-slate-600 dark:text-slate-300 hover:text-[#0F2235] dark:hover:text-white border-b-2 border-transparent transition-colors"
+                }
+              >
+                {link.label}
+              </a>
+            </li>
+          );
+        })
+      }
+    </ul>
+
+    <!-- Right controls -->
+    <div class="flex items-center gap-1.5">
+      <button
+        id="theme-toggle"
+        type="button"
+        aria-label="Ganti tema tampilan"
+        class="inline-flex items-center justify-center w-9 h-9 rounded-sm border border-[#D9E1E5] dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-[#F1F4F5] dark:hover:bg-slate-800 hover:text-[#0F2235] dark:hover:text-white transition-colors"
+      >
+        <span id="theme-icon-moon" class="hidden">
+          <UiIcon name="moon" class="w-4 h-4" />
+        </span>
+        <span id="theme-icon-sun" class="hidden">
+          <UiIcon name="sun" class="w-4 h-4" />
+        </span>
+      </button>
+
+      <button
+        id="mobile-menu-toggle"
+        type="button"
+        aria-label="Buka menu navigasi"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-sm border border-[#D9E1E5] dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-[#F1F4F5] dark:hover:bg-slate-800 transition-colors"
+      >
+        <span id="menu-icon-open">
+          <UiIcon name="menu" class="w-4 h-4" />
+        </span>
+        <span id="menu-icon-close" class="hidden">
+          <UiIcon name="x" class="w-4 h-4" />
+        </span>
+      </button>
     </div>
+  </div>
+
+  <!-- Mobile drawer -->
+  <div
+    id="mobile-menu"
+    class="hidden md:hidden border-t border-[#D9E1E5] dark:border-slate-800 bg-white dark:bg-[#0C1821]"
+  >
+    <ul class="px-4 py-2 divide-y divide-[#EDF1F3] dark:divide-slate-800/80 text-sm">
+      {
+        navLinks.map((link) => {
+          const active = link.match(pathname);
+          return (
+            <li>
+              <a
+                href={link.href}
+                aria-current={active ? "page" : undefined}
+                class={
+                  active
+                    ? "block py-3 font-semibold text-[#0F5266] dark:text-[#79BFD2]"
+                    : "block py-3 font-medium text-slate-700 dark:text-slate-300 hover:text-[#0F2235] dark:hover:text-white"
+                }
+              >
+                {link.label}
+              </a>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </div>
 </nav>
 
 <script>
-    // Logika interaksi tombol Flowbite kamu
-    const themeToggleDarkIcon = document.getElementById(
-        "theme-toggle-dark-icon",
-    );
-    const themeToggleLightIcon = document.getElementById(
-        "theme-toggle-light-icon",
-    );
+  const html = document.documentElement;
+  const themeBtn = document.getElementById("theme-toggle");
+  const moonIcon = document.getElementById("theme-icon-moon");
+  const sunIcon = document.getElementById("theme-icon-sun");
 
-    // Sync Tampilan Ikon
-    if (document.documentElement.classList.contains("dark")) {
-        themeToggleLightIcon?.classList.remove("hidden");
-    } else {
-        themeToggleDarkIcon?.classList.remove("hidden");
-    }
+  function syncThemeIcons() {
+    const isDark = html.classList.contains("dark");
+    moonIcon?.classList.toggle("hidden", isDark);
+    sunIcon?.classList.toggle("hidden", !isDark);
+  }
 
-    const themeToggleBtn = document.getElementById("theme-toggle");
+  syncThemeIcons();
 
-    themeToggleBtn?.addEventListener("click", function () {
-        themeToggleDarkIcon?.classList.toggle("hidden");
-        themeToggleLightIcon?.classList.toggle("hidden");
+  themeBtn?.addEventListener("click", () => {
+    const nextDark = !html.classList.contains("dark");
+    html.classList.toggle("dark", nextDark);
+    localStorage.setItem("color-theme", nextDark ? "dark" : "light");
+    syncThemeIcons();
+  });
 
-        if (localStorage.getItem("color-theme")) {
-            if (localStorage.getItem("color-theme") === "light") {
-                document.documentElement.classList.add("dark");
-                localStorage.setItem("color-theme", "dark");
-            } else {
-                document.documentElement.classList.remove("dark");
-                localStorage.setItem("color-theme", "light");
-            }
-        } else {
-            if (document.documentElement.classList.contains("dark")) {
-                document.documentElement.classList.remove("dark");
-                localStorage.setItem("color-theme", "light");
-            } else {
-                document.documentElement.classList.add("dark");
-                localStorage.setItem("color-theme", "dark");
-            }
-        }
-    });
+  const menuBtn = document.getElementById("mobile-menu-toggle");
+  const mobileMenu = document.getElementById("mobile-menu");
+  const openIcon = document.getElementById("menu-icon-open");
+  const closeIcon = document.getElementById("menu-icon-close");
+
+  menuBtn?.addEventListener("click", () => {
+    const expanded = menuBtn.getAttribute("aria-expanded") === "true";
+    const next = !expanded;
+    menuBtn.setAttribute("aria-expanded", String(next));
+    mobileMenu?.classList.toggle("hidden", !next);
+    openIcon?.classList.toggle("hidden", next);
+    closeIcon?.classList.toggle("hidden", !next);
+  });
 </script>

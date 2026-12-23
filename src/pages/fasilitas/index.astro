@@ -1,0 +1,79 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import PageHeader from "../../components/PageHeader.astro";
+import UiIcon from "../../components/UiIcon.astro";
+import { cityMeta } from "../../data/city";
+
+const sectors = [
+  {
+    href: "/fasilitas/akses",
+    icon: "anchor",
+    kicker: "Gerbang Kota",
+    title: "Pelabuhan & Akses Wilayah",
+    summary:
+      "Perencanaan dermaga niaga, akses jalan regional, serta pemisahan arus kendaraan berat dari kawasan permukiman.",
+  },
+  {
+    href: "/fasilitas/transportasi",
+    icon: "bus",
+    kicker: "Mobilitas",
+    title: "Transportasi & Koridor Logistik",
+    summary:
+      "Persiapan rute angkutan umum perkotaan, terminal penghubung, dan pengelolaan arus truk kontainer.",
+  },
+  {
+    href: "/fasilitas/rekreasi",
+    icon: "waves",
+    kicker: "Ruang Warga",
+    title: "Ruang Publik & Kawasan Pesisir",
+    summary:
+      "Rencana taman tepi laut, jalur pejalan kaki, dan fasilitas rekreasi pesisir bagi masyarakat Kota Segara.",
+  },
+];
+---
+
+<Layout
+  title={`Fasilitas — ${cityMeta.name}`}
+  description="Direktori fasilitas, akses pelabuhan, transportasi, dan ruang publik pesisir Kota Segara."
+>
+  <PageHeader
+    kicker="Infrastruktur & Layanan"
+    title="Fasilitas Kota"
+    description="Informasi infrastruktur utama yang tengah direncanakan dan dibangun pada era maritim Kota Segara."
+  />
+
+  <section class="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+    <div class="border border-[#D9E1E5] dark:border-slate-800 rounded-md bg-white dark:bg-[#0C1821] divide-y divide-[#D9E1E5] dark:divide-slate-800">
+      {
+        sectors.map((sector) => (
+          <a
+            href={sector.href}
+            class="group flex items-start justify-between gap-6 p-6 sm:p-7 hover:bg-[#F7FAFB] dark:hover:bg-[#10202C] transition-colors"
+          >
+            <div class="flex items-start gap-4">
+              <UiIcon
+                name={sector.icon}
+                class="w-5 h-5 mt-1 text-[#0F5266] dark:text-[#79BFD2] shrink-0"
+              />
+              <div>
+                <p class="font-mono text-[11px] uppercase tracking-[0.06em] text-[#0F5266] dark:text-[#79BFD2]">
+                  {sector.kicker}
+                </p>
+                <h2 class="mt-1 text-lg sm:text-xl font-bold text-[#0F2235] dark:text-slate-100 group-hover:text-[#0F5266] dark:group-hover:text-[#79BFD2] transition-colors">
+                  {sector.title}
+                </h2>
+                <p class="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300 max-w-2xl">
+                  {sector.summary}
+                </p>
+              </div>
+            </div>
+            <UiIcon
+              name="arrow-right"
+              class="w-4 h-4 mt-2 text-slate-400 group-hover:text-[#0F5266] dark:group-hover:text-[#79BFD2] shrink-0 transition-colors"
+            />
+          </a>
+        ))
+      }
+    </div>
+  </section>
+</Layout>

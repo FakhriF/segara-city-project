@@ -1,334 +1,174 @@
 ---
-import Header from "../../components/Header.astro";
-import { Image } from "astro:assets";
-import StatCard from "../../components/StatCard.astro";
 import Layout from "../../layouts/Layout.astro";
-import DistrictCard from "../../components/DistrictCard.astro";
-import SectionTitle from "../../components/SectionTitle.astro";
-import VisionBlock from "../../components/tentang/VisionBlock.astro";
-import MisiCard from "../../components/tentang/MisiCard.astro";
-import CtaSection from "../../components/tentang/CtaSection.astro";
+import PageHeader from "../../components/PageHeader.astro";
+import UiIcon from "../../components/UiIcon.astro";
+import { cityMeta, cityStats, districts } from "../../data/city";
 
-import CityLandscape from "../../assets/images/city-landscape-2031.webp";
-import PasirBatu from "../../assets/images/tentang/pasir-batu-2031.webp";
-import UjungMuara from "../../assets/images/tentang/ujung-muara-2031.webp";
-import SegaraMap from "../../assets/images/tentang/segara-q2-2034.webp";
-import KarangTengah from "../../assets/berita/2034/mini-distrik-karang-tengah.webp";
-import DataranHijau from "../../assets/berita/2034/datar_hijau_luas.webp";
-import KawasanIndustri from "../../assets/berita/2034/contraflow-tol-industri.webp";
-import TanjungKarang from "../../assets/berita/2034/peresmian-community-school.webp";
+const misiList = [
+  "Membangun kawasan pelabuhan niaga dan logistik pesisir yang tertib, terukur, dan terpisah dari jalur hunian warga.",
+  "Menyediakan infrastruktur dasar, jalan penghubung, serta drainase pantai yang mempertimbangkan ketahanan jangka panjang.",
+  "Menghadirkan angkutan umum bertahap agar pergerakan antara kawasan kerja, pelabuhan, dan tempat tinggal tetap lancar.",
+  "Menjaga keterbukaan informasi melalui portal resmi sekaligus memberi ruang bagi catatan pengawasan publik.",
+];
 ---
 
 <Layout
-    title="Profil — Kota Segara"
-    description="Profil Kota Segara — kota maritim modern, nyaman untuk ditinggali, maju untuk berusaha."
+  title={`Profil Kota — ${cityMeta.name}`}
+  description="Profil, arah visi-misi, dan gambaran wilayah Kota Segara sebagai kota pesisir dan kawasan pelabuhan."
 >
-    <!-- Header -->
-    <Header
-        title="Profil"
-        description="Semua tentang Kota Segara — sejarah, visi, dan misi."
-    />
+  <PageHeader
+    kicker="Tentang Kota"
+    title="Profil Kota Segara"
+    description="Gambaran umum, arah pembangunan maritim, dan pembagian wilayah Kota Segara pada tahap penataan ulang."
+  />
 
-    <!-- ==================== TENTANG ==================== -->
-    <section class="py-16">
-        <div class="max-w-6xl mx-auto px-4">
-            <SectionTitle label="Tentang" accent="Kota Segara" />
+  <!-- Gambaran Umum -->
+  <section class="py-12 sm:py-16 border-b border-[#D9E1E5] dark:border-slate-800">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-[1.2fr_0.8fr] gap-10 items-start">
+      <div>
+        <h2 class="text-2xl font-bold tracking-[-0.02em] text-[#0F2235] dark:text-slate-100 mb-4">
+          Wajah Baru Pesisir &amp; Pelabuhan
+        </h2>
+        <div class="editorial-prose">
+          <p>
+            Kota Segara memulai babak baru pada tahun {cityMeta.year} dengan
+            fokus pembangunan yang bertumpu pada garis pantai dan fasilitas
+            pelabuhan. Pengalaman sebelumnya menjadi dasar penataan ulang yang
+            lebih tenang, bertahap, dan berhati-hati terhadap kesiapan akses
+            maupun daya dukung lahan.
+          </p>
+          <p>
+            Alur barang laut dirancang terhubung ke jalan logistik khusus agar
+            kendaraan berat tidak menumpuk di jalan lingkungan. Bersamaan dengan
+            itu, kawasan tepi laut disiapkan tidak hanya bagi aktivitas ekonomi,
+            tetapi juga ruang terbuka yang dapat dimanfaatkan warga.
+          </p>
+        </div>
+      </div>
 
-            <div class="text-body">
-                <p class="mb-2">
-                    Kota Segara adalah sebuah kota yang baru dibangun pada tahun
-                    2026. Berawal dari sebuah rencana pemerintah pusat untuk
-                    membangun 40 kota baru, Segara sebagai salah satu bagian
-                    dari kota tersebut, hadir untuk mewujudkan tempat tinggal
-                    yang nyaman, modern, dan berkelanjutan.
+      <dl class="bg-white dark:bg-[#0C1821] border border-[#D9E1E5] dark:border-slate-800 rounded-md divide-y divide-[#D9E1E5] dark:divide-slate-800">
+        {
+          cityStats.map((stat) => (
+            <div class="px-5 py-4">
+              <dt class="font-mono text-[11px] uppercase tracking-[0.06em] text-slate-600 dark:text-slate-400">
+                {stat.label}
+              </dt>
+              <dd class="mt-1 text-base font-bold text-[#0F2235] dark:text-slate-100">
+                {stat.value}
+              </dd>
+              <p class="mt-0.5 text-xs text-slate-600 dark:text-slate-400">
+                {stat.note}
+              </p>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <!-- Visi & Misi -->
+  <section class="py-12 sm:py-16 bg-white dark:bg-[#0C1821] border-b border-[#D9E1E5] dark:border-slate-800">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-10 lg:gap-14 items-start">
+      <div>
+        <p class="font-mono text-[11px] uppercase tracking-[0.08em] text-[#0F5266] dark:text-[#79BFD2]">
+          Visi
+        </p>
+        <blockquote class="mt-3 font-serif text-2xl sm:text-[1.65rem] leading-[1.4] text-[#0F2235] dark:text-slate-100 border-l-2 border-[#0F5266] dark:border-[#5FA4B8] pl-5">
+          &ldquo;Menjadi kota pesisir dan gerbang pelabuhan yang tertib,
+          terhubung, dan nyaman untuk ditinggali.&rdquo;
+        </blockquote>
+      </div>
+
+      <div>
+        <p class="font-mono text-[11px] uppercase tracking-[0.08em] text-[#0F5266] dark:text-[#79BFD2] mb-4">
+          Misi Pembangunan
+        </p>
+        <ol class="divide-y divide-[#D9E1E5] dark:divide-slate-800 border-t border-b border-[#D9E1E5] dark:border-slate-800">
+          {
+            misiList.map((misi, idx) => (
+              <li class="py-4 flex items-baseline gap-4">
+                <span class="font-mono text-xs font-medium text-[#0F5266] dark:text-[#79BFD2] shrink-0">
+                  {String(idx + 1).padStart(2, "0")}
+                </span>
+                <span class="text-[15px] leading-relaxed text-slate-700 dark:text-slate-300">
+                  {misi}
+                </span>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Peta & Distrik -->
+  <section class="py-12 sm:py-16">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-12">
+      <div>
+        <div class="mb-5">
+          <p class="font-mono text-[11px] uppercase tracking-[0.08em] text-[#0F5266] dark:text-[#79BFD2]">
+            Orientasi Wilayah
+          </p>
+          <h2 class="mt-1 text-2xl font-bold tracking-[-0.02em] text-[#0F2235] dark:text-slate-100">
+            Peta Wilayah Kota
+          </h2>
+        </div>
+
+        <div class="bg-[#EFF3F5] dark:bg-[#10202C] border border-dashed border-[#B7C6CE] dark:border-slate-700 rounded-md px-6 py-14 text-center">
+          <UiIcon name="map" class="w-7 h-7 mx-auto text-[#0F5266] dark:text-[#79BFD2] mb-3" />
+          <p class="text-sm font-semibold text-[#0F2235] dark:text-slate-100">
+            Peta orientasi wilayah sedang disiapkan
+          </p>
+          <p class="mt-1 text-xs text-slate-600 dark:text-slate-400 max-w-md mx-auto">
+            Tangkapan layar peta kota terbaru akan dimuat pada bagian ini
+            setelah jaringan jalan utama dan kawasan pelabuhan perdana terbangun.
+          </p>
+        </div>
+      </div>
+
+      <div>
+        <div class="mb-5">
+          <p class="font-mono text-[11px] uppercase tracking-[0.08em] text-[#0F5266] dark:text-[#79BFD2]">
+            Pembagian Kawasan
+          </p>
+          <h2 class="mt-1 text-2xl font-bold tracking-[-0.02em] text-[#0F2235] dark:text-slate-100">
+            Daftar Distrik
+          </h2>
+        </div>
+
+        {
+          districts.length > 0 ? (
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              {districts.map((d) => (
+                <article class="bg-white dark:bg-[#0C1821] border border-[#D9E1E5] dark:border-slate-800 rounded-md p-5">
+                  <p class="font-mono text-[11px] uppercase tracking-[0.06em] text-[#0F5266] dark:text-[#79BFD2]">
+                    {d.zone}
+                  </p>
+                  <h3 class="mt-1 text-lg font-bold text-[#0F2235] dark:text-slate-100">
+                    {d.name}
+                  </h3>
+                  <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                    {d.summary}
+                  </p>
+                </article>
+              ))}
+            </div>
+          ) : (
+            <div class="bg-white dark:bg-[#0C1821] border border-[#D9E1E5] dark:border-slate-800 rounded-md px-6 py-7 flex items-start gap-3.5">
+              <UiIcon name="compass" class="w-5 h-5 text-[#0F5266] dark:text-[#79BFD2] shrink-0 mt-0.5" />
+              <div>
+                <p class="text-sm font-semibold text-[#0F2235] dark:text-slate-100">
+                  Daftar distrik akan diperbarui seiring pemekaran wilayah
                 </p>
-                <p>
-                    Diresmikan sebagai kota mandiri dan lepas dari kontrol
-                    khusus pemerintah pusat pada tahun 2031, Segara terus
-                    berkembang dengan fokus pada pembangunan berkelanjutan, tata
-                    kota modern, dan kesejahteraan warganya. Dipimpin oleh
-                    Walikota pertama, Heksu Howaito, kota ini kini
-                    bertransformasi menjadi salah satu kota dengan pertumbuhan
-                    tercepat di kawasan ini.
+                <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">
+                  Saat ini Kota Segara masih berada pada tahap penyiapan lahan
+                  awal dan pemetaan kawasan pesisir.
                 </p>
+              </div>
             </div>
-        </div>
-    </section>
-
-    <!-- ==================== PETA KOTA ==================== -->
-    <section class="pb-16">
-        <div class="max-w-6xl mx-auto px-4">
-            <SectionTitle label="Peta" accent="Kota Segara" />
-            <p class="text-body mb-6">
-                Peta orientasi wilayah Kota Segara per kuartal II 2034,
-                mencakup pembagian distrik, jaringan jalan utama, dan kawasan
-                pengembangan terkini.
-            </p>
-
-            <figure>
-                <Image
-                    src={SegaraMap}
-                    alt="Peta Wilayah Kota Segara Kuartal II 2034"
-                    class="w-full rounded-2xl border border-gray-200 dark:border-gray-800"
-                    loading="lazy"
-                    decoding="async"
-                />
-                <figcaption
-                    class="mt-3 text-sm text-gray-500 dark:text-gray-400"
-                >
-                    Peta Wilayah Kota Segara — Kuartal II 2034.
-                </figcaption>
-            </figure>
-        </div>
-    </section>
-
-    <!-- ==================== QUICK STATS ==================== -->
-    <section
-        class="py-12 bg-gray-50 dark:bg-gray-900/50 border-y border-gray-200 dark:border-gray-800 transition-colors duration-200"
-    >
-        <div class="max-w-6xl mx-auto px-4">
-            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-                <StatCard title="Populasi" value="14.000+" desc="±14.000 jiwa">
-                    <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        class="h-8 w-8 text-blue-600 dark:text-blue-400"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                    >
-                        <path
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="2"
-                            d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"
-                        ></path>
-                    </svg>
-                </StatCard>
-                <StatCard
-                    title="Distrik"
-                    value="7"
-                    desc="Masih Dalam Ekspansi"
-                    iconBgColor="bg-purple-50 dark:bg-purple-900/30"
-                >
-                    <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        class="h-8 w-8 text-purple-600 dark:text-purple-400"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                    >
-                        <path
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="2"
-                            d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"
-                        ></path>
-                    </svg>
-                </StatCard>
-                <StatCard
-                    title="Luas Wilayah"
-                    value="42 km²"
-                    desc="Termasuk perairan"
-                    iconBgColor="bg-emerald-50 dark:bg-emerald-900/30"
-                >
-                    <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        class="h-8 w-8 text-emerald-600 dark:text-emerald-400"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                    >
-                        <path
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="2"
-                            d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-                        ></path>
-                    </svg>
-                </StatCard>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== VISI & MISI ==================== -->
-    <section class="py-16">
-        <div class="max-w-6xl mx-auto px-4">
-            <SectionTitle label="Visi &" accent="Misi" center />
-
-            <VisionBlock
-                vision="Menjadi kota maritim modern yang nyaman untuk ditinggali dan maju untuk berusaha, berbasis pembangunan berkelanjutan."
-            />
-
-            <div class="grid md:grid-cols-2 gap-4">
-                <MisiCard
-                    title="Pembangunan Maritim"
-                    description="Mengoptimalkan potensi maritim sebagai tulang punggung ekonomi daerah."
-                >
-                    <svg
-                        slot="icon"
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="1.5em"
-                        height="1.5em"
-                        viewBox="0 0 16 16"
-                    >
-                        <path d="M0 0h16v16H0z" fill="none"></path>
-                        <g fill="currentColor">
-                            <path
-                                d="M15 14.5a.5.5 0 0 1-.5.5h-13a.5.5 0 0 1-.5-.5v-2c.484 0 .983.138 1.502.435c1.32.754 2.676.754 3.996 0c1.013-.58 1.991-.58 3.004 0c1.32.754 2.676.754 3.996 0c.52-.297 1.018-.435 1.502-.435z"
-                            ></path>
-                            <path
-                                d="M15 11.5c-.683 0-1.35.196-1.998.565c-1.013.58-1.991.58-3.004 0c-1.32-.754-2.676-.754-3.996 0c-1.013.58-1.991.58-3.004 0c-.647-.37-1.315-.565-1.998-.565v-3c.484 0 .983.138 1.502.435c1.32.754 2.676.754 3.996 0c1.013-.58 1.991-.58 3.004 0c1.32.754 2.676.754 3.996 0c.52-.297 1.018-.435 1.502-.435z"
-                            ></path>
-                            <path
-                                d="M9 1c.914 0 3.92.418 4.427 2.401c.055.216-.21.341-.4.225C11.53 2.708 9.5 3.698 9.5 5.5c0 1.56 1.217 2.507 3.413 2.612c-.982.53-1.931.515-2.915-.047c-1.32-.754-2.676-.754-3.996 0c-1.013.58-1.991.58-3.004 0C2.351 7.695 1.683 7.5 1 7.5V7c2.5 0 2-6 8-6"
-                            ></path>
-                        </g>
-                    </svg>
-                </MisiCard>
-
-                <MisiCard
-                    title="Tata Kota Modern"
-                    description="Mewujudkan penataan ruang kota yang terencana, hijau, dan manusiawi."
-                >
-                    <svg
-                        slot="icon"
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="1.5em"
-                        height="1.5em"
-                        viewBox="0 0 16 16"
-                    >
-                        <path d="M0 0h16v16H0z" fill="none"></path>
-                        <path
-                            fill="currentColor"
-                            d="M8.501 1.5a.5.5 0 0 0-1 0V2H6.5A1.5 1.5 0 0 0 5 3.5v.504a2 2 0 0 1 2 2V14h2V7.504a2.5 2.5 0 0 1 2-2.45V3.5A1.5 1.5 0 0 0 9.5 2h-.999zM12.5 14H10V7.504a1.5 1.5 0 0 1 1.5-1.5h1V6A1.5 1.5 0 0 1 14 7.5v5a1.5 1.5 0 0 1-1.5 1.5M4.843 5.135a.75.75 0 0 1 1.158.63L6 13.5a.5.5 0 0 1-.5.5h-2A1.5 1.5 0 0 1 2 12.5V7.793a1.5 1.5 0 0 1 .684-1.258z"
-                        ></path>
-                    </svg>
-                </MisiCard>
-
-                <MisiCard
-                    title="Transportasi Terintegrasi"
-                    description="Membangun sistem transportasi publik yang aman, nyaman, dan terjangkau bagi seluruh warga."
-                >
-                    <svg
-                        slot="icon"
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="1.5em"
-                        height="1.5em"
-                        viewBox="0 0 24 24"
-                    >
-                        <path d="M0 0h24v24H0z" fill="none"></path>
-                        <path
-                            fill="currentColor"
-                            fill-rule="evenodd"
-                            d="M12 2C8.229 2 6.343 2 5.172 3.172C4.108 4.235 4.01 5.886 4 9H3a1 1 0 0 0-1 1v1a1 1 0 0 0 .4.8L4 13c.01 3.114.108 4.765 1.172 5.828c.242.243.514.435.828.587V21a1 1 0 0 0 1 1h1.5a1 1 0 0 0 1-1v-1.018C10.227 20 11.054 20 12 20s1.773 0 2.5-.018V21a1 1 0 0 0 1 1H17a1 1 0 0 0 1-1v-1.585a3 3 0 0 0 .828-.587C19.892 17.765 19.991 16.114 20 13l1.6-1.2a1 1 0 0 0 .4-.8v-1a1 1 0 0 0-1-1h-1c-.01-3.114-.108-4.765-1.172-5.828C17.657 2 15.771 2 12 2M5.5 9.5c0 1.414 0 2.121.44 2.56c.439.44 1.146.44 2.56.44h7c1.414 0 2.121 0 2.56-.44c.44-.439.44-1.146.44-2.56V7c0-1.414 0-2.121-.44-2.56C17.622 4 16.915 4 15.5 4h-7c-1.414 0-2.121 0-2.56.44C5.5 4.878 5.5 5.585 5.5 7zm.75 6.5a.75.75 0 0 1 .75-.75h1.5a.75.75 0 0 1 0 1.5H7a.75.75 0 0 1-.75-.75m11.5 0a.75.75 0 0 0-.75-.75h-1.5a.75.75 0 0 0 0 1.5H17a.75.75 0 0 0 .75-.75"
-                            clip-rule="evenodd"></path>
-                    </svg>
-                </MisiCard>
-
-                <MisiCard
-                    title="Kelestarian Lingkungan"
-                    description="Menjaga keseimbangan antara pertumbuhan ekonomi dan kelestarian lingkungan hidup."
-                >
-                    <svg
-                        slot="icon"
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="1.5em"
-                        height="1.5em"
-                        viewBox="0 0 24 24"
-                    >
-                        <path d="M0 0h24v24H0z" fill="none"></path>
-                        <path
-                            fill="currentColor"
-                            d="M23 4.1V2.3l-1.8-.2c-.1 0-.7-.1-1.7-.1c-4.1 0-7.1 1.2-8.8 3.3C9.4 4.5 7.6 4 5.5 4c-1 0-1.7.1-1.7.1l-1.9.3l.1 1.7c.1 3 1.6 8.7 6.8 8.7H9v3.4c-3.8.5-7 1.8-7 1.8v2h20v-2s-3.2-1.3-7-1.8V15c6.3-.1 8-7.2 8-10.9M12 18h-1v-5.6S10.8 9 8 9c0 0 1.5.8 1.9 3.7c-.4.1-.8.1-1.1.1C4.2 12.8 4 6.1 4 6.1S4.6 6 5.5 6c1.9 0 5 .4 5.9 3.1C11.9 4.6 17 4 19.5 4c.9 0 1.5.1 1.5.1s0 9-6.3 9H14c0-2 2-5 2-5c-3 1-3 4.9-3 4.9v5z"
-                        ></path>
-                    </svg>
-                </MisiCard>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== DISTRIK ==================== -->
-    <section
-        class="py-16 bg-gray-50 dark:bg-gray-900/50 border-t border-gray-200 dark:border-gray-800 transition-colors duration-200"
-    >
-        <div class="max-w-6xl mx-auto px-4">
-            <SectionTitle label="Wilayah" accent="Distrik" />
-
-            <p class="text-body mb-8">
-                Kota Segara terdiri dari 7 distrik dengan karakter
-                masing-masing, dari kawasan pesisir bersejarah hingga wilayah
-                perluasan modern yang terus tumbuh.
-            </p>
-
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <DistrictCard
-                    image={UjungMuara}
-                    title="Ujung Muara"
-                    summary="Distrik pusat pendidikan dan pemerintahan awal kota. Menampung Gedung Pelayanan Publik dan Kampus Utama Universitas Segara."
-                />
-
-                <DistrictCard
-                    image={PasirBatu}
-                    title="Pasir Batu"
-                    summary="Wilayah perbukitan transit dengan Stasiun KAJJ Pasir Batu berkonsep TOD, kini menjadi pusat penampungan relokasi warga."
-                />
-
-                <DistrictCard
-                    image={CityLandscape}
-                    title="Pasir Putih"
-                    summary="Wilayah pesisir bersejarah, pusat wisata bahari dan pemukiman paling padat, dengan simpul exit tol utama kota."
-                />
-
-                <DistrictCard
-                    image={TanjungKarang}
-                    title="Tanjung Karang"
-                    summary="Distrik pemukiman terencana baru yang diresmikan Juli 2033, dilengkapi community school terpadu."
-                />
-
-                <DistrictCard
-                    image={KawasanIndustri}
-                    title="Kawasan Industri Baru"
-                    summary="Zona manufaktur dan pergudangan raksasa yang menjadi nadi ekonomi kota, dengan akses jembatan tol yang masih ditangani lewat contraflow."
-                />
-
-                <DistrictCard
-                    image={DataranHijau}
-                    title="Dataran Hijau (DHCBD)"
-                    summary="Distrik perluasan modern berkonsep mixed-use, rumah bagi Pusat Kantor Pos Sagara, exit tol baru, dan Bursa Efek Segara."
-                />
-
-                <DistrictCard
-                    image={KarangTengah}
-                    title="Karang Tengah"
-                    summary="Mini-distrik apartemen medium-rise yang dibangun kilat pada April 2034 untuk mengerek pemasukan kas pajak kota."
-                />
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== CTA ==================== -->
-    <CtaSection
-        heading="Jelajahi"
-        accent="Kota Segara"
-        description="Temukan lebih banyak tentang fasilitas, berita, dan perkembangan terbaru Kota Segara."
-    >
-        <a
-            href="/fasilitas/transportasi"
-            class="text-white bg-blue-700 hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-700 focus:ring-4 focus:ring-blue-300 dark:focus:ring-blue-800 font-medium rounded-xl text-sm px-5 py-2.5 transition-colors shadow-xs"
-        >
-            Transportasi
-        </a>
-        <a
-            href="/berita"
-            class="text-gray-900 dark:text-white bg-gray-100 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 font-medium rounded-xl text-sm px-5 py-2.5 transition-colors border border-gray-200 dark:border-gray-600"
-        >
-            Berita Terkini
-        </a>
-        <a
-            href="/tentang/pemerintahan"
-            class="text-gray-900 dark:text-white bg-gray-100 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 font-medium rounded-xl text-sm px-5 py-2.5 transition-colors border border-gray-200 dark:border-gray-600"
-        >
-            Pemerintahan
-        </a>
-    </CtaSection>
+          )
+        }
+      </div>
+    </div>
+  </section>
 </Layout>

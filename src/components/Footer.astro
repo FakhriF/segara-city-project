@@ -1,51 +1,51 @@
 ---
-import Icon from "./Icon.astro";
+import BrandMark from "./BrandMark.astro";
+import { cityMeta } from "../data/city";
 ---
 
-<footer
-    class="bg-neutral-primary-soft rounded-base shadow-xs border border-default m-4"
->
-    <div class="w-full max-w-7xl mx-auto p-4 md:py-8">
-        <div class="sm:flex sm:items-center sm:justify-between">
-            <a
-                href="/"
-                class="flex items-center mb-4 sm:mb-0 space-x-3 rtl:space-x-reverse"
-            >
-                <Icon />
-                <span
-                    class="text-heading self-center text-2xl font-semibold whitespace-nowrap"
-                    >Kota Segara</span
-                >
-            </a>
-            <ul
-                class="flex flex-wrap items-center mb-6 text-sm font-medium text-body sm:mb-0"
-            >
-                <li>
-                    <a
-                        href="/tentang/profil"
-                        class="hover:underline me-4 md:me-6">Tentang</a
-                    >
-                </li>
-                <li>
-                    <a href="/privasi" class="hover:underline me-4 md:me-6"
-                        >Kebijakan Privasi</a
-                    >
-                </li>
-                <!-- <li>
-                    <a href="#" class="hover:underline me-4 md:me-6"
-                        >Kontak</a
-                    >
-                </li> -->
-                <li>
-                    <a href="/disclaimer" class="hover:underline">Disclaimer</a>
-                </li>
-            </ul>
-        </div>
-        <hr class="my-6 border-default sm:mx-auto lg:my-8" />
-        <span class="block text-sm text-body sm:text-center"
-            >© 2032-2034 <a href="https://flowbite.com/" class="hover:underline"
-                >Pemerintah Kota Segara</a
-            >. All Rights Reserved.</span
-        >
+<footer class="bg-[#F1F4F5] dark:bg-[#0A141C] border-t border-[#D9E1E5] dark:border-slate-800 mt-auto">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-12">
+    <div class="grid grid-cols-1 md:grid-cols-[1.6fr_1fr_1fr] gap-8 pb-10 border-b border-[#D9E1E5] dark:border-slate-800">
+      <div>
+        <a href="/" class="inline-flex items-center gap-2.5 text-[#0F2235] dark:text-slate-100">
+          <BrandMark class="w-8 h-8" />
+          <span class="text-[15px] font-bold tracking-[-0.015em]">{cityMeta.officialName}</span>
+        </a>
+        <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400 max-w-sm">
+          Portal kota pesisir fiksi berbasis simulasi Cities: Skylines oleh {cityMeta.creator}.
+          Dikelola sebagai media informasi kedinasan dan dokumentasi perkembangan kota.
+        </p>
+      </div>
+
+      <div>
+        <h2 class="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-slate-600 dark:text-slate-400 mb-3">
+          Navigasi
+        </h2>
+        <ul class="space-y-2 text-sm text-slate-700 dark:text-slate-300">
+          <li><a href="/" class="hover:text-[#0F5266] dark:hover:text-[#79BFD2] transition-colors">Beranda</a></li>
+          <li><a href="/berita" class="hover:text-[#0F5266] dark:hover:text-[#79BFD2] transition-colors">Berita &amp; Siaran Pers</a></li>
+          <li><a href="/tentang/profil" class="hover:text-[#0F5266] dark:hover:text-[#79BFD2] transition-colors">Profil Kota</a></li>
+          <li><a href="/tentang/pemerintahan" class="hover:text-[#0F5266] dark:hover:text-[#79BFD2] transition-colors">Pemerintahan</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-slate-600 dark:text-slate-400 mb-3">
+          Informasi &amp; Legal
+        </h2>
+        <ul class="space-y-2 text-sm text-slate-700 dark:text-slate-300">
+          <li><a href="/fasilitas" class="hover:text-[#0F5266] dark:hover:text-[#79BFD2] transition-colors">Fasilitas &amp; Akses</a></li>
+          <li><a href="/roadmap" class="hover:text-[#0F5266] dark:hover:text-[#79BFD2] transition-colors">Roadmap</a></li>
+          <li><a href="/publikasi" class="hover:text-[#0F5266] dark:hover:text-[#79BFD2] transition-colors">Publikasi</a></li>
+          <li><a href="/disclaimer" class="hover:text-[#0F5266] dark:hover:text-[#79BFD2] transition-colors">Disclaimer</a></li>
+          <li><a href="/privasi" class="hover:text-[#0F5266] dark:hover:text-[#79BFD2] transition-colors">Kebijakan Privasi</a></li>
+        </ul>
+      </div>
     </div>
+
+    <div class="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-400">
+      <p>&copy; {cityMeta.year} {cityMeta.officialName} &middot; Seluruh konten bersifat fiksi.</p>
+      <p class="font-mono text-[11px]">Edisi Kota Maritim &amp; Pelabuhan</p>
+    </div>
+  </div>
 </footer>

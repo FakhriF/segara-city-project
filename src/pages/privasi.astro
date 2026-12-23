@@ -1,29 +1,33 @@
 ---
-import Header from "../components/Header.astro";
 import Layout from "../layouts/Layout.astro";
-import SectionTitle from "../components/SectionTitle.astro";
+import PageHeader from "../components/PageHeader.astro";
+import { cityMeta } from "../data/city";
 ---
 
 <Layout
-    title="Kebijakan Privasi — Kota Segara"
-    description="Kebijakan Privasi dari Pemerintahan Kota Segara."
+  title={`Kebijakan Privasi — ${cityMeta.name}`}
+  description="Informasi privasi dasar untuk pengunjung portal fiksi Kota Segara."
 >
-    <!-- Header -->
-    <Header
-        title="Kebijakan Privasi"
-        description="Kebijakan Privasi dari Pemerintahan Kota Segara."
-    />
+  <PageHeader
+    kicker="Legal"
+    title="Kebijakan Privasi"
+    description="Ringkasan pengelolaan data pada portal statis Kota Segara."
+  />
 
-    <!-- Privacy Policy -->
-    <section
-        class="py-12 bg-white dark:bg-gray-900 transition-colors duration-200"
-    >
-        <div class="max-w-6xl mx-auto px-4">
-            <SectionTitle label="Kebijakan " accent="Privasi" />
-
-            <p class="text-body">
-                Dinas Digital Kota Segara masih mengembangkan halaman ini.
-            </p>
-        </div>
-    </section>
+  <article class="max-w-[66ch] mx-auto px-4 sm:px-6 py-12 sm:py-16 editorial-prose">
+    <p>
+      Portal Kota Segara merupakan situs statis yang tidak menyediakan fitur
+      pendaftaran akun, formulir pengumpulan data pribadi, maupun transaksi
+      pembayaran.
+    </p>
+    <p>
+      Satu-satunya informasi yang disimpan di peramban Anda adalah preferensi
+      tampilan terang atau gelap (<span class="font-mono text-sm">localStorage</span>)
+      agar pilihan tema tetap konsisten saat berpindah halaman.
+    </p>
+    <p>
+      Halaman ini dapat diperbarui sewaktu-waktu apabila terdapat penambahan
+      fitur interaktif baru di masa mendatang.
+    </p>
+  </article>
 </Layout>

@@ -2,50 +2,60 @@
 import "../styles/global.css";
 import Navbar from "../components/Navbar.astro";
 import Footer from "../components/Footer.astro";
+import { cityMeta } from "../data/city";
 
 export interface Props {
-    title?: string;
-    description?: string;
+  title?: string;
+  description?: string;
 }
-const { title = "Default Title", description = "Default Description" } =
-    Astro.props;
+
+const {
+  title = `${cityMeta.name} — ${cityMeta.tagline}`,
+  description = "Portal informasi resmi Pemerintah Kota Segara — kota pesisir modern yang bertumpu pada kawasan pelabuhan dan layanan publik.",
+} = Astro.props;
 ---
 
-<html lang="en">
-    <head>
-        <meta charset="utf-8" />
-        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-        <link rel="icon" href="/favicon.ico" />
-        <meta name="viewport" content="width=device-width" />
-        <meta name="generator" content={Astro.generator} />
-        <title>{title}</title>
-        <meta name="description" content={description} />
-        <slot name="head" />
-
-        <!-- Untuk tambahan meta tags lainnya -->
-    </head>
-    <body
-        class="bg-white dark:bg-gray-900 text-gray-900 dark:text-white transition-all duration-300"
-    >
-        <Navbar />
-        <main>
-            <slot />
-        </main>
-        <Footer />
-        <script
-            is:inline
-            src="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.js"
-        ></script>
-        <script is:inline>
-            if (
-                localStorage.getItem("color-theme") === "dark" ||
-                (!("color-theme" in localStorage) &&
-                    window.matchMedia("(prefers-color-scheme: dark)").matches)
-            ) {
-                document.documentElement.classList.add("dark");
-            } else {
-                document.documentElement.classList.remove("dark");
-            }
-        </script>
-    </body>
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>
+      (function () {
+        const stored = localStorage.getItem("color-theme");
+        if (stored === "dark") {
+          document.documentElement.classList.add("dark");
+        } else if (stored === "light") {
+          document.documentElement.classList.remove("dark");
+        } else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+          document.documentElement.classList.add("dark");
+        }
+      })();
+    </script>
+    <slot name="head" />
+  </head>
+  <body class="min-h-screen flex flex-col bg-[#F7F8F7] dark:bg-[#09131B] text-[#1E2E3B] dark:text-slate-100">
+    <div class="bg-[#0F2235] dark:bg-[#081119] text-white border-b border-[#16324A] dark:border-slate-800/80">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 h-9 flex items-center justify-between gap-4 text-[11px] font-medium tracking-[0.06em] uppercase">
+        <span class="truncate">Portal Resmi {cityMeta.officialName}</span>
+        <span class="text-slate-300 truncate hidden sm:inline">{cityMeta.agency}</span>
+      </div>
+    </div>
+    <Navbar />
+    <main class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+  </body>
 </html>
