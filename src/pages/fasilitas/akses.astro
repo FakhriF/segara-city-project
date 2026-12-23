@@ -6,45 +6,51 @@ import { cityMeta } from "../../data/city";
 
 const accessItems = [
   {
+    icon: "route",
+    status: "Tahap I — Siap Dibuka",
+    badgeClass:
+      "border-[#C9DFE4] bg-[#EAF3F5] text-[#0F5266] dark:bg-[#13323E] dark:text-[#8FD0E1] dark:border-[#1F4F61]",
+    title: "Jalan Akses Regional Dua Lajur",
+    desc: "Sambungan awal dari jaringan tol regional menuju lahan permukiman perintis. Menjadi satu-satunya akses aktif pada permulaan relokasi 2035.",
+  },
+  {
     icon: "anchor",
-    status: "Perencanaan",
-    title: "Pelabuhan Niaga Segara",
-    desc: "Dermaga bongkar muat utama yang direncanakan menjadi simpul arus barang laut dan lapangan penumpukan kontainer perdana.",
+    status: "Tahap IV — Menunggu Izin Pusat",
+    badgeClass:
+      "border-[#D9E1E5] bg-[#F1F4F5] text-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700",
+    title: "Pelabuhan Niaga & Penumpang Segara",
+    desc: "Target utama jangka panjang setelah pertumbuhan populasi dan kapasitas darat memenuhi ambang perizinan pelabuhan dari pemerintah pusat.",
   },
   {
     icon: "ship",
-    status: "Kajian Awal",
-    title: "Tambat Perahu & Pesisir Rakyat",
-    desc: "Zonasi terpisah di tepi pantai agar aktivitas perahu nelayan tidak terhimpit jalur manuver kapal kargo besar.",
-  },
-  {
-    icon: "route",
-    status: "Tahap Persiapan",
-    title: "Koridor Akses Regional",
-    desc: "Penataan jalan penghubung utama dari jaringan tol regional menuju gerbang pelabuhan serta kawasan kota awal.",
+    status: "Tahap IV — Menunggu Izin Pusat",
+    badgeClass:
+      "border-[#D9E1E5] bg-[#F1F4F5] text-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700",
+    title: "Jaringan Kereta & Tambat Pesisir",
+    desc: "Rencana koneksi rel barang dan penumpang serta penataan zona perahu lokal agar tidak bertabrakan dengan alur kapal niaga besar.",
   },
 ];
 ---
 
 <Layout
-  title={`Pelabuhan & Akses — ${cityMeta.name}`}
-  description="Status perencanaan pelabuhan niaga, tambat pesisir, dan jalur akses utama Kota Segara."
+  title={`Akses & Pelabuhan — ${cityMeta.name}`}
+  description="Status akses jalan perintis saat ini dan target jangka panjang pelabuhan Kota Segara."
 >
   <PageHeader
     kicker="Fasilitas &bull; Akses"
-    title="Pelabuhan & Akses Kota"
-    description="Pintu masuk darat dan laut yang sedang disiapkan untuk mendukung pertumbuhan Kota Segara."
+    title="Akses Awal & Rencana Pelabuhan"
+    description="Pintu masuk darat yang dibuka pada Tahap Perintis beserta rencana akses laut yang masih menunggu izin tahap lanjut."
   />
 
   <section class="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
     <dl class="border-t border-b border-[#D9E1E5] dark:border-slate-800 divide-y divide-[#D9E1E5] dark:divide-slate-800">
       {
         accessItems.map((item) => (
-          <div class="py-6 grid grid-cols-1 md:grid-cols-[260px_1fr] gap-3 md:gap-8 items-start">
+          <div class="py-6 grid grid-cols-1 md:grid-cols-[280px_1fr] gap-3 md:gap-8 items-start">
             <dt class="flex items-start gap-3">
               <UiIcon name={item.icon} class="w-5 h-5 text-[#0F5266] dark:text-[#79BFD2] shrink-0 mt-0.5" />
               <div>
-                <span class="font-mono text-[10px] uppercase tracking-[0.06em] px-2 py-0.5 border border-[#C9DFE4] bg-[#EAF3F5] text-[#0F5266] dark:bg-[#13323E] dark:text-[#8FD0E1] dark:border-[#1F4F61] rounded-sm">
+                <span class={`font-mono text-[10px] uppercase tracking-[0.06em] px-2 py-0.5 border rounded-sm inline-block ${item.badgeClass}`}>
                   {item.status}
                 </span>
                 <p class="mt-2 text-base font-bold text-[#0F2235] dark:text-slate-100">

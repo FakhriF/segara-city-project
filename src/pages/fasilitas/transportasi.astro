@@ -7,44 +7,44 @@ import { cityMeta } from "../../data/city";
 const transitPlans = [
   {
     icon: "bus",
-    status: "Tahap Rancangan",
+    status: "Tahap III — Menunggu Ambang Pertumbuhan",
     title: "Koridor Angkutan Bus Perkotaan",
-    desc: "Jaringan bus awal akan diprioritaskan menghubungkan kawasan hunian pertama, pusat layanan kota, dan akses pekerja pelabuhan.",
+    desc: "Belum beroperasi pada Tahap Perintis. Rute bus perdana baru akan dibuka Dinas Perhubungan setelah jumlah penduduk dan jaringan jalan arteri mencukupi.",
   },
   {
     icon: "truck",
-    status: "Prioritas Teknis",
-    title: "Pemisahan Arus Kendaraan Berat",
-    desc: "Truk kontainer dari dermaga diarahkan melewati jalur lingkar barang agar tidak mengganggu lalu lintas harian warga.",
+    status: "Tahap IV — Menunggu Izin Pusat",
+    title: "Pemisahan Arus Kendaraan Logistik",
+    desc: "Jalur khusus truk kontainer akan dibangun beriringan dengan terbukanya izin Pelabuhan Niaga agar beban barang tidak menembus kawasan hunian.",
   },
   {
     icon: "waves",
-    status: "Jangka Panjang",
+    status: "Tahap IV — Jangka Panjang",
     title: "Angkutan Penyeberangan Pesisir",
-    desc: "Pengembangan rute laut lokal akan dipertimbangkan setelah pertumbuhan distrik tepi pantai mencapai kepadatan memadai.",
+    desc: "Pengembangan dermaga penumpang lokal akan dikaji ketika kawasan tepi pantai telah berkembang di beberapa titik sekaligus.",
   },
 ];
 ---
 
 <Layout
   title={`Transportasi — ${cityMeta.name}`}
-  description="Rencana angkutan umum dan pengelolaan arus logistik pelabuhan di Kota Segara."
+  description="Status rencana angkutan umum dan koridor logistik Kota Segara sesuai tahapan izin bertahap."
 >
   <PageHeader
     kicker="Fasilitas &bull; Mobilitas"
     title="Transportasi & Koridor Logistik"
-    description="Kerangka mobilitas yang disusun Dinas Perhubungan Kota Segara untuk mengantisipasi beban arus barang sejak tahap awal."
+    description="Kerangka mobilitas Dinas Perhubungan Kota Segara yang seluruh layanan publiknya baru dibuka pada tahap pertumbuhan lanjutan."
   />
 
   <section class="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
     <dl class="border-t border-b border-[#D9E1E5] dark:border-slate-800 divide-y divide-[#D9E1E5] dark:divide-slate-800">
       {
         transitPlans.map((item) => (
-          <div class="py-6 grid grid-cols-1 md:grid-cols-[260px_1fr] gap-3 md:gap-8 items-start">
+          <div class="py-6 grid grid-cols-1 md:grid-cols-[290px_1fr] gap-3 md:gap-8 items-start">
             <dt class="flex items-start gap-3">
               <UiIcon name={item.icon} class="w-5 h-5 text-[#0F5266] dark:text-[#79BFD2] shrink-0 mt-0.5" />
               <div>
-                <span class="font-mono text-[10px] uppercase tracking-[0.06em] px-2 py-0.5 border border-[#D9E1E5] bg-[#F1F4F5] text-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700 rounded-sm">
+                <span class="font-mono text-[10px] uppercase tracking-[0.06em] px-2 py-0.5 border border-[#D9E1E5] bg-[#F1F4F5] text-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700 rounded-sm inline-block">
                   {item.status}
                 </span>
                 <p class="mt-2 text-base font-bold text-[#0F2235] dark:text-slate-100">

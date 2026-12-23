@@ -119,7 +119,27 @@ Agar terasa otentik seperti kehumasan pemerintah daerah Indonesia:
 
 ---
 
-## 6. Struktur Cabang Git
+## 6. Lore Kanon v2 (Relokasi Pasca-Gempa 2034)
+
+* **Jembatan dari Era 1 (`archive/segara-v1`)**: Kota Segara Lama (2031–2034) menghadapi tsunami dan tornado 2033, kasus jembatan tol industri roboh, defisit kas hingga `-$30.000/siklus`, lalu **gempa M7.2 Dataran Hijau (September 2034)** yang menewaskan 1.702 jiwa dan meruntuhkan Stasiun KAJJ Pasir Batu.
+* **Audit Geologi & Relokasi (Akhir 2034 – Awal 2035)**: Kajian bersama BMS (**Bayu Nimbus**) menyatakan cekungan Segara Lama berada di atas jalur sesar aktif yang terlalu berisiko untuk pembangunan padat. Wali Kota **Heksu Howaito** menetapkan relokasi ke teluk pesisir baru dengan visi jangka panjang sebagai kota maritim & pelabuhan.
+* **Pengawasan Ketat**: Akibat trauma defisit dan skandal masa lalu, pemerintah pusat bersama BKD (**Ake Riyu**) memberlakukan disiplin anggaran serta skema **izin bertahap** sejak hari pertama relokasi (artikel jembatan: `src/content/news/2035/01-05-penetapan-relokasi-kota-segara-kawasan-pesisir-baru.md`).
+
+### Aturan Progresi *Cities: Skylines 1* (Izin Bertahap)
+
+Save baru dimainkan dalam mode **CS1 vanilla tanpa Unlock All**. Seluruh kunci *milestone* dipadankan secara naratif sebagai **izin & pencairan bertahap pemerintah pusat**:
+
+* **Tahap I — Permukiman Perintis**: Jalan dua lajur dasar, listrik, air bersih, saluran limbah, zona hunian/niaga/industri kepadatan rendah, lalu pembukaan klinik, sekolah dasar, dan pengelolaan sampah.
+* **Tahap II — Pembentukan Distrik & Layanan Ketertiban**: Pemekaran distrik resmi, kantor polisi, pos damkar, sekolah menengah, taman lingkungan, dan industri khusus.
+* **Tahap III — Angkutan Publik & Pelebaran Koridor**: Rute perdana bus kota (Dishub), jalan arteri lebih lebar, dan kawasan niaga menengah.
+* **Tahap IV — Pelabuhan Niaga & Kota Maritim**: Perizinan dan konstruksi Pelabuhan Niaga & Penumpang (*Cargo/Passenger Harbor*), jaringan kereta barang/penumpang, serta zona berkepadatan tinggi.
+
+> [!IMPORTANT]
+> Jangan menulis berita yang seolah-olah fasilitas terkunci (klinik, distrik resmi, bus kota, taman, kereta, atau pelabuhan) sudah beroperasi sebelum Fakhri benar-benar membukanya dan melaporkan progresnya dari dalam game. Kontras antara jargon megah Diskominfo dan keterbatasan Tahap I justru menjadi bahan satir yang kuat.
+
+---
+
+## 7. Struktur Cabang Git
 
 * `main`: Cabang produksi (diubah hanya atas persetujuan/merge Fakhri).
 * `archive/segara-v1` (+ tag `v1-legacy`): Arsip lengkap Kota Segara 2031–2034.

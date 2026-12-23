@@ -52,15 +52,16 @@ const directoryLinks = [
       <div class="grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] gap-10 lg:gap-12 items-center">
         <div>
           <p class="font-mono text-[11px] uppercase tracking-[0.08em] text-[#0F5266] dark:text-[#79BFD2] mb-3">
-            {cityMeta.officialName} &middot; Edisi Maritim
+            {cityMeta.officialName} &middot; Era Relokasi 2035
           </p>
           <h1 class="text-3xl sm:text-[2.65rem] font-bold tracking-[-0.03em] leading-[1.14] text-[#0F2235] dark:text-slate-100">
-            Kota Pesisir yang Tumbuh dari Pelabuhan
+            Memulai Ulang dari Pesisir, Menuju Kota Pelabuhan
           </h1>
           <p class="mt-4 text-base sm:text-[1.0625rem] leading-relaxed text-slate-600 dark:text-slate-300 max-w-xl">
-            Portal informasi resmi Pemerintah {cityMeta.name} untuk mengikuti
-            penataan kawasan pantai, pembangunan dermaga niaga, serta dinamika
-            pelayanan publik bersama liputan media lokal.
+            Pasca-audit geologi 2034, Pemerintah {cityMeta.name} memindahkan
+            pembangunan ke kawasan pesisir baru dari tahap perintis &mdash;
+            bertumbuh terukur melalui izin bertahap menuju kota maritim dan
+            pelabuhan.
           </p>
           <div class="mt-7 flex flex-wrap items-center gap-4">
             <a
@@ -148,15 +149,15 @@ const directoryLinks = [
 
               <!-- Technical drawing corner legend -->
               <text x="40" y="42" fill="currentColor" fill-opacity="0.7" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="1.2">
-                ILUSTRASI PERENCANAAN &middot; KAWASAN PELABUHAN
+                VISI JANGKA PANJANG &middot; KAWASAN PELABUHAN
               </text>
               <text x="40" y="382" fill="currentColor" fill-opacity="0.55" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="0.8">
-                KOTA SEGARA &middot; 2035 &middot; SKALA KONSEPTUAL
+                KOTA SEGARA &middot; TAHAP PERINTIS 2035
               </text>
             </svg>
           </div>
           <figcaption class="mt-2.5 text-xs text-slate-600 dark:text-slate-400">
-            Dokumentasi kawasan pesisir akan diperbarui seiring pembangunan kota.
+            Ilustrasi visi jangka panjang kawasan pelabuhan; dokumentasi tahap perintis akan dimuat seiring pembangunan kota.
           </figcaption>
         </figure>
       </div>
@@ -236,9 +237,36 @@ const directoryLinks = [
                   />
                 ))
               ) : (
-                <p class="text-sm text-slate-600 dark:text-slate-400">
-                  Liputan lanjutan akan diterbitkan seiring perkembangan kota.
-                </p>
+                <aside class="bg-white dark:bg-[#0C1821] border border-[#D9E1E5] dark:border-slate-800 rounded-md p-6 mb-5">
+                  <p class="font-mono text-[11px] uppercase tracking-[0.06em] text-[#0F5266] dark:text-[#79BFD2]">
+                    Catatan Transisi Kota
+                  </p>
+                  <h3 class="mt-1.5 text-lg font-bold tracking-[-0.015em] text-[#0F2235] dark:text-slate-100">
+                    Mulai dari Nol di Bawah Izin Bertahap
+                  </h3>
+                  <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                    Usai audit gempa M7.2 Dataran Hijau (September 2034),
+                    relokasi ke pesisir baru berjalan dari jalan dua lajur dasar,
+                    listrik-air perintis, dan hunian rendah. Klinik, distrik,
+                    bus kota, hingga pelabuhan dibuka mengikuti capaian tahap
+                    pertumbuhan.
+                  </p>
+                  <div class="mt-4 pt-4 border-t border-[#E6ECEF] dark:border-slate-800 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold">
+                    <a
+                      href="/tentang/profil#jejak-relokasi"
+                      class="inline-flex items-center gap-1.5 text-[#0F5266] dark:text-[#79BFD2] hover:underline underline-offset-4"
+                    >
+                      <span>Jejak relokasi</span>
+                      <UiIcon name="arrow-right" class="w-3.5 h-3.5" />
+                    </a>
+                    <a
+                      href="/roadmap"
+                      class="inline-flex items-center gap-1.5 text-[#0F2235] dark:text-slate-200 hover:text-[#0F5266] dark:hover:text-[#79BFD2] hover:underline underline-offset-4"
+                    >
+                      <span>Roadmap bertahap</span>
+                    </a>
+                  </div>
+                </aside>
               )}
               <div class="pt-5">
                 <p class="text-xs leading-relaxed text-slate-600 dark:text-slate-400">

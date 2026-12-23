@@ -2,24 +2,24 @@
 import Layout from "../../layouts/Layout.astro";
 import PageHeader from "../../components/PageHeader.astro";
 import UiIcon from "../../components/UiIcon.astro";
-import { cityMeta, cityStats, districts } from "../../data/city";
+import { cityMeta, cityStats, districts, relocationTimeline } from "../../data/city";
 
 const misiList = [
-  "Membangun kawasan pelabuhan niaga dan logistik pesisir yang tertib, terukur, dan terpisah dari jalur hunian warga.",
-  "Menyediakan infrastruktur dasar, jalan penghubung, serta drainase pantai yang mempertimbangkan ketahanan jangka panjang.",
-  "Menghadirkan angkutan umum bertahap agar pergerakan antara kawasan kerja, pelabuhan, dan tempat tinggal tetap lancar.",
-  "Menjaga keterbukaan informasi melalui portal resmi sekaligus memberi ruang bagi catatan pengawasan publik.",
+  "Memulai permukiman perintis yang tertib dari infrastruktur dasar — jalan dua lajur, listrik, air bersih, dan layanan warga paling mendesak.",
+  "Mematuhi skema izin bertahap dan disiplin fiskal agar pertumbuhan tidak lagi meninggalkan beban defisit maupun proyek mangkrak.",
+  "Menyiapkan ruang pesisir dan rencana akses logistik sejak awal agar kelak terpisah rapi dari kawasan hunian saat pelabuhan diizinkan dibangun.",
+  "Menjaga keterbukaan informasi melalui portal resmi sekaligus memberi ruang bagi pengawasan media independen dan suara warga.",
 ];
 ---
 
 <Layout
   title={`Profil Kota — ${cityMeta.name}`}
-  description="Profil, arah visi-misi, dan gambaran wilayah Kota Segara sebagai kota pesisir dan kawasan pelabuhan."
+  description="Profil, jejak relokasi pasca-gempa 2034, arah visi-misi, dan tahapan pembangunan Kota Segara."
 >
   <PageHeader
     kicker="Tentang Kota"
     title="Profil Kota Segara"
-    description="Gambaran umum, arah pembangunan maritim, dan pembagian wilayah Kota Segara pada tahap penataan ulang."
+    description="Kisah relokasi dari Segara Lama pasca-gempa 2034 serta arah pembangunan bertahap menuju kota pesisir dan pelabuhan."
   />
 
   <!-- Gambaran Umum -->
@@ -31,17 +31,19 @@ const misiList = [
         </h2>
         <div class="editorial-prose">
           <p>
-            Kota Segara memulai babak baru pada tahun {cityMeta.year} dengan
-            fokus pembangunan yang bertumpu pada garis pantai dan fasilitas
-            pelabuhan. Pengalaman sebelumnya menjadi dasar penataan ulang yang
-            lebih tenang, bertahap, dan berhati-hati terhadap kesiapan akses
-            maupun daya dukung lahan.
+            Kota Segara memasuki babak baru pada tahun {cityMeta.year} melalui
+            keputusan relokasi pasca-gempa M7.2 Dataran Hijau (September 2034).
+            Setelah audit geologi bersama BMS menyatakan cekungan lama rawan
+            sesar aktif dan berisiko tinggi bagi bangunan padat, pemerintah
+            memindahkan titik pertumbuhan kota ke teluk pesisir baru.
           </p>
           <p>
-            Alur barang laut dirancang terhubung ke jalan logistik khusus agar
-            kendaraan berat tidak menumpuk di jalan lingkungan. Bersamaan dengan
-            itu, kawasan tepi laut disiapkan tidak hanya bagi aktivitas ekonomi,
-            tetapi juga ruang terbuka yang dapat dimanfaatkan warga.
+            Berbeda dari era 2031&ndash;2034, pembangunan kali ini berjalan
+            ketat di bawah skema izin dan pencairan bertahap. Kota dimulai dari
+            nol pada Tahap Perintis &mdash; jalan dua lajur dasar, listrik, air
+            bersih, dan hunian kepadatan rendah &mdash; sebelum fasilitas
+            lanjutan seperti distrik resmi, bus kota, hingga pelabuhan niaga
+            diizinkan beroperasi.
           </p>
         </div>
       </div>
@@ -66,16 +68,60 @@ const misiList = [
     </div>
   </section>
 
+  <!-- Jejak Relokasi (Bridge Era 1 -> Era 2) -->
+  <section id="jejak-relokasi" class="py-12 sm:py-16 bg-white dark:bg-[#0C1821] border-b border-[#D9E1E5] dark:border-slate-800">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="mb-8">
+        <p class="font-mono text-[11px] uppercase tracking-[0.08em] text-[#0F5266] dark:text-[#79BFD2]">
+          Jembatan Sejarah
+        </p>
+        <h2 class="mt-1 text-2xl font-bold tracking-[-0.02em] text-[#0F2235] dark:text-slate-100">
+          Jejak Transisi: Dari Segara Lama ke Kawasan Baru
+        </h2>
+        <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 max-w-2xl">
+          Seluruh arsip liputan dan laporan era 2031&ndash;2034 tetap tersimpan
+          pada cabang repositori <span class="font-mono">archive/segara-v1</span>.
+        </p>
+      </div>
+
+      <ol class="relative border-l border-[#CBD6DC] dark:border-slate-700 ml-2 space-y-8">
+        {
+          relocationTimeline.map((beat, idx) => (
+            <li class="pl-7 relative">
+              <span
+                class={`absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full border ${
+                  idx === relocationTimeline.length - 1
+                    ? "bg-[#0F5266] border-[#0F5266] dark:bg-[#79BFD2] dark:border-[#79BFD2]"
+                    : "bg-white border-[#8EA1AC] dark:bg-[#0C1821] dark:border-slate-500"
+                }`}
+                aria-hidden="true"
+              />
+              <p class="font-mono text-xs font-medium text-[#0F5266] dark:text-[#79BFD2]">
+                {beat.period}
+              </p>
+              <h3 class="mt-1 text-lg font-bold text-[#0F2235] dark:text-slate-100">
+                {beat.title}
+              </h3>
+              <p class="mt-1.5 text-sm sm:text-[15px] leading-relaxed text-slate-600 dark:text-slate-300 max-w-2xl">
+                {beat.summary}
+              </p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
   <!-- Visi & Misi -->
-  <section class="py-12 sm:py-16 bg-white dark:bg-[#0C1821] border-b border-[#D9E1E5] dark:border-slate-800">
+  <section class="py-12 sm:py-16 border-b border-[#D9E1E5] dark:border-slate-800">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-10 lg:gap-14 items-start">
       <div>
         <p class="font-mono text-[11px] uppercase tracking-[0.08em] text-[#0F5266] dark:text-[#79BFD2]">
           Visi
         </p>
         <blockquote class="mt-3 font-serif text-2xl sm:text-[1.65rem] leading-[1.4] text-[#0F2235] dark:text-slate-100 border-l-2 border-[#0F5266] dark:border-[#5FA4B8] pl-5">
-          &ldquo;Menjadi kota pesisir dan gerbang pelabuhan yang tertib,
-          terhubung, dan nyaman untuk ditinggali.&rdquo;
+          &ldquo;Menjadi kota pesisir dan gerbang pelabuhan yang aman, tertib,
+          dan bertumbuh sesuai daya dukungnya.&rdquo;
         </blockquote>
       </div>
 
@@ -102,7 +148,7 @@ const misiList = [
   </section>
 
   <!-- Peta & Distrik -->
-  <section class="py-12 sm:py-16">
+  <section class="py-12 sm:py-16 bg-white dark:bg-[#0C1821]">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-12">
       <div>
         <div class="mb-5">
@@ -120,8 +166,8 @@ const misiList = [
             Peta orientasi wilayah sedang disiapkan
           </p>
           <p class="mt-1 text-xs text-slate-600 dark:text-slate-400 max-w-md mx-auto">
-            Tangkapan layar peta kota terbaru akan dimuat pada bagian ini
-            setelah jaringan jalan utama dan kawasan pelabuhan perdana terbangun.
+            Tangkapan layar peta kawasan pesisir baru akan dimuat setelah jalan
+            perintis dan permukiman awal terbangun.
           </p>
         </div>
       </div>
@@ -154,15 +200,16 @@ const misiList = [
               ))}
             </div>
           ) : (
-            <div class="bg-white dark:bg-[#0C1821] border border-[#D9E1E5] dark:border-slate-800 rounded-md px-6 py-7 flex items-start gap-3.5">
+            <div class="bg-[#F7F8F7] dark:bg-[#0A141C] border border-[#D9E1E5] dark:border-slate-800 rounded-md px-6 py-7 flex items-start gap-3.5">
               <UiIcon name="compass" class="w-5 h-5 text-[#0F5266] dark:text-[#79BFD2] shrink-0 mt-0.5" />
               <div>
                 <p class="text-sm font-semibold text-[#0F2235] dark:text-slate-100">
-                  Daftar distrik akan diperbarui seiring pemekaran wilayah
+                  Menunggu izin pembentukan distrik resmi (Tahap II)
                 </p>
                 <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">
-                  Saat ini Kota Segara masih berada pada tahap penyiapan lahan
-                  awal dan pemetaan kawasan pesisir.
+                  Pada Tahap I (Permukiman Perintis), pembagian distrik
+                  administratif belum dibuka hingga populasi awal mencapai
+                  ambang batas yang ditetapkan.
                 </p>
               </div>
             </div>

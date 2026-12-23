@@ -24,6 +24,12 @@ export interface AgencySlot {
   focus: string;
 }
 
+export interface RelocationBeat {
+  period: string;
+  title: string;
+  summary: string;
+}
+
 export interface RoadmapPhase {
   phase: string;
   period: string;
@@ -43,9 +49,9 @@ export const cityMeta = {
   name: "Kota Segara",
   officialName: "Pemerintah Kota Segara",
   agency: "Dinas Komunikasi dan Informatika",
-  tagline: "Kota Pesisir & Gerbang Pelabuhan",
+  tagline: "Kota Pesisir — Tahap Perintis Menuju Pelabuhan",
   year: "2035",
-  mapStatus: "Tahap Persiapan Lahan & Kawasan Pelabuhan",
+  mapStatus: "Tahap I: Permukiman Perintis Pesisir (Pasca-Relokasi)",
   creator: "Fakhri",
   disclaimerNote:
     "Seluruh konten, instansi, dan berita pada portal ini adalah fiksi yang disusun dari simulasi permainan Cities: Skylines.",
@@ -54,23 +60,50 @@ export const cityMeta = {
 export const cityStats: CityStat[] = [
   {
     label: "Populasi",
-    value: "Tahap Awal",
-    note: "Menunggu pembukaan kawasan hunian perdana",
+    value: "0 (Persiapan Perintis)",
+    note: "Menunggu pembukaan kawasan hunian kepadatan rendah pertama",
   },
   {
-    label: "Karakter Wilayah",
-    value: "Pesisir & Pelabuhan",
-    note: "Berorientasi logistik laut dan koridor pantai",
+    label: "Tahap Saat Ini",
+    value: "Tahap I — Perintis",
+    note: "Jalan dasar, listrik, air bersih, dan zona awal",
   },
   {
-    label: "Pelabuhan Utama",
-    value: "Perencanaan",
-    note: "Kajian dermaga niaga dan akses angkutan barang",
+    label: "Target Strategis",
+    value: "Pelabuhan Segara",
+    note: "Dibuka pada tahap lanjut setelah ambang pertumbuhan tercapai",
   },
   {
     label: "Tahun Administrasi",
     value: "2035",
-    note: "Era penyusunan ulang Kota Segara",
+    note: "Tahun pertama relokasi pasca-audit gempa 2034",
+  },
+];
+
+export const relocationTimeline: RelocationBeat[] = [
+  {
+    period: "2031 – 2034",
+    title: "Segara Lama (Era Awal)",
+    summary:
+      "Kota tumbuh dari Pasir Putih hingga Dataran Hijau, namun berulang kali dihantam bencana (tsunami dan tornado 2033), skandal jembatan tol, serta tekanan defisit kas daerah.",
+  },
+  {
+    period: "September 2034",
+    title: "Gempa M7.2 Dataran Hijau",
+    summary:
+      "Gempa darat dangkal menewaskan 1.702 jiwa, meruntuhkan Stasiun KAJJ Pasir Batu, dan mengungkap jalur sesar aktif di bawah kawasan kota lama.",
+  },
+  {
+    period: "Akhir 2034",
+    title: "Audit Geologi & Keputusan Relokasi",
+    summary:
+      "Kajian geologi bersama BMS (Bayu Nimbus) menilai cekungan Segara Lama berisiko tinggi untuk pemadatan jangka panjang. Pemerintah menetapkan relokasi ke teluk pesisir baru dengan syarat pengawasan fiskal dan izin bertahap ketat dari pusat serta BKD (Ake Riyu).",
+  },
+  {
+    period: "2035",
+    title: "Tahap I: Permukiman Perintis Pesisir",
+    summary:
+      "Pembangunan dimulai dari nol melalui jalan dua lajur dasar, listrik-air perintis, dan hunian kepadatan rendah sembari mengejar tahapan pertumbuhan menuju kota pelabuhan.",
   },
 ];
 
@@ -80,7 +113,7 @@ export const primaryLeaders: LeaderProfile[] = [
     position: "Wali Kota Segara",
     unit: "Balai Kota",
     mandate:
-      "Memimpin penataan ulang Kota Segara sebagai kota pesisir yang bertumpu pada pelabuhan, keterhubungan jalan, dan layanan dasar warga.",
+      "Memimpin relokasi Kota Segara menuju kawasan pesisir baru yang lebih aman, bertahap, dan berorientasi jangka panjang pada pelabuhan.",
     portrait: heksuPortrait,
   },
   {
@@ -88,7 +121,7 @@ export const primaryLeaders: LeaderProfile[] = [
     position: "Kepala Badan Keuangan Daerah",
     unit: "Balai Kota",
     mandate:
-      "Mengawal disiplin fiskal daerah, penyusunan anggaran bertahap, serta pelaporan pembangunan yang mudah ditelusuri publik.",
+      "Mengawal disiplin fiskal ketat pasca-defisit kota lama, memastikan belanja mengikuti pencairan bertahap dan pelaporan terbuka.",
     portrait: akePortrait,
   },
   {
@@ -96,35 +129,35 @@ export const primaryLeaders: LeaderProfile[] = [
     position: "Kepala Dinas Perhubungan",
     unit: "Perhubungan & Logistik",
     mandate:
-      "Merancang akses darat menuju pelabuhan, pemisahan arus angkutan barang dan warga, serta persiapan jaringan angkutan umum.",
+      "Menyiapkan jalan akses dua lajur awal, rencana pelebaran arteri, angkutan bus pada tahap lanjutan, serta koridor logistik pelabuhan.",
     portrait: kirwantoPortrait,
   },
 ];
 
 export const supportingAgencies: AgencySlot[] = [
   {
-    name: "Otoritas Pelabuhan Segara",
-    shortName: "OPS",
+    name: "Tim Persiapan Otoritas Pelabuhan",
+    shortName: "Persiapan OPS",
     focus:
-      "Koordinasi tata letak dermaga niaga, area penumpukan kontainer, alur bongkar muat, serta tambat kapal perikanan rakyat.",
+      "Memetakan batas zonasi pesisir dan rancangan dermaga niaga sembari menunggu izin konstruksi pelabuhan dibuka pada tahap lanjut.",
   },
   {
     name: "Dinas Pekerjaan Umum & Penataan Ruang",
     shortName: "PUPR",
     focus:
-      "Pembangunan jalan penghubung pesisir, drainase kawasan rendah, tanggul penahan abrasi, dan pengawasan standar konstruksi.",
+      "Membangun jalan dua lajur perintis, jaringan air dan kelistrikan awal, drainase dasar, serta pengawasan standar bangunan tahan gempa.",
   },
   {
     name: "Dinas Komunikasi dan Informatika",
     shortName: "Diskominfo",
     focus:
-      "Pengelolaan portal resmi pemerintah kota, penerbitan siaran pers kedinasan, dan integrasi layanan informasi publik.",
+      "Mengelola portal resmi pemerintah kota, menerbitkan siaran pers kedinasan, dan mengawal narasi keterbukaan informasi publik.",
   },
   {
     name: "Badan Perencanaan Pembangunan Daerah",
     shortName: "Bappeda",
     focus:
-      "Penyusunan rencana induk wilayah pesisir, pentahapan pemekaran distrik, dan evaluasi kesesuaian tata ruang.",
+      "Menyusun pentahapan pembangunan sesuai skema izin bertahap pemerintah pusat serta menjaga kesiapan lahan distrik masa depan.",
   },
 ];
 
@@ -133,55 +166,56 @@ export const roadmapPhases: RoadmapPhase[] = [
     phase: "Tahap I",
     period: "2035",
     status: "Berjalan",
-    title: "Penataan Kawasan Pesisir & Akses Awal",
+    title: "Permukiman Perintis & Utilitas Dasar",
     summary:
-      "Pembukaan jalur utama dari koridor regional menuju garis pantai, pemetaan zona aman banjir, dan penyiapan lahan pelayanan dasar.",
+      "Membuka titik awal relokasi dengan akses jalan sederhana, jaringan listrik dan air bersih, lalu memenuhi kebutuhan dasar warga pertama.",
     deliverables: [
-      "Pembersihan dan perataan trase jalan akses pesisir",
-      "Penentuan batas area pelabuhan niaga dan ruang publik pantai",
-      "Pemasangan jaringan listrik dan air bersih tahap perintis",
+      "Jalan dua lajur dari akses regional menuju kawasan perintis",
+      "Jaringan listrik, pompa air, dan saluran limbah tahap awal",
+      "Zona hunian dan usaha kepadatan rendah perdana",
+      "Pembukaan bertahap klinik, sekolah dasar, dan pengelolaan sampah",
     ],
   },
   {
     phase: "Tahap II",
-    period: "2035 – 2036",
+    period: "Menunggu Izin Pusat",
     status: "Perencanaan",
-    title: "Pembangunan Dermaga & Pelabuhan Niaga",
+    title: "Pembentukan Distrik & Layanan Ketertiban",
     summary:
-      "Konstruksi dermaga barang perdana untuk menghidupkan arus logistik laut sekaligus mendukung kegiatan ekonomi kota pesisir.",
+      "Setelah ambang populasi perintis terpenuhi, pemerintah dapat menetapkan distrik resmi beserta fasilitas keamanan dan ruang warga dasar.",
     deliverables: [
-      "Dermaga bongkar muat dan lapangan kontainer awal",
-      "Jalan khusus kendaraan logistik terpisah dari kawasan hunian",
-      "Fasilitas tambat perahu nelayan lokal",
+      "Pemekaran distrik resmi pertama di kawasan pesisir baru",
+      "Kantor polisi, pos pemadam kebakaran, dan sekolah menengah",
+      "Taman lingkungan serta zona industri khusus tahap awal",
     ],
   },
   {
     phase: "Tahap III",
-    period: "2036 – 2037",
+    period: "Menunggu Izin Pusat",
     status: "Tahap Awal",
-    title: "Distrik Hunian & Layanan Dasar Warga",
+    title: "Angkutan Publik & Pelebaran Koridor",
     summary:
-      "Pengembangan kawasan tempat tinggal pertama yang nyaman dengan akses singkat ke sekolah, fasilitas kesehatan, dan ruang terbuka hijau.",
+      "Peningkatan kapasitas jalan dan peluncuran transportasi umum perdana untuk mengurangi ketergantungan kendaraan pribadi.",
     deliverables: [
-      "Pembukaan klaster hunian pesisir dan pusat niaga lokal",
-      "Sekolah dasar, puskesmas, serta pos pemadam kebakaran wilayah",
-      "Penataan taman tepi laut dan jalur pejalan kaki",
+      "Rute perdana bus kota oleh Dinas Perhubungan",
+      "Pelebaran jalan arteri penghubung antar-distrik",
+      "Pertumbuhan kawasan niaga menengah dan layanan kesehatan lanjutan",
     ],
   },
   {
     phase: "Tahap IV",
-    period: "2037 ke atas",
+    period: "Target Jangka Panjang",
     status: "Tahap Awal",
-    title: "Integrasi Angkutan Publik & Logistik",
+    title: "Pelabuhan Niaga & Kota Maritim",
     summary:
-      "Menghubungkan kawasan pelabuhan, distrik hunian, dan pusat kota melalui armada bus terpadu serta jalur barang berkapasitas besar.",
+      "Puncak rencana induk relokasi setelah kota mencapai kesiapan ekonomi, fiskal, dan infrastruktur darat untuk menopang pelabuhan besar.",
     deliverables: [
-      "Koridor perdana angkutan bus kota menuju kawasan pelabuhan",
-      "Simpang susun pengurai kemacetan gerbang logistik",
-      "Pengembangan layanan penyeberangan pesisir sesuai pertumbuhan kota",
+      "Perizinan dan konstruksi Pelabuhan Niaga & Penumpang Segara",
+      "Jaringan kereta barang dan penumpang terhubung ke jalur regional",
+      "Penataan kawasan pesisir berkepadatan tinggi",
     ],
   },
 ];
 
-// Akan diisi seiring pembukaan distrik pada kota baru di Cities: Skylines.
+// Akan diisi seiring pembukaan distrik pada kota baru di Cities: Skylines 1.
 export const districts: DistrictInfo[] = [];
