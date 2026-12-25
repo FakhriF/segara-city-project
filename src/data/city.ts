@@ -60,13 +60,13 @@ export const cityMeta = {
 export const cityStats: CityStat[] = [
   {
     label: "Populasi",
-    value: "0 (Persiapan Perintis)",
-    note: "Menunggu pembukaan kawasan hunian kepadatan rendah pertama",
+    value: "~500 jiwa",
+    note: "Penghuni awal warga relokasi di Teluk Harapan (hunian, ruko, dan SD)",
   },
   {
     label: "Tahap Saat Ini",
     value: "Tahap I — Perintis",
-    note: "Jalan dasar, listrik, air bersih, dan zona awal",
+    note: "Blok perdana Teluk Harapan beroperasi; utilitas dasar dan SD aktif",
   },
   {
     label: "Target Strategis",
@@ -100,10 +100,16 @@ export const relocationTimeline: RelocationBeat[] = [
       "Kajian geologi bersama BMS (Bayu Nimbus) menilai cekungan Segara Lama berisiko tinggi untuk pemadatan jangka panjang. Pemerintah menetapkan relokasi ke teluk pesisir baru dengan syarat pengawasan fiskal dan izin bertahap ketat dari pusat serta BKD (Ake Riyu).",
   },
   {
-    period: "2035",
+    period: "Januari 2035",
     title: "Tahap I: Permukiman Perintis Pesisir",
     summary:
       "Pembangunan dimulai dari nol melalui jalan dua lajur dasar, listrik-air perintis, dan hunian kepadatan rendah sembari mengejar tahapan pertumbuhan menuju kota pelabuhan.",
+  },
+  {
+    period: "Februari 2035",
+    title: "Peresmian Distrik Pertama: Teluk Harapan",
+    summary:
+      "Wali Kota Heksu Howaito meresmikan Teluk Harapan di tepi teluk sebagai kawasan hunian tapak, deretan ruko, dan satu sekolah dasar yang siap menampung sekitar 500 warga terdampak relokasi Segara Lama.",
   },
 ];
 
@@ -217,5 +223,12 @@ export const roadmapPhases: RoadmapPhase[] = [
   },
 ];
 
-// Akan diisi seiring pembukaan distrik pada kota baru di Cities: Skylines 1.
-export const districts: DistrictInfo[] = [];
+// Daftar distrik Kota Segara Baru (diperbarui seiring perkembangan simulasi CS1).
+export const districts: DistrictInfo[] = [
+  {
+    name: "Teluk Harapan",
+    zone: "Hunian Perintis, Ruko & SD (Tahap I)",
+    summary:
+      "Distrik pertama Kota Segara Baru di tepi teluk. Sektor 1 dilengkapi hunian kepadatan rendah, ruko, dan satu gedung SD bagi sekitar 500 warga relokasi Segara Lama, sementara Sektor 2 di seberang gerbang masuk mulai dibangun untuk menambah daya tampung 100–200 warga baru.",
+  },
+];

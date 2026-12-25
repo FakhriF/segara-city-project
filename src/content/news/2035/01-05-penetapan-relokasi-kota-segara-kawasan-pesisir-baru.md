@@ -6,6 +6,7 @@ source: "Liputan Gabungan"
 summary: "Usai audit geologi menyatakan cekungan Segara Lama rawan sesar aktif, pemerintah memindahkan pembangunan Kota Segara ke teluk pesisir baru dari nol secara bertahap — membawa visi jangka panjang kota pelabuhan di bawah pengawasan izin ketat."
 tags: ["Relokasi Segara", "Audit Gempa 2034", "Heksu Howaito", "Ake Riyu", "Izin Bertahap"]
 isHeadline: true
+image: "../../../assets/berita/2035/penetapan-relokasi-pesisir-baru.webp"
 ---
 
 ## Siaran Pers Diskominfo (Transformasi Historis Menuju Kota Maritim Berketahanan)
