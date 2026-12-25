@@ -1,186 +1,224 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import PageHeader from "../../components/PageHeader.astro";
 import NewsCard from "../../components/NewsCard.astro";
 import { getCollection } from "astro:content";
-import Header from "../../components/Header.astro";
+import { cityMeta } from "../../data/city";
 
 const allNews = await getCollection("news");
 const sortedNews = allNews.sort(
-    (a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime(),
+  (a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime(),
 );
 
+const sources = [...new Set(sortedNews.map((n) => n.data.source))];
 const categories = [...new Set(sortedNews.map((n) => n.data.category))];
+const leadStory = sortedNews.find((n) => n.data.isHeadline) ?? sortedNews[0];
+const gridStories = sortedNews.filter((n) => n.id !== leadStory?.id);
 ---
 
 <Layout
-    title="Berita — Kota Segara"
-    description="Kumpulan berita dan informasi terbaru seputar perkembangan Kota Segara."
+  title={`Berita — ${cityMeta.name}`}
+  description="Kanal siaran pers resmi Diskominfo dan liputan media lokal mengenai perkembangan Kota Segara."
 >
-    <!-- Header -->
-    <Header
-        title="Berita"
-        description="Informasi dan perkembangan terbaru seputar Kota Segara — liputan dari media independen dan rilis resmi pemerintah."
-    />
+  <PageHeader
+    kicker="Kanal Berita"
+    title="Berita & Siaran Pers"
+    description="Rilis kedinasan Pemerintah Kota Segara berdampingan dengan laporan redaksi independen dan tanggapan warga — disusun ringkas agar nyaman dibaca."
+  />
 
-    <!-- Headline -->
-    <section class="max-w-6xl mx-auto px-4 py-12">
-        <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
-            <span class="text-primary">Terhangat</span>
-            <span class="badge badge-primary badge-sm">Headline</span>
-        </h2>
-
-        <div class="grid md:grid-cols-2 gap-6">
-            {
-                sortedNews
-                    .filter((n) => n.data.isHeadline)
-                    .slice(0, 2)
-                    .map((news) => (
-                        <NewsCard
-                            id={news.id}
-                            category={news.data.category}
-                            title={news.data.title}
-                            date={news.data.date}
-                            image={news.data.image}
-                            summary={news.data.summary}
-                            isHeadline={true}
-                            priority={true}
-                        />
-                    ))
-            }
-        </div>
-    </section>
-
-    <section class="max-w-6xl mx-auto px-4 pb-16">
-        <h2 class="text-2xl font-bold mb-6">Semua Berita</h2>
-
-        <div id="category-filters" class="flex flex-wrap gap-2 mb-8">
+  <section class="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-12">
+    <!-- Filter controls -->
+    <div class="pb-6 border-b border-[#D9E1E5] dark:border-slate-800 space-y-4">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="font-mono text-[11px] uppercase tracking-[0.06em] text-slate-600 dark:text-slate-400 mr-2">
+          Sumber
+        </span>
+        <button
+          type="button"
+          data-filter-source="all"
+          aria-pressed="true"
+          class="source-filter-btn px-3 py-1.5 text-xs font-semibold rounded-sm border transition-colors bg-[#0F5266] text-white border-[#0F5266] dark:bg-[#1C6E85] dark:border-[#1C6E85]"
+        >
+          Semua Sumber
+        </button>
+        {
+          sources.map((src) => (
             <button
-                type="button"
-                data-category="all"
-                class="filter-btn px-4 py-2 text-sm font-medium rounded-full transition-colors duration-200 bg-blue-700 text-white dark:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              type="button"
+              data-filter-source={src}
+              aria-pressed="false"
+              class="source-filter-btn px-3 py-1.5 text-xs font-medium rounded-sm border transition-colors bg-white text-slate-700 border-[#D9E1E5] hover:border-[#0F5266] hover:text-[#0F5266] dark:bg-[#0C1821] dark:text-slate-300 dark:border-slate-700 dark:hover:border-[#79BFD2]"
             >
-                Semua
+              {src}
             </button>
+          ))
+        }
+      </div>
 
-            {
-                categories.map((cat) => (
-                    <button
-                        type="button"
-                        data-category={cat}
-                        class="filter-btn px-4 py-2 text-sm font-medium rounded-full transition-colors duration-200 text-gray-700 bg-gray-100 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700 dark:hover:text-white border border-gray-200 dark:border-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                    >
-                        {cat}
-                    </button>
-                ))
-            }
-        </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="font-mono text-[11px] uppercase tracking-[0.06em] text-slate-600 dark:text-slate-400 mr-2">
+          Kategori
+        </span>
+        <button
+          type="button"
+          data-filter-category="all"
+          aria-pressed="true"
+          class="category-filter-btn px-3 py-1.5 text-xs font-semibold rounded-sm border transition-colors bg-[#0F2235] text-white border-[#0F2235] dark:bg-slate-200 dark:text-[#0F2235] dark:border-slate-200"
+        >
+          Semua
+        </button>
+        {
+          categories.map((cat) => (
+            <button
+              type="button"
+              data-filter-category={cat}
+              aria-pressed="false"
+              class="category-filter-btn px-3 py-1.5 text-xs font-medium rounded-sm border transition-colors bg-white text-slate-700 border-[#D9E1E5] hover:border-[#0F2235] dark:bg-[#0C1821] dark:text-slate-300 dark:border-slate-700 dark:hover:border-slate-400"
+            >
+              {cat}
+            </button>
+          ))
+        }
+      </div>
+    </div>
 
-        <!-- News grid -->
-        <div id="news-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {
-                sortedNews.map((news) => (
-                    <NewsCard
-                        id={news.id}
-                        category={news.data.category}
-                        title={news.data.title}
-                        date={news.data.date}
-                        image={news.data.image}
-                        summary={news.data.summary}
-                        tags={news.data.tags}
-                    />
-                ))
-            }
+    <!-- Lead story -->
+    {
+      leadStory && (
+        <div id="lead-wrapper" class="mt-8">
+          <p class="font-mono text-[11px] uppercase tracking-[0.08em] text-[#0F5266] dark:text-[#79BFD2] mb-3">
+            Laporan Utama
+          </p>
+          <NewsCard
+            id={leadStory.id}
+            title={leadStory.data.title}
+            date={leadStory.data.date}
+            category={leadStory.data.category}
+            source={leadStory.data.source}
+            summary={leadStory.data.summary}
+            image={leadStory.data.image}
+            variant="featured"
+            priority={true}
+          />
         </div>
-    </section>
+      )
+    }
+
+    <!-- Grid -->
+    {
+      gridStories.length > 0 && (
+        <div id="grid-wrapper" class="mt-10">
+          <p class="font-mono text-[11px] uppercase tracking-[0.08em] text-slate-600 dark:text-slate-400 mb-3">
+            Berita Lainnya
+          </p>
+          <div id="news-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {gridStories.map((item) => (
+              <NewsCard
+                id={item.id}
+                title={item.data.title}
+                date={item.data.date}
+                category={item.data.category}
+                source={item.data.source}
+                summary={item.data.summary}
+                image={item.data.image}
+                variant="grid"
+              />
+            ))}
+          </div>
+        </div>
+      )
+    }
+
+    <p
+      id="empty-filter-state"
+      class="hidden mt-10 py-10 text-center text-sm text-slate-600 dark:text-slate-400 border border-dashed border-[#CFD9DE] dark:border-slate-700 rounded-md"
+    >
+      Tidak ada berita yang cocok dengan kombinasi sumber dan kategori tersebut.
+    </p>
+  </section>
 </Layout>
-<script is:inline>
-    const ITEMS_PER_PAGE = 9;
-    const grid = document.getElementById("news-grid");
-    const allCards = Array.from(grid.querySelectorAll(":scope > a"));
-    const filterButtons = document.querySelectorAll("#category-filters button");
 
-    let currentPage = 1;
+<script is:inline>
+  (function () {
+    let activeSource = "all";
     let activeCategory = "all";
 
-    const sentinel = document.createElement("div");
-    sentinel.id = "scroll-sentinel";
-    sentinel.className =
-        "flex items-center justify-center gap-2 py-8 text-sm font-medium text-gray-500 dark:text-gray-400";
-    sentinel.innerHTML = `
-      <svg class="w-5 h-5 animate-spin text-blue-600 dark:text-blue-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-      </svg>
-      <span>Memuat berita lainnya...</span>
-    `;
-    grid.after(sentinel);
+    const sourceBtns = document.querySelectorAll(".source-filter-btn");
+    const catBtns = document.querySelectorAll(".category-filter-btn");
+    const cards = document.querySelectorAll("a[data-source][data-category]");
+    const emptyState = document.getElementById("empty-filter-state");
+    const leadWrapper = document.getElementById("lead-wrapper");
+    const gridWrapper = document.getElementById("grid-wrapper");
 
-    function getFilteredCards() {
-        if (activeCategory === "all") return allCards;
-        return allCards.filter((c) => c.dataset.category === activeCategory);
+    function setActiveStyle(buttons, activeVal, attr, activeClasses, inactiveClasses) {
+      buttons.forEach((btn) => {
+        const isActive = btn.getAttribute(attr) === activeVal;
+        btn.setAttribute("aria-pressed", String(isActive));
+        activeClasses.forEach((c) => btn.classList.toggle(c, isActive));
+        inactiveClasses.forEach((c) => btn.classList.toggle(c, !isActive));
+      });
     }
 
-    function showItems() {
-        const filtered = getFilteredCards();
-        const limit = currentPage * ITEMS_PER_PAGE;
-        const toShow = filtered.slice(0, limit);
+    function applyFilters() {
+      let visibleCount = 0;
+      let leadVisible = false;
+      let gridVisible = false;
 
-        allCards.forEach((c) => {
-            c.style.display = toShow.includes(c) ? "" : "none";
-        });
+      cards.forEach((card) => {
+        const matchSource =
+          activeSource === "all" || card.getAttribute("data-source") === activeSource;
+        const matchCategory =
+          activeCategory === "all" || card.getAttribute("data-category") === activeCategory;
+        const show = matchSource && matchCategory;
+        card.style.display = show ? "" : "none";
+        if (show) {
+          visibleCount++;
+          if (leadWrapper && leadWrapper.contains(card)) {
+            leadVisible = true;
+          }
+          if (gridWrapper && gridWrapper.contains(card)) {
+            gridVisible = true;
+          }
+        }
+      });
 
-        sentinel.style.display =
-            toShow.length >= filtered.length ? "none" : "flex";
+      if (leadWrapper) {
+        leadWrapper.style.display = leadVisible ? "" : "none";
+      }
+      if (gridWrapper) {
+        gridWrapper.style.display = gridVisible ? "" : "none";
+      }
+      if (emptyState) {
+        emptyState.classList.toggle("hidden", visibleCount > 0);
+      }
     }
 
-    // Infinite scroll via IntersectionObserver
-    const observer = new IntersectionObserver(
-        (entries) => {
-            if (entries[0].isIntersecting) {
-                currentPage++;
-                showItems();
-            }
-        },
-        { rootMargin: "200px" },
-    );
-    observer.observe(sentinel);
-
-    filterButtons.forEach((btn) => {
-        btn.addEventListener("click", () => {
-            activeCategory = btn.dataset.category;
-            currentPage = 1;
-
-            filterButtons.forEach((b) => {
-                b.classList.remove(
-                    "bg-blue-700",
-                    "text-white",
-                    "dark:bg-blue-600",
-                );
-                b.classList.add(
-                    "text-gray-700",
-                    "bg-gray-100",
-                    "hover:bg-gray-200",
-                    "dark:bg-gray-800",
-                    "dark:text-gray-300",
-                    "dark:hover:bg-gray-700",
-                    "dark:hover:text-white",
-                );
-            });
-
-            btn.classList.remove(
-                "text-gray-700",
-                "bg-gray-100",
-                "hover:bg-gray-200",
-                "dark:bg-gray-800",
-                "dark:text-gray-300",
-                "dark:hover:bg-gray-700",
-                "dark:hover:text-white",
-            );
-            btn.classList.add("bg-blue-700", "text-white", "dark:bg-blue-600");
-
-            showItems();
-        });
+    sourceBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeSource = btn.getAttribute("data-filter-source") || "all";
+        setActiveStyle(
+          sourceBtns,
+          activeSource,
+          "data-filter-source",
+          ["bg-[#0F5266]", "text-white", "border-[#0F5266]", "font-semibold", "dark:bg-[#1C6E85]", "dark:border-[#1C6E85]"],
+          ["bg-white", "text-slate-700", "border-[#D9E1E5]", "font-medium", "dark:bg-[#0C1821]", "dark:text-slate-300", "dark:border-slate-700"],
+        );
+        applyFilters();
+      });
     });
 
-    showItems();
+    catBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeCategory = btn.getAttribute("data-filter-category") || "all";
+        setActiveStyle(
+          catBtns,
+          activeCategory,
+          "data-filter-category",
+          ["bg-[#0F2235]", "text-white", "border-[#0F2235]", "font-semibold", "dark:bg-slate-200", "dark:text-[#0F2235]", "dark:border-slate-200"],
+          ["bg-white", "text-slate-700", "border-[#D9E1E5]", "font-medium", "dark:bg-[#0C1821]", "dark:text-slate-300", "dark:border-slate-700"],
+        );
+        applyFilters();
+      });
+    });
+  })();
 </script>

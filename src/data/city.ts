@@ -1,0 +1,234 @@
+import type { ImageMetadata } from "astro";
+import heksuPortrait from "../assets/images/pemerintahan/heksu.webp";
+import akePortrait from "../assets/images/pemerintahan/ake.webp";
+import kirwantoPortrait from "../assets/images/pemerintahan/kirwanto.webp";
+
+export interface CityStat {
+  label: string;
+  value: string;
+  note: string;
+}
+
+export interface LeaderProfile {
+  name: string;
+  position: string;
+  unit: string;
+  mandate: string;
+  portrait: ImageMetadata;
+}
+
+export interface AgencySlot {
+  name: string;
+  shortName: string;
+  head?: string;
+  focus: string;
+}
+
+export interface RelocationBeat {
+  period: string;
+  title: string;
+  summary: string;
+}
+
+export interface RoadmapPhase {
+  phase: string;
+  period: string;
+  status: "Berjalan" | "Perencanaan" | "Tahap Awal";
+  title: string;
+  summary: string;
+  deliverables: string[];
+}
+
+export interface DistrictInfo {
+  name: string;
+  zone: string;
+  summary: string;
+}
+
+export const cityMeta = {
+  name: "Kota Segara",
+  officialName: "Pemerintah Kota Segara",
+  agency: "Dinas Komunikasi dan Informatika",
+  tagline: "Kota Pesisir — Tahap Perintis Menuju Pelabuhan",
+  year: "2035",
+  mapStatus: "Tahap I: Permukiman Perintis Pesisir (Pasca-Relokasi)",
+  creator: "Fakhri",
+  disclaimerNote:
+    "Seluruh konten, instansi, dan berita pada portal ini adalah fiksi yang disusun dari simulasi permainan Cities: Skylines.",
+};
+
+export const cityStats: CityStat[] = [
+  {
+    label: "Populasi",
+    value: "~500 jiwa",
+    note: "Penghuni awal warga relokasi di Teluk Harapan (hunian, ruko, dan SD)",
+  },
+  {
+    label: "Tahap Saat Ini",
+    value: "Tahap I — Perintis",
+    note: "Blok perdana Teluk Harapan beroperasi; utilitas dasar dan SD aktif",
+  },
+  {
+    label: "Target Strategis",
+    value: "Pelabuhan Segara",
+    note: "Dibuka pada tahap lanjut setelah ambang pertumbuhan tercapai",
+  },
+  {
+    label: "Tahun Administrasi",
+    value: "2035",
+    note: "Tahun pertama relokasi pasca-audit gempa 2034",
+  },
+];
+
+export const relocationTimeline: RelocationBeat[] = [
+  {
+    period: "2031 – 2034",
+    title: "Segara Lama (Era Awal)",
+    summary:
+      "Kota tumbuh dari Pasir Putih hingga Dataran Hijau, namun berulang kali dihantam bencana (tsunami dan tornado 2033), skandal jembatan tol, serta tekanan defisit kas daerah.",
+  },
+  {
+    period: "September 2034",
+    title: "Gempa M7.2 Dataran Hijau",
+    summary:
+      "Gempa darat dangkal menewaskan 1.702 jiwa, meruntuhkan Stasiun KAJJ Pasir Batu, dan mengungkap jalur sesar aktif di bawah kawasan kota lama.",
+  },
+  {
+    period: "Akhir 2034",
+    title: "Audit Geologi & Keputusan Relokasi",
+    summary:
+      "Kajian geologi bersama BMS (Bayu Nimbus) menilai cekungan Segara Lama berisiko tinggi untuk pemadatan jangka panjang. Pemerintah menetapkan relokasi ke teluk pesisir baru dengan syarat pengawasan fiskal dan izin bertahap ketat dari pusat serta BKD (Ake Riyu).",
+  },
+  {
+    period: "Januari 2035",
+    title: "Tahap I: Permukiman Perintis Pesisir",
+    summary:
+      "Pembangunan dimulai dari nol melalui jalan dua lajur dasar, listrik-air perintis, dan hunian kepadatan rendah sembari mengejar tahapan pertumbuhan menuju kota pelabuhan.",
+  },
+  {
+    period: "Februari 2035",
+    title: "Peresmian Distrik Pertama: Teluk Harapan",
+    summary:
+      "Wali Kota Heksu Howaito meresmikan Teluk Harapan di tepi teluk sebagai kawasan hunian tapak, deretan ruko, dan satu sekolah dasar yang siap menampung sekitar 500 warga terdampak relokasi Segara Lama.",
+  },
+];
+
+export const primaryLeaders: LeaderProfile[] = [
+  {
+    name: "Heksu Howaito",
+    position: "Wali Kota Segara",
+    unit: "Balai Kota",
+    mandate:
+      "Memimpin relokasi Kota Segara menuju kawasan pesisir baru yang lebih aman, bertahap, dan berorientasi jangka panjang pada pelabuhan.",
+    portrait: heksuPortrait,
+  },
+  {
+    name: "Ake Riyu",
+    position: "Kepala Badan Keuangan Daerah",
+    unit: "Balai Kota",
+    mandate:
+      "Mengawal disiplin fiskal ketat pasca-defisit kota lama, memastikan belanja mengikuti pencairan bertahap dan pelaporan terbuka.",
+    portrait: akePortrait,
+  },
+  {
+    name: "Kirwanto, S.T., M.Sc.",
+    position: "Kepala Dinas Perhubungan",
+    unit: "Perhubungan & Logistik",
+    mandate:
+      "Menyiapkan jalan akses dua lajur awal, rencana pelebaran arteri, angkutan bus pada tahap lanjutan, serta koridor logistik pelabuhan.",
+    portrait: kirwantoPortrait,
+  },
+];
+
+export const supportingAgencies: AgencySlot[] = [
+  {
+    name: "Tim Persiapan Otoritas Pelabuhan",
+    shortName: "Persiapan OPS",
+    focus:
+      "Memetakan batas zonasi pesisir dan rancangan dermaga niaga sembari menunggu izin konstruksi pelabuhan dibuka pada tahap lanjut.",
+  },
+  {
+    name: "Dinas Pekerjaan Umum & Penataan Ruang",
+    shortName: "PUPR",
+    focus:
+      "Membangun jalan dua lajur perintis, jaringan air dan kelistrikan awal, drainase dasar, serta pengawasan standar bangunan tahan gempa.",
+  },
+  {
+    name: "Dinas Komunikasi dan Informatika",
+    shortName: "Diskominfo",
+    focus:
+      "Mengelola portal resmi pemerintah kota, menerbitkan siaran pers kedinasan, dan mengawal narasi keterbukaan informasi publik.",
+  },
+  {
+    name: "Badan Perencanaan Pembangunan Daerah",
+    shortName: "Bappeda",
+    focus:
+      "Menyusun pentahapan pembangunan sesuai skema izin bertahap pemerintah pusat serta menjaga kesiapan lahan distrik masa depan.",
+  },
+];
+
+export const roadmapPhases: RoadmapPhase[] = [
+  {
+    phase: "Tahap I",
+    period: "2035",
+    status: "Berjalan",
+    title: "Permukiman Perintis & Utilitas Dasar",
+    summary:
+      "Membuka titik awal relokasi dengan akses jalan sederhana, jaringan listrik dan air bersih, lalu memenuhi kebutuhan dasar warga pertama.",
+    deliverables: [
+      "Jalan dua lajur dari akses regional menuju kawasan perintis",
+      "Jaringan listrik, pompa air, dan saluran limbah tahap awal",
+      "Zona hunian dan usaha kepadatan rendah perdana",
+      "Pembukaan bertahap klinik, sekolah dasar, dan pengelolaan sampah",
+    ],
+  },
+  {
+    phase: "Tahap II",
+    period: "Menunggu Izin Pusat",
+    status: "Perencanaan",
+    title: "Pembentukan Distrik & Layanan Ketertiban",
+    summary:
+      "Setelah ambang populasi perintis terpenuhi, pemerintah dapat menetapkan distrik resmi beserta fasilitas keamanan dan ruang warga dasar.",
+    deliverables: [
+      "Pemekaran distrik resmi pertama di kawasan pesisir baru",
+      "Kantor polisi, pos pemadam kebakaran, dan sekolah menengah",
+      "Taman lingkungan serta zona industri khusus tahap awal",
+    ],
+  },
+  {
+    phase: "Tahap III",
+    period: "Menunggu Izin Pusat",
+    status: "Tahap Awal",
+    title: "Angkutan Publik & Pelebaran Koridor",
+    summary:
+      "Peningkatan kapasitas jalan dan peluncuran transportasi umum perdana untuk mengurangi ketergantungan kendaraan pribadi.",
+    deliverables: [
+      "Rute perdana bus kota oleh Dinas Perhubungan",
+      "Pelebaran jalan arteri penghubung antar-distrik",
+      "Pertumbuhan kawasan niaga menengah dan layanan kesehatan lanjutan",
+    ],
+  },
+  {
+    phase: "Tahap IV",
+    period: "Target Jangka Panjang",
+    status: "Tahap Awal",
+    title: "Pelabuhan Niaga & Kota Maritim",
+    summary:
+      "Puncak rencana induk relokasi setelah kota mencapai kesiapan ekonomi, fiskal, dan infrastruktur darat untuk menopang pelabuhan besar.",
+    deliverables: [
+      "Perizinan dan konstruksi Pelabuhan Niaga & Penumpang Segara",
+      "Jaringan kereta barang dan penumpang terhubung ke jalur regional",
+      "Penataan kawasan pesisir berkepadatan tinggi",
+    ],
+  },
+];
+
+// Daftar distrik Kota Segara Baru (diperbarui seiring perkembangan simulasi CS1).
+export const districts: DistrictInfo[] = [
+  {
+    name: "Teluk Harapan",
+    zone: "Hunian Perintis, Ruko & SD (Tahap I)",
+    summary:
+      "Distrik pertama Kota Segara Baru di tepi teluk. Sektor 1 dilengkapi hunian kepadatan rendah, ruko, dan satu gedung SD bagi sekitar 500 warga relokasi Segara Lama, sementara Sektor 2 di seberang gerbang masuk mulai dibangun untuk menambah daya tampung 100–200 warga baru.",
+  },
+];

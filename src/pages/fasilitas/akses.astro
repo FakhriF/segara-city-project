@@ -1,85 +1,79 @@
 ---
 import Layout from "../../layouts/Layout.astro";
-import Header from "../../components/Header.astro";
-import SectionTitle from "../../components/SectionTitle.astro";
-import DistrictCard from "../../components/DistrictCard.astro";
+import PageHeader from "../../components/PageHeader.astro";
+import UiIcon from "../../components/UiIcon.astro";
+import { cityMeta } from "../../data/city";
 
-import PasirPutihExitTol from "../../assets/images/akses/exit-tol-pasir-putih.webp";
-import DistrikIndustriBaruExitTol from "../../assets/images/akses/exit-tol-distrik-industri.webp";
-import HijauDatarExitTol from "../../assets/berita/2034/exit-tol-hijau-datar-full-buka.webp";
-import StasiunKajj from "../../assets/berita/2033/stasiun-kajj.webp";
+const accessItems = [
+  {
+    icon: "route",
+    status: "Tahap I — Siap Dibuka",
+    badgeClass:
+      "border-[#C9DFE4] bg-[#EAF3F5] text-[#0F5266] dark:bg-[#13323E] dark:text-[#8FD0E1] dark:border-[#1F4F61]",
+    title: "Jalan Akses Regional Dua Lajur",
+    desc: "Sambungan awal dari jaringan tol regional menuju lahan permukiman perintis. Menjadi satu-satunya akses aktif pada permulaan relokasi 2035.",
+  },
+  {
+    icon: "anchor",
+    status: "Tahap IV — Menunggu Izin Pusat",
+    badgeClass:
+      "border-[#D9E1E5] bg-[#F1F4F5] text-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700",
+    title: "Pelabuhan Niaga & Penumpang Segara",
+    desc: "Target utama jangka panjang setelah pertumbuhan populasi dan kapasitas darat memenuhi ambang perizinan pelabuhan dari pemerintah pusat.",
+  },
+  {
+    icon: "ship",
+    status: "Tahap IV — Menunggu Izin Pusat",
+    badgeClass:
+      "border-[#D9E1E5] bg-[#F1F4F5] text-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700",
+    title: "Jaringan Kereta & Tambat Pesisir",
+    desc: "Rencana koneksi rel barang dan penumpang serta penataan zona perahu lokal agar tidak bertabrakan dengan alur kapal niaga besar.",
+  },
+];
 ---
 
 <Layout
-    title="Akses — Kota Segara"
-    description="Informasi dan perkembangan terbaru seputar akses masuk Kota Segara."
+  title={`Akses & Pelabuhan — ${cityMeta.name}`}
+  description="Status akses jalan perintis saat ini dan target jangka panjang pelabuhan Kota Segara."
 >
-    <!-- Header -->
-    <Header
-        title="Akses"
-        description="Informasi dan perkembangan terbaru seputar akses menuju Kota
-        Segara yang tersedia."
-    />
+  <PageHeader
+    kicker="Fasilitas &bull; Akses"
+    title="Akses Awal & Rencana Pelabuhan"
+    description="Pintu masuk darat yang dibuka pada Tahap Perintis beserta rencana akses laut yang masih menunggu izin tahap lanjut."
+  />
 
-    <!-- Jalur Tol -->
-    <section class="max-w-6xl mx-auto px-4 py-12">
-        <SectionTitle label="Jalur Tol" accent="Segara" />
-        <p
-            class="text-body"
-        >
-            Anda dapat mengakses Kota Segara dengan menggunakan tol. Nanti anda
-            bisa keluar di beberapa pintu exit tol menuju kota Segara seperti
-            Exit Tol Pasir Putih, Exit Tol Distrik Industri Baru, dan Exit Tol
-            Hijau Datar.
-        </p>
+  <section class="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+    <dl class="border-t border-b border-[#D9E1E5] dark:border-slate-800 divide-y divide-[#D9E1E5] dark:divide-slate-800">
+      {
+        accessItems.map((item) => (
+          <div class="py-6 grid grid-cols-1 md:grid-cols-[280px_1fr] gap-3 md:gap-8 items-start">
+            <dt class="flex items-start gap-3">
+              <UiIcon name={item.icon} class="w-5 h-5 text-[#0F5266] dark:text-[#79BFD2] shrink-0 mt-0.5" />
+              <div>
+                <span class={`font-mono text-[10px] uppercase tracking-[0.06em] px-2 py-0.5 border rounded-sm inline-block ${item.badgeClass}`}>
+                  {item.status}
+                </span>
+                <p class="mt-2 text-base font-bold text-[#0F2235] dark:text-slate-100">
+                  {item.title}
+                </p>
+              </div>
+            </dt>
+            <dd class="text-sm sm:text-[15px] leading-relaxed text-slate-600 dark:text-slate-300 md:pt-1">
+              {item.desc}
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
-            <!-- Exit Tol Pasir Putih -->
-            <DistrictCard
-                image={PasirPutihExitTol}
-                title="Exit Tol Pasir Putih (KM 7)"
-                summary="Silahkan keluar melalui Exit Tol Pasir Putih untuk mengunjungi
-                kawasan pusat kota Segara. Anda dapat mengunjungi beberapa
-                distrik melalui Exit Tol ini seperti Pasir Putih dan Pasir Batu."
-            />
-
-            <!-- Exit Tol Distrik Industri Baru -->
-            <DistrictCard
-                image={DistrikIndustriBaruExitTol}
-                title="Exit Tol Distrik Industri Baru (KM 11)"
-                summary="Silahkan keluar melalui Exit Tol Distrik Industri Baru untuk
-                mengunjungi kawasan industri Segara dan Industri Khusus
-                Pertanian Segara."
-            />
-
-            <!-- Exit Tol Hijau Datar -->
-            <DistrictCard
-                image={HijauDatarExitTol}
-                title="Exit Tol Hijau Datar (KM 5)"
-                summary="Pintu keluar tol baru menuju Distrik Dataran Hijau. Cocok
-                untuk mengakses kawasan Dataran Hijau, Karang Tengah, dan
-                kawasan mixed-use Segara tanpa melewati pusat kota."
-            />
-        </div>
-    </section>
-
-    <!-- Jalur Kereta -->
-    <section class="max-w-6xl mx-auto px-4 py-12">
-        <SectionTitle label="Jalur Kereta" accent="Segara" />
-        <p class="text-body">
-            Selain jalur tol, Kota Segara juga dapat diakses melalui kereta api
-            jarak jauh yang berhenti di Stasiun KAJJ Pasir Batu.
-        </p>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
-            <!-- Stasiun KAJJ Pasir Batu -->
-            <DistrictCard
-                image={StasiunKajj}
-                title="Stasiun KAJJ Pasir Batu"
-                summary="Stasiun Kereta Api Jarak Jauh (KAJJ) Pasir Batu berkonsep
-                TOD. Gerbang utama Kota Segara bagi penumpang kereta jarak jauh
-                sekaligus pusat penampungan relokasi warga."
-            />
-        </div>
-    </section>
+    <div class="mt-8">
+      <a
+        href="/fasilitas"
+        class="inline-flex items-center gap-2 text-sm font-semibold text-[#0F5266] dark:text-[#79BFD2] hover:underline underline-offset-4"
+      >
+        <UiIcon name="arrow-left" class="w-4 h-4" />
+        <span>Kembali ke Direktori Fasilitas</span>
+      </a>
+    </div>
+  </section>
 </Layout>

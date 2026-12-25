@@ -1,69 +1,49 @@
 ---
 import Layout from "../../layouts/Layout.astro";
-import Header from "../../components/Header.astro";
-import SectionTitle from "../../components/SectionTitle.astro";
-import DistrictCard from "../../components/DistrictCard.astro";
-
-import TamanUjungMuara from "../../assets/berita/2033/peresmian-taman-ujung-muara.webp";
-import TamanPasirBatu from "../../assets/berita/2032/nama-pasir-batu.webp";
-import TamanKarangTengah from "../../assets/berita/2034/mini-distrik-karang-tengah.webp";
-import PesisirPasirPutih from "../../assets/berita/2033/malam-kelabu-pasir-putih.webp";
+import PageHeader from "../../components/PageHeader.astro";
+import UiIcon from "../../components/UiIcon.astro";
+import { cityMeta } from "../../data/city";
 ---
 
 <Layout
-    title="Rekreasi — Kota Segara"
-    description="Destinasi rekreasi dan ruang terbuka hijau di Kota Segara."
+  title={`Ruang Publik & Pesisir — ${cityMeta.name}`}
+  description="Status perencanaan taman lingkungan dan kawasan rekreasi tepi laut Kota Segara."
 >
-    <!-- Header -->
-    <Header
-        title="Rekreasi"
-        description="Destinasi rekreasi dan ruang terbuka hijau di Kota Segara yang tersedia."
-    />
+  <PageHeader
+    kicker="Fasilitas &bull; Ruang Warga"
+    title="Ruang Publik & Pesisir"
+    description="Penataan taman lingkungan dan kawasan terbuka tepi laut yang dijadwalkan dibuka mulai Tahap II."
+  />
 
-    <!-- Destinasi Rekreasi -->
-    <section class="max-w-6xl mx-auto px-4 py-12">
-        <SectionTitle label="Destinasi" accent="Rekreasi" />
-        <p
-            class="text-body"
-        >
-            Kota Segara menghadirkan berbagai destinasi rekreasi mulai dari
-            ruang terbuka hijau (RTH) berskala kota hingga wisata bahari di
-            kawasan pesisir. Taman Kota Ujung Muara sendiri telah resmi
-            diresmikan pada 8 Mei 2033 dan kini menjadi salah satu ruang publik
-            andalan warga.
-        </p>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
-            <DistrictCard
-                image={TamanUjungMuara}
-                title="Taman Kota Ujung Muara"
-                summary="Ruang terbuka hijau andalan kota dengan jalur pedestrian
-                sepanjang 2 km dan danau retensi yang berfungsi sebagai
-                pengendali banjir. Diresmikan pada 8 Mei 2033."
-            />
-
-            <DistrictCard
-                image={TamanPasirBatu}
-                title="Taman Lingkungan Batu"
-                summary="Taman lingkungan kecil di Distrik Pasir Batu yang
-                dikembangkan di sekitar batu ikonik khas daerah tersebut."
-            />
-
-            <DistrictCard
-                image={TamanKarangTengah}
-                title="Taman Bermain Komunitas Karang Tengah"
-                summary="Taman bermain keluarga dengan jalur pedestrian di mini
-                distrik Karang Tengah, hadir sebagai bagian dari pembangunan
-                kawasan pada April 2034."
-            />
-
-            <DistrictCard
-                image={PesisirPasirPutih}
-                title="Pesisir & Wisata Bahari Pasir Putih"
-                summary="Kawasan pesisir bersejarah yang menjadi pusat wisata
-                bahari kota, dengan panorama laut dan aktivitas warga di tepi
-                pantai."
-            />
+  <section class="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+    <div class="bg-white dark:bg-[#0C1821] border border-[#D9E1E5] dark:border-slate-800 rounded-md p-6 sm:p-8 max-w-2xl">
+      <div class="flex items-start gap-3.5">
+        <UiIcon name="waves" class="w-5 h-5 text-[#0F5266] dark:text-[#79BFD2] shrink-0 mt-0.5" />
+        <div>
+          <span class="font-mono text-[10px] uppercase tracking-[0.06em] px-2 py-0.5 border border-[#EBD5B6] bg-[#FBF4EA] text-[#9A5B13] dark:bg-[#2F2212] dark:text-[#DFAC6B] dark:border-[#533B1E] rounded-sm inline-block mb-2.5">
+            Tahap II &mdash; Menunggu Pembentukan Distrik
+          </span>
+          <h2 class="text-lg font-bold text-[#0F2235] dark:text-slate-100">
+            Taman &amp; rekreasi pesisir belum dibuka
+          </h2>
+          <p class="mt-2 text-sm sm:text-[15px] leading-relaxed text-slate-600 dark:text-slate-300">
+            Pada Tahap I (Permukiman Perintis), fokus anggaran diarahkan pada
+            utilitas dan layanan dasar terlebih dahulu. Pembangunan taman
+            lingkungan serta penataan ruang terbuka pantai akan dimulai setelah
+            ambang populasi membuka izin pembentukan distrik resmi pertama.
+          </p>
         </div>
-    </section>
+      </div>
+    </div>
+
+    <div class="mt-8">
+      <a
+        href="/fasilitas"
+        class="inline-flex items-center gap-2 text-sm font-semibold text-[#0F5266] dark:text-[#79BFD2] hover:underline underline-offset-4"
+      >
+        <UiIcon name="arrow-left" class="w-4 h-4" />
+        <span>Kembali ke Direktori Fasilitas</span>
+      </a>
+    </div>
+  </section>
 </Layout>

@@ -1,145 +1,83 @@
 ---
-import Header from "../../components/Header.astro";
 import Layout from "../../layouts/Layout.astro";
-import SectionTitle from "../../components/SectionTitle.astro";
+import PageHeader from "../../components/PageHeader.astro";
 import PersonCard from "../../components/pemerintahan/PersonCard.astro";
-
-import Ake from "../../assets/images/pemerintahan/ake_3d.webp";
-import Heksu from "../../assets/images/pemerintahan/heksu_3d.webp";
-import Kirwanto from "../../assets/images/pemerintahan/kirwanto_3d.webp";
+import { cityMeta, primaryLeaders, supportingAgencies } from "../../data/city";
 ---
 
 <Layout
-    title="Pemerintahan — Kota Segara"
-    description="Mari kenali orang-orang dibalik layar Pemerintahan kota Segara."
+  title={`Pemerintahan — ${cityMeta.name}`}
+  description="Susunan pimpinan daerah dan perangkat kerja Pemerintah Kota Segara."
 >
-    <!-- Header -->
-    <Header
-        title="Pemerintahan"
-        description="Mari kenali orang-orang dan tim dibalik layar Pemerintahan kota Segara yang berkontribusi dalam mengembangkan Kota Segara."
-    />
+  <PageHeader
+    kicker="Struktur Organisasi"
+    title="Pemerintahan Kota Segara"
+    description="Pimpinan eksekutif dan satuan kerja perangkat daerah yang mengawal penataan kawasan pesisir, pelabuhan, serta layanan publik."
+  />
 
-    <!-- Balaikota -->
-    <section
-        class="py-12 bg-white dark:bg-gray-800 transition-colors duration-200"
-    >
-        <div class="max-w-6xl mx-auto px-4">
-            <SectionTitle label="Balaikota" accent="Segara" />
-            <div class="flex flex-wrap gap-8">
-                <PersonCard
-                    image={Heksu}
-                    name="Heksu Howaito"
-                    position="Walikota Segara"
-                />
-                <PersonCard image={Ake} name="Ake Riyu" position="Kepala Badan Pengelola Keuangan" />
-            </div>
-        </div>
-    </section>
+  <!-- Primary leadership (2D portraits) -->
+  <section class="py-12 sm:py-16 border-b border-[#D9E1E5] dark:border-slate-800">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="mb-8">
+        <p class="font-mono text-[11px] uppercase tracking-[0.08em] text-[#0F5266] dark:text-[#79BFD2]">
+          Pimpinan Eksekutif
+        </p>
+        <h2 class="mt-1 text-2xl font-bold tracking-[-0.02em] text-[#0F2235] dark:text-slate-100">
+          Balai Kota &amp; Perhubungan
+        </h2>
+      </div>
 
-    <!-- Transportasi -->
-    <section
-        class="py-12 bg-gray-50 dark:bg-gray-900/50 border-y border-gray-200 dark:border-gray-800 transition-colors duration-200"
-    >
-        <div class="max-w-6xl mx-auto px-4">
-            <SectionTitle label="Transportasi" accent="Segara" />
-            <div class="flex flex-wrap gap-8">
-                <PersonCard
-                    image={Kirwanto}
-                    name="Kirwanto, S.T., M.Sc."
-                    position="Kepala Dinas Perhubungan (Kadishub)"
-                />
-                <PersonCard
-                    name="Rampadi"
-                    position="Kepala Jasa Marka Segara"
-                />
-            </div>
-        </div>
-    </section>
-
-    <!-- Lingkungan & Tata Kota -->
-    <section
-        class="py-12 bg-white dark:bg-gray-800 transition-colors duration-200"
-    >
-        <div class="max-w-6xl mx-auto px-4">
-            <SectionTitle label="Lingkungan dan Tata Kota" accent="Segara" />
-            <div class="flex flex-wrap gap-8">
-                <PersonCard
-                    name="Teguh Prasetia"
-                    position="Kepala Dinas Pekerjaan Umum (PU)"
-                />
-                <PersonCard
-                    name="Kiriyu Hon"
-                    position="Kepala Dinas Lingkungan Hidup"
-                />
-            </div>
-        </div>
-    </section>
-
-    <!-- Pendidikan -->
-    <section
-        class="py-12 bg-gray-50 dark:bg-gray-900/50 border-y border-gray-200 dark:border-gray-800 transition-colors duration-200"
-    >
-        <div class="max-w-6xl mx-auto px-4">
-            <SectionTitle label="Pendidikan" accent="Segara" />
-            <div class="flex flex-wrap gap-8">
-                <PersonCard
-                    name="Eru Minato"
-                    position="Kepala Dinas Pendidikan"
-                />
-                <PersonCard
-                    name="Amarini"
-                    position="Kepala Dinas Perpustakaan dan Kearsipan"
-                />
-            </div>
-        </div>
-    </section>
-
-    <!-- Energi dan Sumber Daya -->
-    <section
-        class="py-12 bg-white dark:bg-gray-800 transition-colors duration-200"
-    >
-        <div class="max-w-6xl mx-auto px-4">
-            <SectionTitle label="Energi dan Sumber Daya" accent="Segara" />
-            <div class="flex flex-wrap gap-8">
-                <PersonCard
-                    name="Setrumiadi"
-                    position="Kepala Perusahaan Listrik Segara"
-                />
-                <PersonCard
-                    name="Ken Mizuyama"
-                    position="Kepala Perusahaan Daerah Air Minum Segara"
-                />
-            </div>
-        </div>
-    </section>
-
-    <!-- Keamanan, Kesehatan, dan Kebakaran -->
-    <section
-        class="py-12 bg-gray-50 dark:bg-gray-900/50 border-y border-gray-200 dark:border-gray-800 transition-colors duration-200"
-    >
-        <div class="max-w-6xl mx-auto px-4">
-            <SectionTitle
-                label="Keamanan, Kesehatan, dan Kebakaran"
-                accent="Segara"
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {
+          primaryLeaders.map((leader) => (
+            <PersonCard
+              image={leader.portrait}
+              name={leader.name}
+              position={leader.position}
+              unit={leader.unit}
+              mandate={leader.mandate}
             />
-            <div class="flex flex-wrap gap-8">
-                <PersonCard
-                    name="Pramutomo"
-                    position="Kepala Kepolisian Segara"
-                />
-                <PersonCard
-                    name="Purajato"
-                    position="Kepala Satpol PP Segara"
-                />
-                <PersonCard
-                    name="dr. Halim Supendi"
-                    position="Kepala Dinas Kesehatan"
-                />
-                <PersonCard
-                    name="Megantara"
-                    position="Kepala Dinas Penanggulangan Kebakaran dan Penyelamatan"
-                />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Supporting agencies (clean typographic list, no silhouette placeholders) -->
+  <section class="py-12 sm:py-16 bg-white dark:bg-[#0C1821]">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="mb-8">
+        <p class="font-mono text-[11px] uppercase tracking-[0.08em] text-[#0F5266] dark:text-[#79BFD2]">
+          Satuan Kerja
+        </p>
+        <h2 class="mt-1 text-2xl font-bold tracking-[-0.02em] text-[#0F2235] dark:text-slate-100">
+          Perangkat Daerah Pendukung
+        </h2>
+        <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 max-w-2xl">
+          Daftar pejabat definitif pada masing-masing satuan kerja akan
+          diperbarui seiring bertambahnya layanan dan infrastruktur kota.
+        </p>
+      </div>
+
+      <dl class="border-t border-b border-[#D9E1E5] dark:border-slate-800 divide-y divide-[#D9E1E5] dark:divide-slate-800">
+        {
+          supportingAgencies.map((agency) => (
+            <div class="py-5 grid grid-cols-1 md:grid-cols-[260px_1fr] gap-2 md:gap-8 items-baseline">
+              <dt>
+                <span class="font-mono text-[11px] uppercase tracking-[0.06em] text-[#0F5266] dark:text-[#79BFD2] block mb-1">
+                  {agency.shortName}
+                </span>
+                <span class="text-base font-bold text-[#0F2235] dark:text-slate-100">
+                  {agency.name}
+                </span>
+              </dt>
+              <dd class="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                {agency.focus}
+              </dd>
             </div>
-        </div>
-    </section>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
 </Layout>

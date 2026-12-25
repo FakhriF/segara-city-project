@@ -1,0 +1,33 @@
+---
+import icons from "@iconify-json/lucide/icons.json";
+import { getIconData, iconToSVG, replaceIDs } from "@iconify/utils";
+
+interface Props {
+  name: string;
+  class?: string;
+  label?: string;
+}
+
+const { name, class: className = "w-4 h-4", label } = Astro.props;
+
+const iconData = getIconData(icons, name);
+if (!iconData) {
+  throw new Error(`UiIcon: unknown Lucide icon "${name}"`);
+}
+
+const renderData = iconToSVG(iconData, {
+  height: "1em",
+  width: "1em",
+});
+
+const body = replaceIDs(renderData.body);
+---
+
+<svg
+  {...renderData.attributes}
+  class={className}
+  aria-hidden={label ? undefined : "true"}
+  aria-label={label}
+  role={label ? "img" : undefined}
+  set:html={body}
+/>
