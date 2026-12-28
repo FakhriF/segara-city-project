@@ -49,9 +49,9 @@ export const cityMeta = {
   name: "Kota Segara",
   officialName: "Pemerintah Kota Segara",
   agency: "Dinas Komunikasi dan Informatika",
-  tagline: "Kota Pesisir — Tahap Perintis Menuju Pelabuhan",
+  tagline: "Anchored in Progress · Built Safer, Moving Forward",
   year: "2035",
-  mapStatus: "Tahap I: Permukiman Perintis Pesisir (Pasca-Relokasi)",
+  mapStatus: "Tahap II: Distrik Teluk Harapan Beroperasi Penuh",
   creator: "Fakhri",
   disclaimerNote:
     "Seluruh konten, instansi, dan berita pada portal ini adalah fiksi yang disusun dari simulasi permainan Cities: Skylines.",
@@ -60,13 +60,13 @@ export const cityMeta = {
 export const cityStats: CityStat[] = [
   {
     label: "Populasi",
-    value: "~500 jiwa",
-    note: "Penghuni awal warga relokasi di Teluk Harapan (hunian, ruko, dan SD)",
+    value: "~1.700 jiwa",
+    note: "Distrik Teluk Harapan resmi dibuka penuh bagi warga relokasi",
   },
   {
     label: "Tahap Saat Ini",
-    value: "Tahap I — Perintis",
-    note: "Blok perdana Teluk Harapan beroperasi; utilitas dasar dan SD aktif",
+    value: "Tahap II — Berjalan",
+    note: "Teluk Harapan diresmikan penuh; klinik, polisi, dan damkar aktif",
   },
   {
     label: "Target Strategis",
@@ -110,6 +110,18 @@ export const relocationTimeline: RelocationBeat[] = [
     title: "Peresmian Distrik Pertama: Teluk Harapan",
     summary:
       "Wali Kota Heksu Howaito meresmikan Teluk Harapan di tepi teluk sebagai kawasan hunian tapak, deretan ruko, dan satu sekolah dasar yang siap menampung sekitar 500 warga terdampak relokasi Segara Lama.",
+  },
+  {
+    period: "Maret 2035",
+    title: "Sektor 2 Hampir Rampung & Layanan Ketertiban Aktif",
+    summary:
+      "Perluasan Teluk Harapan Sektor 2 mendekati penyelesaian penuh seiring beroperasinya klinik kesehatan, pos pemadam kebakaran, dan kantor polisi secara berderet di koridor utama empat lajur.",
+  },
+  {
+    period: "April 2035",
+    title: "Peresmian Penuh Teluk Harapan (~1.700 Warga)",
+    summary:
+      "Wali Kota Heksu Howaito meresmikan penuh Distrik Teluk Harapan di jalur Teluk Harapan Raya bagi sekitar 1.700 warga relokasi. BKD menyatakan kas aman, sementara prioritas pembangunan berikutnya masih dikaji bersama para ahli.",
   },
 ];
 
@@ -184,8 +196,8 @@ export const roadmapPhases: RoadmapPhase[] = [
   },
   {
     phase: "Tahap II",
-    period: "Menunggu Izin Pusat",
-    status: "Perencanaan",
+    period: "Maret 2035",
+    status: "Berjalan",
     title: "Pembentukan Distrik & Layanan Ketertiban",
     summary:
       "Setelah ambang populasi perintis terpenuhi, pemerintah dapat menetapkan distrik resmi beserta fasilitas keamanan dan ruang warga dasar.",
@@ -227,8 +239,8 @@ export const roadmapPhases: RoadmapPhase[] = [
 export const districts: DistrictInfo[] = [
   {
     name: "Teluk Harapan",
-    zone: "Hunian Perintis, Ruko & SD (Tahap I)",
+    zone: "Hunian, Niaga, SD & Layanan Dasar (Tahap II)",
     summary:
-      "Distrik pertama Kota Segara Baru di tepi teluk. Sektor 1 dilengkapi hunian kepadatan rendah, ruko, dan satu gedung SD bagi sekitar 500 warga relokasi Segara Lama, sementara Sektor 2 di seberang gerbang masuk mulai dibangun untuk menambah daya tampung 100–200 warga baru.",
+      "Distrik pertama Kota Segara Baru di tepi teluk yang diresmikan penuh di jalur Teluk Harapan Raya bagi sekitar 1.700 warga relokasi Segara Lama. Dilengkapi hunian kepadatan rendah, deretan ruko dan niaga, satu gedung SD, klinik kesehatan, pos pemadam kebakaran, serta kantor polisi.",
   },
 ];
