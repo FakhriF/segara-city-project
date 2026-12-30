@@ -4,7 +4,8 @@ import Layout from "../../layouts/Layout.astro";
 import PageHeader from "../../components/PageHeader.astro";
 import UiIcon from "../../components/UiIcon.astro";
 import { cityMeta, cityStats, districts, relocationTimeline } from "../../data/city";
-import SegaraMap from "../../assets/images/tentang/segara-2035.webp";
+import SegaraMapLight from "../../assets/images/tentang/segara-2035-light.webp";
+import SegaraMapDark from "../../assets/images/tentang/segara-2035-dark.webp";
 
 const misiList = [
   "Memulai permukiman perintis yang tertib dari infrastruktur dasar — jalan dua lajur, listrik, air bersih, dan layanan warga paling mendesak.",
@@ -163,18 +164,33 @@ const misiList = [
         </div>
 
         <figure>
-          <div class="bg-[#1D2226] border border-[#D9E1E5] dark:border-slate-800 rounded-md overflow-hidden">
-            <Picture
-              src={SegaraMap}
-              alt="Peta orientasi wilayah Kota Segara Baru 2035 menampilkan Distrik Teluk Harapan, koridor kanal Jalan Raya Segara Baru, serta simpang susun tol regional."
-              widths={[720, 1160, 1740]}
-              sizes="(min-width: 1024px) 976px, 100vw"
-              formats={["avif"]}
-              fallbackFormat="webp"
-              loading="lazy"
-              decoding="async"
-              class="w-full h-auto block"
-            />
+          <div class="bg-[#ECEEE9] dark:bg-[#1D2226] border border-[#D9E1E5] dark:border-slate-800 rounded-md overflow-hidden">
+            <div class="block dark:hidden">
+              <Picture
+                src={SegaraMapLight}
+                alt="Peta orientasi wilayah Kota Segara Baru 2035 menampilkan Distrik Teluk Harapan, koridor kanal Jalan Raya Segara Baru, serta simpang susun tol regional."
+                widths={[720, 1160, 1740]}
+                sizes="(min-width: 1024px) 976px, 100vw"
+                formats={["avif"]}
+                fallbackFormat="webp"
+                loading="lazy"
+                decoding="async"
+                class="w-full h-auto block"
+              />
+            </div>
+            <div class="hidden dark:block">
+              <Picture
+                src={SegaraMapDark}
+                alt="Peta orientasi wilayah Kota Segara Baru 2035 mode gelap menampilkan Distrik Teluk Harapan, koridor kanal Jalan Raya Segara Baru, serta simpang susun tol regional."
+                widths={[720, 1160, 1740]}
+                sizes="(min-width: 1024px) 976px, 100vw"
+                formats={["avif"]}
+                fallbackFormat="webp"
+                loading="lazy"
+                decoding="async"
+                class="w-full h-auto block"
+              />
+            </div>
           </div>
           <figcaption class="mt-3 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 text-xs text-slate-600 dark:text-slate-400">
             <span>
