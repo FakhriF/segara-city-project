@@ -51,7 +51,7 @@ export const cityMeta = {
   agency: "Dinas Komunikasi dan Informatika",
   tagline: "Anchored in Progress · Built Safer, Moving Forward",
   year: "2035",
-  mapStatus: "Tahap II: Distrik Teluk Harapan Beroperasi Penuh",
+  mapStatus: "Tahap III: Trans Segara Beroperasi & Pelebaran Koridor",
   creator: "Fakhri",
   disclaimerNote:
     "Seluruh konten, instansi, dan berita pada portal ini adalah fiksi yang disusun dari simulasi permainan Cities: Skylines.",
@@ -60,13 +60,13 @@ export const cityMeta = {
 export const cityStats: CityStat[] = [
   {
     label: "Populasi",
-    value: "~1.700 jiwa",
-    note: "Distrik Teluk Harapan resmi dibuka penuh bagi warga relokasi",
+    value: "~4.000 jiwa",
+    note: "Dilayani 1 rute perdana Trans Segara; hunian masih terpusat di Teluk Harapan",
   },
   {
     label: "Tahap Saat Ini",
-    value: "Tahap II — Berjalan",
-    note: "Teluk Harapan diresmikan penuh; klinik, polisi, dan damkar aktif",
+    value: "Tahap III — Berjalan",
+    note: "Trans Segara beroperasi & lajur merah Jalan Raya Segara Baru aktif",
   },
   {
     label: "Target Strategis",
@@ -122,6 +122,24 @@ export const relocationTimeline: RelocationBeat[] = [
     title: "Peresmian Penuh Teluk Harapan (~1.700 Warga)",
     summary:
       "Wali Kota Heksu Howaito meresmikan penuh Distrik Teluk Harapan di jalur Teluk Harapan Raya bagi sekitar 1.700 warga relokasi. BKD menyatakan kas aman, sementara prioritas pembangunan berikutnya masih dikaji bersama para ahli.",
+  },
+  {
+    period: "Mei 2035",
+    title: "Pembukaan Teluk Harapan Farmland",
+    summary:
+      "Pemerintah kota meresmikan kawasan industri khusus pertanian Teluk Harapan Farmland untuk menyediakan lapangan kerja awal bagi warga relokasi maupun pendatang di luar sektor hunian.",
+  },
+  {
+    period: "Juni 2035",
+    title: "Populasi ~4.000 Jiwa & Dilema Anggaran",
+    summary:
+      "Menumpuknya sekitar 4.000 jiwa di satu distrik permukiman memicu kenaikan harga sewa rumah dan kos serta kepadatan di Jalan Raya Segara Baru. Pemerintah dihadapkan pada dilema dana terbatas antara meluncurkan Trans Segara atau membuka distrik hunian baru.",
+  },
+  {
+    period: "Akhir Juni 2035",
+    title: "Peluncuran Trans Segara & Lajur Merah 3 Lajur",
+    summary:
+      "Depot bus berdiri disusul peresmian 1 rute perdana Trans Segara yang melayani Teluk Harapan Sektor I–II, kawasan industri, dan Farmland. Jalan Raya Segara Baru turut diperlebar menjadi 3 lajur dengan lajur merah khusus bus serta batas kecepatan naik dari 40 menjadi 60 km/jam.",
   },
 ];
 
@@ -209,8 +227,8 @@ export const roadmapPhases: RoadmapPhase[] = [
   },
   {
     phase: "Tahap III",
-    period: "Menunggu Izin Pusat",
-    status: "Tahap Awal",
+    period: "Juni 2035",
+    status: "Berjalan",
     title: "Angkutan Publik & Pelebaran Koridor",
     summary:
       "Peningkatan kapasitas jalan dan peluncuran transportasi umum perdana untuk mengurangi ketergantungan kendaraan pribadi.",
@@ -242,5 +260,11 @@ export const districts: DistrictInfo[] = [
     zone: "Hunian, Niaga, SD & Layanan Dasar (Tahap II)",
     summary:
       "Distrik pertama Kota Segara Baru di tepi teluk yang diresmikan penuh di jalur Teluk Harapan Raya bagi sekitar 1.700 warga relokasi Segara Lama. Dilengkapi hunian kepadatan rendah, deretan ruko dan niaga, satu gedung SD, klinik kesehatan, pos pemadam kebakaran, serta kantor polisi.",
+  },
+  {
+    name: "Teluk Harapan Farmland",
+    zone: "Industri Khusus Pertanian (Tahap II)",
+    summary:
+      "Kawasan industri agrikultur pertama Kota Segara Baru yang menyediakan lapangan kerja bagi warga relokasi maupun pendatang melalui lahan garapan, fasilitas pengolahan utama, peternakan, dan silo penyimpanan.",
   },
 ];
