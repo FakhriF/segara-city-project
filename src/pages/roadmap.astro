@@ -4,6 +4,9 @@ import PageHeader from "../components/PageHeader.astro";
 import { cityMeta, roadmapPhases } from "../data/city";
 
 function statusClass(status: string) {
+  if (status === "Selesai") {
+    return "bg-[#ECF3F0] text-[#22543D] border-[#C6DDD1] dark:bg-[#142921] dark:text-[#7EC4A0] dark:border-[#24473A]";
+  }
   if (status === "Berjalan") {
     return "bg-[#EAF3F5] text-[#0F5266] border-[#C9DFE4] dark:bg-[#13323E] dark:text-[#8FD0E1] dark:border-[#1F4F61]";
   }
@@ -31,9 +34,11 @@ function statusClass(status: string) {
           <li class="pl-7 relative">
             <span
               class={`absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full border ${
-                item.status === "Berjalan"
-                  ? "bg-[#0F5266] border-[#0F5266] dark:bg-[#79BFD2] dark:border-[#79BFD2]"
-                  : "bg-white border-[#8EA1AC] dark:bg-[#09131B] dark:border-slate-500"
+                item.status === "Selesai"
+                  ? "bg-[#22543D] border-[#22543D] dark:bg-[#7EC4A0] dark:border-[#7EC4A0]"
+                  : item.status === "Berjalan"
+                    ? "bg-[#0F5266] border-[#0F5266] dark:bg-[#79BFD2] dark:border-[#79BFD2]"
+                    : "bg-white border-[#8EA1AC] dark:bg-[#09131B] dark:border-slate-500"
               }`}
               aria-hidden="true"
             />

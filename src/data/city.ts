@@ -33,7 +33,7 @@ export interface RelocationBeat {
 export interface RoadmapPhase {
   phase: string;
   period: string;
-  status: "Berjalan" | "Perencanaan" | "Tahap Awal";
+  status: "Selesai" | "Berjalan" | "Perencanaan" | "Tahap Awal";
   title: string;
   summary: string;
   deliverables: string[];
@@ -165,7 +165,7 @@ export const primaryLeaders: LeaderProfile[] = [
     position: "Kepala Dinas Perhubungan",
     unit: "Perhubungan & Logistik",
     mandate:
-      "Menyiapkan jalan akses dua lajur awal, rencana pelebaran arteri, angkutan bus pada tahap lanjutan, serta koridor logistik pelabuhan.",
+      "Mengawal operasional rute perdana Trans Segara, penataan lajur khusus bus dan pelebaran koridor arteri, serta persiapan jalur logistik pelabuhan.",
     portrait: kirwantoPortrait,
   },
 ];
@@ -181,7 +181,7 @@ export const supportingAgencies: AgencySlot[] = [
     name: "Dinas Pekerjaan Umum & Penataan Ruang",
     shortName: "PUPR",
     focus:
-      "Membangun jalan dua lajur perintis, jaringan air dan kelistrikan awal, drainase dasar, serta pengawasan standar bangunan tahan gempa.",
+      "Membangun jalan perintis dan pelebaran arteri, kanal mitigasi banjir, jaringan air dan kelistrikan, serta pengawasan standar bangunan tahan gempa.",
   },
   {
     name: "Dinas Komunikasi dan Informatika",
@@ -200,8 +200,8 @@ export const supportingAgencies: AgencySlot[] = [
 export const roadmapPhases: RoadmapPhase[] = [
   {
     phase: "Tahap I",
-    period: "2035",
-    status: "Berjalan",
+    period: "Januari 2035",
+    status: "Selesai",
     title: "Permukiman Perintis & Utilitas Dasar",
     summary:
       "Membuka titik awal relokasi dengan akses jalan sederhana, jaringan listrik dan air bersih, lalu memenuhi kebutuhan dasar warga pertama.",
@@ -214,15 +214,16 @@ export const roadmapPhases: RoadmapPhase[] = [
   },
   {
     phase: "Tahap II",
-    period: "Maret 2035",
+    period: "Februari – Mei 2035",
     status: "Berjalan",
     title: "Pembentukan Distrik & Layanan Ketertiban",
     summary:
-      "Setelah ambang populasi perintis terpenuhi, pemerintah dapat menetapkan distrik resmi beserta fasilitas keamanan dan ruang warga dasar.",
+      "Distrik resmi pertama dan kawasan pertanian sudah aktif beserta klinik, polisi, dan damkar; fasilitas lanjutan masih dilengkapi bertahap.",
     deliverables: [
-      "Pemekaran distrik resmi pertama di kawasan pesisir baru",
-      "Kantor polisi, pos pemadam kebakaran, dan sekolah menengah",
-      "Taman lingkungan serta zona industri khusus tahap awal",
+      "Pemekaran Distrik Teluk Harapan (Sektor I & II) — selesai",
+      "Kantor polisi, pos pemadam kebakaran, dan klinik kesehatan — beroperasi",
+      "Kawasan industri khusus Teluk Harapan Farmland — beroperasi",
+      "Penambahan sekolah menengah dan ruang terbuka lingkungan — bertahap",
     ],
   },
   {
@@ -233,9 +234,9 @@ export const roadmapPhases: RoadmapPhase[] = [
     summary:
       "Peningkatan kapasitas jalan dan peluncuran transportasi umum perdana untuk mengurangi ketergantungan kendaraan pribadi.",
     deliverables: [
-      "Rute perdana bus kota oleh Dinas Perhubungan",
-      "Pelebaran jalan arteri penghubung antar-distrik",
-      "Pertumbuhan kawasan niaga menengah dan layanan kesehatan lanjutan",
+      "Depot bus dan rute perdana Trans Segara — beroperasi",
+      "Pelebaran Jalan Raya Segara Baru 3 lajur bermarka merah bus (60 km/jam) — selesai",
+      "Pertumbuhan kawasan niaga menengah dan perluasan rute lanjutan — bertahap",
     ],
   },
   {

@@ -4,22 +4,52 @@ import PageHeader from "../../components/PageHeader.astro";
 import UiIcon from "../../components/UiIcon.astro";
 import { cityMeta } from "../../data/city";
 
-const transitPlans = [
+const transitItems = [
   {
     icon: "bus",
-    status: "Tahap III — Menunggu Ambang Pertumbuhan",
-    title: "Koridor Angkutan Bus Perkotaan",
-    desc: "Belum beroperasi pada Tahap Perintis. Rute bus perdana baru akan dibuka Dinas Perhubungan setelah jumlah penduduk dan jaringan jalan arteri mencukupi.",
+    status: "Tahap III — Beroperasi",
+    badgeClass:
+      "border-[#C9DFE4] bg-[#EAF3F5] text-[#0F5266] dark:bg-[#13323E] dark:text-[#8FD0E1] dark:border-[#1F4F61]",
+    title: "Trans Segara — Rute Perdana (Line 1)",
+    desc: "Resmi beroperasi sejak 15 Juni 2035 dengan satu rute terpadu yang menghubungkan Teluk Harapan Sektor I dan II, kawasan industri, serta Teluk Harapan Farmland.",
+  },
+  {
+    icon: "route",
+    status: "Tahap III — Beroperasi",
+    badgeClass:
+      "border-[#C9DFE4] bg-[#EAF3F5] text-[#0F5266] dark:bg-[#13323E] dark:text-[#8FD0E1] dark:border-[#1F4F61]",
+    title: "Lajur Merah Khusus Bus (Jalan Raya Segara Baru)",
+    desc: "Lajur paling kiri di ruas tiga lajur Jalan Raya Segara Baru diberi penanda cat merah khusus armada Trans Segara sejak 21 Juni 2035 agar bus tidak tertahan antrean kendaraan pribadi dan truk.",
+  },
+  {
+    icon: "warehouse",
+    status: "Tahap III — Beroperasi",
+    badgeClass:
+      "border-[#C9DFE4] bg-[#EAF3F5] text-[#0F5266] dark:bg-[#13323E] dark:text-[#8FD0E1] dark:border-[#1F4F61]",
+    title: "Depot Bus Trans Segara",
+    desc: "Gedung operasional armada berkapasitas lima pintu garasi yang berdiri di dekat kawasan niaga Teluk Harapan sebagai pusat keberangkatan dan perawatan bus kota.",
+  },
+  {
+    icon: "footprints",
+    status: "Tahap II–III — Aktif",
+    badgeClass:
+      "border-[#C9DFE4] bg-[#EAF3F5] text-[#0F5266] dark:bg-[#13323E] dark:text-[#8FD0E1] dark:border-[#1F4F61]",
+    title: "Jembatan Penyeberangan Pejalan Kaki & Sepeda",
+    desc: "Melintasi koridor Jalan Raya Segara Baru dan digunakan harian oleh pejalan kaki serta pesepeda secara terpisah dari arus kendaraan bermotor.",
   },
   {
     icon: "truck",
     status: "Tahap IV — Menunggu Izin Pusat",
-    title: "Pemisahan Arus Kendaraan Logistik",
+    badgeClass:
+      "border-[#D9E1E5] bg-[#F1F4F5] text-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700",
+    title: "Pemisahan Arus Kendaraan Logistik Pelabuhan",
     desc: "Jalur khusus truk kontainer akan dibangun beriringan dengan terbukanya izin Pelabuhan Niaga agar beban barang tidak menembus kawasan hunian.",
   },
   {
     icon: "waves",
     status: "Tahap IV — Jangka Panjang",
+    badgeClass:
+      "border-[#D9E1E5] bg-[#F1F4F5] text-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700",
     title: "Angkutan Penyeberangan Pesisir",
     desc: "Pengembangan dermaga penumpang lokal akan dikaji ketika kawasan tepi pantai telah berkembang di beberapa titik sekaligus.",
   },
@@ -28,23 +58,23 @@ const transitPlans = [
 
 <Layout
   title={`Transportasi — ${cityMeta.name}`}
-  description="Status rencana angkutan umum dan koridor logistik Kota Segara sesuai tahapan izin bertahap."
+  description="Informasi operasional Trans Segara rute perdana, lajur merah khusus bus, depot armada, dan rencana logistik Kota Segara."
 >
   <PageHeader
     kicker="Fasilitas &bull; Mobilitas"
     title="Transportasi & Koridor Logistik"
-    description="Kerangka mobilitas Dinas Perhubungan Kota Segara yang seluruh layanan publiknya baru dibuka pada tahap pertumbuhan lanjutan."
+    description="Layanan angkutan umum Trans Segara dan penataan lajur koridor utama yang mulai beroperasi pada Tahap III (Juni 2035)."
   />
 
   <section class="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
     <dl class="border-t border-b border-[#D9E1E5] dark:border-slate-800 divide-y divide-[#D9E1E5] dark:divide-slate-800">
       {
-        transitPlans.map((item) => (
-          <div class="py-6 grid grid-cols-1 md:grid-cols-[290px_1fr] gap-3 md:gap-8 items-start">
+        transitItems.map((item) => (
+          <div class="py-6 grid grid-cols-1 md:grid-cols-[300px_1fr] gap-3 md:gap-8 items-start">
             <dt class="flex items-start gap-3">
               <UiIcon name={item.icon} class="w-5 h-5 text-[#0F5266] dark:text-[#79BFD2] shrink-0 mt-0.5" />
               <div>
-                <span class="font-mono text-[10px] uppercase tracking-[0.06em] px-2 py-0.5 border border-[#D9E1E5] bg-[#F1F4F5] text-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700 rounded-sm inline-block">
+                <span class={`font-mono text-[10px] uppercase tracking-[0.06em] px-2 py-0.5 border rounded-sm inline-block ${item.badgeClass}`}>
                   {item.status}
                 </span>
                 <p class="mt-2 text-base font-bold text-[#0F2235] dark:text-slate-100">
