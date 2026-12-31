@@ -3,38 +3,68 @@ import Layout from "../../layouts/Layout.astro";
 import PageHeader from "../../components/PageHeader.astro";
 import UiIcon from "../../components/UiIcon.astro";
 import { cityMeta } from "../../data/city";
+
+const publicSpaces = [
+  {
+    icon: "waves",
+    status: "Tahap II — Mitigasi & Ruang Terbuka",
+    badgeClass:
+      "border-[#C9DFE4] bg-[#EAF3F5] text-[#0F5266] dark:bg-[#13323E] dark:text-[#8FD0E1] dark:border-[#1F4F61]",
+    title: "Kanal Tengah Jalan Raya Segara Baru",
+    desc: "Saluran beton memanjang yang dibangun sejak lahan masih lapang sebagai pelajaran dari lamanya genangan tsunami 2033 di Segara Lama. Saat ini sebagian masih kering dan sesekali dimanfaatkan warga untuk jalan santai di tepiannya.",
+  },
+  {
+    icon: "footprints",
+    status: "Tahap II–III — Aktif",
+    badgeClass:
+      "border-[#C9DFE4] bg-[#EAF3F5] text-[#0F5266] dark:bg-[#13323E] dark:text-[#8FD0E1] dark:border-[#1F4F61]",
+    title: "Jembatan Penyeberangan & Jalur Sepeda",
+    desc: "Akses penyeberangan melintas di atas Jalan Raya Segara Baru yang mempermudah pejalan kaki maupun pesepeda berpindah sisi dengan aman.",
+  },
+  {
+    icon: "trees",
+    status: "Perencanaan Lanjutan",
+    badgeClass:
+      "border-[#EBD5B6] bg-[#FBF4EA] text-[#9A5B13] dark:bg-[#2F2212] dark:text-[#DFAC6B] dark:border-[#533B1E]",
+    title: "Taman & Kawasan Rekreasi Pesisir Terpadu",
+    desc: "Ruang terbuka hijau pesisir skala besar belum dibuka karena prioritas anggaran diarahkan pada hunian, Farmland, dan angkutan publik Trans Segara. Penataan tepi laut akan disusun mengikuti ketersediaan lahan di luar zona pelabuhan.",
+  },
+];
 ---
 
 <Layout
   title={`Ruang Publik & Pesisir — ${cityMeta.name}`}
-  description="Status perencanaan taman lingkungan dan kawasan rekreasi tepi laut Kota Segara."
+  description="Status kanal mitigasi Jalan Raya Segara Baru, jalur pejalan kaki, dan rencana ruang terbuka pesisir Kota Segara."
 >
   <PageHeader
     kicker="Fasilitas &bull; Ruang Warga"
     title="Ruang Publik & Pesisir"
-    description="Penataan taman lingkungan dan kawasan terbuka tepi laut yang dijadwalkan dibuka mulai Tahap II."
+    description="Koridor terbuka, infrastruktur mitigasi, dan rencana penataan taman pesisir Kota Segara Baru."
   />
 
   <section class="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
-    <div class="bg-white dark:bg-[#0C1821] border border-[#D9E1E5] dark:border-slate-800 rounded-md p-6 sm:p-8 max-w-2xl">
-      <div class="flex items-start gap-3.5">
-        <UiIcon name="waves" class="w-5 h-5 text-[#0F5266] dark:text-[#79BFD2] shrink-0 mt-0.5" />
-        <div>
-          <span class="font-mono text-[10px] uppercase tracking-[0.06em] px-2 py-0.5 border border-[#EBD5B6] bg-[#FBF4EA] text-[#9A5B13] dark:bg-[#2F2212] dark:text-[#DFAC6B] dark:border-[#533B1E] rounded-sm inline-block mb-2.5">
-            Tahap II &mdash; Menunggu Pembentukan Distrik
-          </span>
-          <h2 class="text-lg font-bold text-[#0F2235] dark:text-slate-100">
-            Taman &amp; rekreasi pesisir belum dibuka
-          </h2>
-          <p class="mt-2 text-sm sm:text-[15px] leading-relaxed text-slate-600 dark:text-slate-300">
-            Pada Tahap I (Permukiman Perintis), fokus anggaran diarahkan pada
-            utilitas dan layanan dasar terlebih dahulu. Pembangunan taman
-            lingkungan serta penataan ruang terbuka pantai akan dimulai setelah
-            ambang populasi membuka izin pembentukan distrik resmi pertama.
-          </p>
-        </div>
-      </div>
-    </div>
+    <dl class="border-t border-b border-[#D9E1E5] dark:border-slate-800 divide-y divide-[#D9E1E5] dark:divide-slate-800">
+      {
+        publicSpaces.map((item) => (
+          <div class="py-6 grid grid-cols-1 md:grid-cols-[290px_1fr] gap-3 md:gap-8 items-start">
+            <dt class="flex items-start gap-3">
+              <UiIcon name={item.icon} class="w-5 h-5 text-[#0F5266] dark:text-[#79BFD2] shrink-0 mt-0.5" />
+              <div>
+                <span class={`font-mono text-[10px] uppercase tracking-[0.06em] px-2 py-0.5 border rounded-sm inline-block ${item.badgeClass}`}>
+                  {item.status}
+                </span>
+                <p class="mt-2 text-base font-bold text-[#0F2235] dark:text-slate-100">
+                  {item.title}
+                </p>
+              </div>
+            </dt>
+            <dd class="text-sm sm:text-[15px] leading-relaxed text-slate-600 dark:text-slate-300 md:pt-1">
+              {item.desc}
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
 
     <div class="mt-8">
       <a

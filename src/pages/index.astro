@@ -18,26 +18,26 @@ const directoryLinks = [
   {
     href: "/tentang/profil",
     icon: "compass",
-    title: "Profil & Masterplan",
-    desc: "Arah pembangunan Kota Segara sebagai kawasan pesisir dan gerbang pelabuhan.",
+    title: "Profil & Peta Wilayah",
+    desc: "Jejak relokasi 2034, peta terbaru Teluk Harapan dan Farmland, serta daftar distrik aktif.",
   },
   {
     href: "/fasilitas/akses",
     icon: "anchor",
     title: "Akses & Kepelabuhanan",
-    desc: "Status perencanaan dermaga niaga, koridor pantai, dan akses jalan regional.",
+    desc: "Koridor 3 lajur Jalan Raya Segara Baru, simpang susun tol, dan rencana Pelabuhan Segara.",
   },
   {
     href: "/fasilitas/transportasi",
     icon: "bus",
     title: "Transportasi Publik",
-    desc: "Persiapan jalur angkutan warga dan pemisahan koridor kendaraan logistik.",
+    desc: "Operasional rute perdana Trans Segara, lajur merah khusus bus, dan depot armada.",
   },
   {
     href: "/publikasi",
     icon: "file-text",
     title: "Publikasi & Roadmap",
-    desc: "Dokumen perencanaan bertahap dan catatan keterbukaan pemerintah daerah.",
+    desc: "Tahapan pembangunan bertahap dan catatan keterbukaan pemerintah daerah.",
   },
 ];
 ---
@@ -52,16 +52,16 @@ const directoryLinks = [
       <div class="grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] gap-10 lg:gap-12 items-center">
         <div>
           <p class="font-mono text-[11px] uppercase tracking-[0.08em] text-[#0F5266] dark:text-[#79BFD2] mb-3">
-            {cityMeta.officialName} &middot; Era Relokasi 2035
+            {cityMeta.officialName} &middot; {cityMeta.year} &middot; Tahap III
           </p>
           <h1 class="text-3xl sm:text-[2.65rem] font-bold tracking-[-0.03em] leading-[1.14] text-[#0F2235] dark:text-slate-100">
-            Memulai Ulang dari Pesisir, Menuju Kota Pelabuhan
+            Bertumbuh dari Pesisir, Menuju Kota Pelabuhan
           </h1>
           <p class="mt-4 text-base sm:text-[1.0625rem] leading-relaxed text-slate-600 dark:text-slate-300 max-w-xl">
-            Pasca-audit geologi 2034, Pemerintah {cityMeta.name} memindahkan
-            pembangunan ke kawasan pesisir baru dari tahap perintis &mdash;
-            bertumbuh terukur melalui izin bertahap menuju kota maritim dan
-            pelabuhan.
+            Pasca-relokasi 2034, {cityMeta.name} kini memasuki Tahap III dengan
+            sekitar 4.000 warga di Teluk Harapan, kawasan pertanian Farmland,
+            dan rute perdana Trans Segara &mdash; sembari terus menyiapkan jalan
+            menuju pelabuhan niaga.
           </p>
           <div class="mt-7 flex flex-wrap items-center gap-4">
             <a
@@ -152,12 +152,12 @@ const directoryLinks = [
                 VISI JANGKA PANJANG &middot; KAWASAN PELABUHAN
               </text>
               <text x="40" y="382" fill="currentColor" fill-opacity="0.55" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="0.8">
-                KOTA SEGARA &middot; TAHAP PERINTIS 2035
+                KOTA SEGARA &middot; TAHAP III &middot; JUNI 2035
               </text>
             </svg>
           </div>
           <figcaption class="mt-2.5 text-xs text-slate-600 dark:text-slate-400">
-            Ilustrasi visi jangka panjang kawasan pelabuhan; dokumentasi tahap perintis akan dimuat seiring pembangunan kota.
+            Ilustrasi visi jangka panjang kawasan pelabuhan; peta perkembangan terbaru tersedia di halaman <a href="/tentang/profil#peta-wilayah" class="text-[#0F5266] dark:text-[#79BFD2] hover:underline underline-offset-4">Profil Kota</a>.
           </figcaption>
         </figure>
       </div>

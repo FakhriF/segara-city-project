@@ -42,11 +42,12 @@ const misiList = [
           </p>
           <p>
             Berbeda dari era 2031&ndash;2034, pembangunan kali ini berjalan
-            ketat di bawah skema izin dan pencairan bertahap. Kota dimulai dari
-            nol pada Tahap Perintis &mdash; jalan dua lajur dasar, listrik, air
-            bersih, dan hunian kepadatan rendah &mdash; sebelum fasilitas
-            lanjutan seperti distrik resmi, bus kota, hingga pelabuhan niaga
-            diizinkan beroperasi.
+            ketat di bawah skema izin dan pencairan bertahap. Setelah dimulai
+            dari nol pada Januari 2035, kota kini telah memasuki Tahap III
+            dengan sekitar 4.000 jiwa di Distrik Teluk Harapan, kawasan
+            pertanian Teluk Harapan Farmland, serta layanan bus perdana Trans
+            Segara &mdash; sembari menyiapkan langkah lanjutan menuju pelabuhan
+            niaga.
           </p>
         </div>
       </div>
@@ -153,7 +154,7 @@ const misiList = [
   <!-- Peta & Distrik -->
   <section class="py-12 sm:py-16 bg-white dark:bg-[#0C1821]">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-12">
-      <div>
+      <div id="peta-wilayah" class="scroll-mt-24">
         <div class="mb-5">
           <p class="font-mono text-[11px] uppercase tracking-[0.08em] text-[#0F5266] dark:text-[#79BFD2]">
             Orientasi Wilayah
@@ -168,8 +169,8 @@ const misiList = [
             <div class="block dark:hidden">
               <Picture
                 src={SegaraMapLight}
-                alt="Peta orientasi wilayah Kota Segara Baru 2035 menampilkan Distrik Teluk Harapan, koridor kanal Jalan Raya Segara Baru, serta simpang susun tol regional."
-                widths={[720, 1160, 1740]}
+                alt="Peta orientasi wilayah Kota Segara Baru Juni 2035 menampilkan Distrik Teluk Harapan, Teluk Harapan Farmland, koridor kanal Jalan Raya Segara Baru, serta simpang susun tol regional."
+                widths={[720, 1280, 1920]}
                 sizes="(min-width: 1024px) 976px, 100vw"
                 formats={["avif"]}
                 fallbackFormat="webp"
@@ -181,8 +182,8 @@ const misiList = [
             <div class="hidden dark:block">
               <Picture
                 src={SegaraMapDark}
-                alt="Peta orientasi wilayah Kota Segara Baru 2035 mode gelap menampilkan Distrik Teluk Harapan, koridor kanal Jalan Raya Segara Baru, serta simpang susun tol regional."
-                widths={[720, 1160, 1740]}
+                alt="Peta orientasi wilayah Kota Segara Baru Juni 2035 mode gelap menampilkan Distrik Teluk Harapan, Teluk Harapan Farmland, koridor kanal Jalan Raya Segara Baru, serta simpang susun tol regional."
+                widths={[720, 1280, 1920]}
                 sizes="(min-width: 1024px) 976px, 100vw"
                 formats={["avif"]}
                 fallbackFormat="webp"
@@ -194,10 +195,10 @@ const misiList = [
           </div>
           <figcaption class="mt-3 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 text-xs text-slate-600 dark:text-slate-400">
             <span>
-              Peta wilayah Kota Segara Baru &mdash; menampilkan Distrik Teluk Harapan, koridor kanal tengah Jalan Raya Segara Baru, serta akses tol regional.
+              Peta wilayah Kota Segara Baru &mdash; menampilkan Distrik Teluk Harapan, kawasan industri pertanian Teluk Harapan Farmland, koridor kanal tengah Jalan Raya Segara Baru, serta akses tol regional.
             </span>
             <span class="font-mono text-[11px] shrink-0">
-              Pembaruan 2035
+              Pembaruan Juni 2035
             </span>
           </figcaption>
         </figure>

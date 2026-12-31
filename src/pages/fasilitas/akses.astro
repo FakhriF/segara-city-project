@@ -7,11 +7,19 @@ import { cityMeta } from "../../data/city";
 const accessItems = [
   {
     icon: "route",
-    status: "Tahap I — Siap Dibuka",
+    status: "Tahap III — Beroperasi",
     badgeClass:
       "border-[#C9DFE4] bg-[#EAF3F5] text-[#0F5266] dark:bg-[#13323E] dark:text-[#8FD0E1] dark:border-[#1F4F61]",
-    title: "Jalan Akses Regional Dua Lajur",
-    desc: "Sambungan awal dari jaringan tol regional menuju lahan permukiman perintis. Menjadi satu-satunya akses aktif pada permulaan relokasi 2035.",
+    title: "Jalan Raya Segara Baru (3 Lajur, 60 km/jam)",
+    desc: "Koridor utama kembar yang mengapit kanal tengah kota. Diperlebar dari dua menjadi tiga lajur sejak 21 Juni 2035 dengan lajur paling kiri dicat merah khusus bus Trans Segara dan batas kecepatan naik dari 40 menjadi 60 km/jam.",
+  },
+  {
+    icon: "milestone",
+    status: "Tahap I — Beroperasi",
+    badgeClass:
+      "border-[#C9DFE4] bg-[#EAF3F5] text-[#0F5266] dark:bg-[#13323E] dark:text-[#8FD0E1] dark:border-[#1F4F61]",
+    title: "Simpang Susun Tol Regional & Teluk Harapan Raya",
+    desc: "Akses utama dari jalan tol regional di sisi timur menuju Distrik Teluk Harapan (Sektor I & II) serta koridor empat lajur bermedian yang melayani klinik, kantor polisi, pos pemadam kebakaran, dan akses Farmland.",
   },
   {
     icon: "anchor",
@@ -34,19 +42,19 @@ const accessItems = [
 
 <Layout
   title={`Akses & Pelabuhan — ${cityMeta.name}`}
-  description="Status akses jalan perintis saat ini dan target jangka panjang pelabuhan Kota Segara."
+  description="Status koridor jalan aktif Jalan Raya Segara Baru, simpang susun tol regional, dan rencana jangka panjang Pelabuhan Segara."
 >
   <PageHeader
     kicker="Fasilitas &bull; Akses"
-    title="Akses Awal & Rencana Pelabuhan"
-    description="Pintu masuk darat yang dibuka pada Tahap Perintis beserta rencana akses laut yang masih menunggu izin tahap lanjut."
+    title="Akses Jalan & Rencana Pelabuhan"
+    description="Pintu masuk darat yang telah beroperasi per Juni 2035 beserta rencana akses laut yang masih menunggu izin tahap lanjut."
   />
 
   <section class="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
     <dl class="border-t border-b border-[#D9E1E5] dark:border-slate-800 divide-y divide-[#D9E1E5] dark:divide-slate-800">
       {
         accessItems.map((item) => (
-          <div class="py-6 grid grid-cols-1 md:grid-cols-[280px_1fr] gap-3 md:gap-8 items-start">
+          <div class="py-6 grid grid-cols-1 md:grid-cols-[290px_1fr] gap-3 md:gap-8 items-start">
             <dt class="flex items-start gap-3">
               <UiIcon name={item.icon} class="w-5 h-5 text-[#0F5266] dark:text-[#79BFD2] shrink-0 mt-0.5" />
               <div>
