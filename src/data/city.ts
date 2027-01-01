@@ -2,6 +2,7 @@ import type { ImageMetadata } from "astro";
 import heksuPortrait from "../assets/images/pemerintahan/heksu.webp";
 import akePortrait from "../assets/images/pemerintahan/ake.webp";
 import kirwantoPortrait from "../assets/images/pemerintahan/kirwanto.webp";
+import raraPortrait from "../assets/images/pemerintahan/rara.webp";
 
 export interface CityStat {
   label: string;
@@ -141,6 +142,12 @@ export const relocationTimeline: RelocationBeat[] = [
     summary:
       "Depot bus berdiri disusul peresmian 1 rute perdana Trans Segara yang melayani Teluk Harapan Sektor I–II, kawasan industri, dan Farmland. Jalan Raya Segara Baru turut diperlebar menjadi 3 lajur dengan lajur merah khusus bus serta batas kecepatan naik dari 40 menjadi 60 km/jam.",
   },
+  {
+    period: "Juli 2035",
+    title: "Pelantikan Kepala Diskominfo Baru: Rara Paramita",
+    summary:
+      "Usai polemik gangguan Dukcapil dan pengunduran diri pejabat sebelumnya, Wali Kota Heksu Howaito melantik Rara Paramita, S.Kom. sebagai Kepala Diskominfo di rumah dinas sementara Teluk Harapan.",
+  },
 ];
 
 export const primaryLeaders: LeaderProfile[] = [
@@ -168,6 +175,14 @@ export const primaryLeaders: LeaderProfile[] = [
       "Mengawal operasional rute perdana Trans Segara, penataan lajur khusus bus dan pelebaran koridor arteri, serta persiapan jalur logistik pelabuhan.",
     portrait: kirwantoPortrait,
   },
+  {
+    name: "Rara Paramita, S.Kom.",
+    position: "Kepala Dinas Komunikasi dan Informatika",
+    unit: "Diskominfo & Data",
+    mandate:
+      "Membenahi keterbukaan informasi publik, memulihkan layanan digital pasca-gangguan Dukcapil, serta membangun sistem cadangan data lokal Kota Segara.",
+    portrait: raraPortrait,
+  },
 ];
 
 export const supportingAgencies: AgencySlot[] = [
@@ -186,8 +201,9 @@ export const supportingAgencies: AgencySlot[] = [
   {
     name: "Dinas Komunikasi dan Informatika",
     shortName: "Diskominfo",
+    head: "Rara Paramita, S.Kom.",
     focus:
-      "Mengelola portal resmi pemerintah kota, menerbitkan siaran pers kedinasan, dan mengawal narasi keterbukaan informasi publik.",
+      "Mengelola portal resmi pemerintah kota, menerbitkan siaran pers kedinasan, dan mengawal pemulihan serta pencadangan data kependudukan.",
   },
   {
     name: "Badan Perencanaan Pembangunan Daerah",
